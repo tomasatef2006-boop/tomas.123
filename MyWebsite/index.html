@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة إدارة الجودة (MEATCM02) - MITU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), #1d6fa5);
+      color: #fff;
+      padding: 28px 20px;
+      box-shadow: 0 10px 30px rgba(9, 50, 86, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #e0f2fe;
+      font-size: 0.95rem;
+    }
+
+    .stats-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      min-width: 240px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: #e0f2fe;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: -22px auto 0;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #0284c7; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .translation-box {
+      background: #f0f9ff;
+      border-right: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #0c4a6e;
+      margin: 8px 0 14px;
+      display: none;
+    }
+
+    body.show-translations .translation-box {
+      display: block;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .explanation.show { display: block; }
+
+    .essay-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .essay-top {
+      background: var(--surface-alt);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .essay-body {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .essay-body.open { display: block; }
+
+    .pill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .mini-card strong {
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .dict-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .dict-en {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .dict-ar {
+      font-weight: 700;
+      color: var(--success);
+      margin: 4px 0;
+    }
+
+    .dict-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--surface-alt);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body class="show-translations">
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge">MITU - جامعة مصر التكنولوجية الدولية</span>
+          <span class="badge">Mechanical Technology</span>
+          <span class="badge">Code: MEATCM02</span>
+          <span class="badge">Midterm (40 Marks)</span>
+        </div>
+        <h1>مراجعة امتحان إدارة الجودة (Quality Management)</h1>
+        <p class="subtitle">تطبيق تفاعلي شامل لجميع أسئلة الميدتيرم مع الترجمة الفورية، القاموس، والمراجعة السريعة</p>
+      </div>
+
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div>
+            <span class="stat-val" id="scoreVal">0/25</span>
+            <span class="stat-lbl">الدرجة</span>
+          </div>
+          <div>
+            <span class="stat-val" id="answeredVal">0</span>
+            <span class="stat-lbl">تمت الإجابة</span>
+          </div>
+          <div>
+            <span class="stat-val" id="accVal">0%</span>
+            <span class="stat-lbl">الدقة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="mcq">الاختيار من متعدد (25 سؤال)</button>
+        <button class="tab-btn" data-tab="essay">الأسئلة المقالية (Question # I)</button>
+        <button class="tab-btn" data-tab="translate">خانة الترجمة والقاموس</button>
+        <button class="tab-btn" data-tab="summary">المراجعة السريعة والملخص</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="toggleTransBtn">إخفاء / إظهار الترجمة</button>
+        <button class="btn" id="studyModeBtn">وضع المذاكرة (إظهار الكل)</button>
+        <button class="btn" id="resetQuizBtn">إعادة الاختبار</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: MCQ -->
+    <section id="mcq" class="panel active">
+      <div class="card">
+        <div class="filter-row">
+          <button class="btn active-filter" data-filter="all">الكل (25)</button>
+          <button class="btn" data-filter="unanswered">غير المجاب عنها</button>
+          <button class="btn" data-filter="wrong">الأخطاء للمراجعة</button>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem;">
+          اختر الإجابة الصحيحة لكل سؤال لتظهر لك النتيجة والشرح بالعربية فورًا.
+        </p>
+      </div>
+      <div id="mcqContainer"></div>
+    </section>
+
+    <!-- Tab 2: Essay Questions -->
+    <section id="essay" class="panel">
+      <div class="card">
+        <h2 style="margin-bottom: 6px; color: var(--primary-dark);">Question # I (15 Points) — الأسئلة المقالية</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          اضغط على أي سؤال لفتح الإجابة النموذجية الكاملة مع الترجمة العربية لكل نقطة.
+        </p>
+      </div>
+
+      <!-- Part A -->
+      <div class="essay-item">
+        <div class="essay-top" onclick="toggleEssay(this)">
+          <div>
+            <span class="q-num">a) 5 Points</span>
+            <div class="q-text ltr" style="margin-top:6px;">What is Quality? (One definition is enough)</div>
+            <div class="translation-box" style="display:block; margin:4px 0 0;">ما هي الجودة؟ (يكفي تعريف واحد، ولكن تم إدراج جميع تعريفات العلماء الواردة في النموذج)</div>
+          </div>
+          <strong>فتح / إغلاق</strong>
+        </div>
+        <div class="essay-body open">
+          <div class="pill-list">
+            <div class="mini-card">
+              <strong>Philip Crosby</strong>
+              <div class="ltr">Conformance to requirements</div>
+              <small>المطابقة للمتطلبات</small>
+            </div>
+            <div class="mini-card">
+              <strong>British Defense Industries Quality Assurance Panel</strong>
+              <div class="ltr">Conformance to specifications</div>
+              <small>المطابقة للمواصفات</small>
+            </div>
+            <div class="mini-card">
+              <strong>Joseph Juran</strong>
+              <div class="ltr">Fitness for purpose or use</div>
+              <small>الملاءمة للغرض أو الاستخدام</small>
+            </div>
+            <div class="mini-card">
+              <strong>W. Edwards Deming</strong>
+              <div class="ltr">A predictable degree of uniformity and dependability, at low cost and suited to the market.</div>
+              <small>درجة متوقعة من التجانس والاعتمادية بتكلفة منخفضة ومناسبة للسوق</small>
+            </div>
+            <div class="mini-card">
+              <strong>R. J. Mortiboys</strong>
+              <div class="ltr">Synonymous with customer needs and expectations</div>
+              <small>مرادفة لاحتياجات وتوقعات العميل</small>
+            </div>
+            <div class="mini-card">
+              <strong>Mike Robinson</strong>
+              <div class="ltr">Meeting the (stated) requirements of the customer - now and in the future</div>
+              <small>تلبية متطلبات العميل (المعلنة) الآن وفي المستقبل</small>
+            </div>
+            <div class="mini-card">
+              <strong>Armand Feigenbaum</strong>
+              <div class="ltr">The total composite product and service characteristics of marketing, engineering, manufacturing and maintenance through which the product and service in use will meet the expectations by the customer</div>
+              <small>الخصائص المركبة الكلية للمنتج والخدمة من التسويق والهندسة والتصنيع والصيانة لتلبية توقعات العميل</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B -->
+      <div class="essay-item">
+        <div class="essay-top" onclick="toggleEssay(this)">
+          <div>
+            <span class="q-num">b) 5 Points</span>
+            <div class="q-text ltr" style="margin-top:6px;">What are the main dimensions of quality for manufactured products?</div>
+            <div class="translation-box" style="display:block; margin:4px 0 0;">ما هي الأبعاد الرئيسية لجودة المنتجات المصنّعة؟ (9 أبعاد)</div>
+          </div>
+          <strong>فتح / إغلاق</strong>
+        </div>
+        <div class="essay-body">
+          <div class="pill-list">
+            <div class="mini-card"><strong>1. Performance (الأداء)</strong><span class="ltr">Basic operating characteristics of a product; how well a car is handled or its gas mileage.</span><small>الخصائص التشغيلية الأساسية للمنتج مثل ثبات السيارة أو استهلاك الوقود.</small></div>
+            <div class="mini-card"><strong>2. Features (المزايا الإضافية)</strong><span class="ltr">"Extra" items added to basic features, such as a stereo CD or a leather interior in a car.</span><small>الإضافات التكميلية فوق الأساسيات مثل نظام صوتي أو فرش جلدي.</small></div>
+            <div class="mini-card"><strong>3. Reliability (الاعتمادية)</strong><span class="ltr">Probability that a product will operate properly within an expected time frame; e.g., a TV working without repair for ~7 years.</span><small>احتمالية عمل المنتج بكفاءة خلال فترة زمنية متوقعة دون أعطال.</small></div>
+            <div class="mini-card"><strong>4. Conformance (المطابقة للمعايير)</strong><span class="ltr">Degree to which a product meets pre-established standards.</span><small>مدى التزام المنتج بالمعايير والمواصفات المحددة مسبقًا.</small></div>
+            <div class="mini-card"><strong>5. Durability (المتانة / العمر الافتراضي)</strong><span class="ltr">How long a product lasts before replacement.</span><small>المدة التي يستمر فيها المنتج قبل الحاجة لاستبداله.</small></div>
+            <div class="mini-card"><strong>6. Serviceability (قابلية الصيانة والخدمة)</strong><span class="ltr">Ease of getting repairs, speed of repairs, courtesy and competence of repair person.</span><small>سهولة وسرعة إجراء الإصلاح وكفاءة ولباقة فني الصيانة.</small></div>
+            <div class="mini-card"><strong>7. Aesthetics (الجماليات / المظهر)</strong><span class="ltr">How a product looks, feels, sounds, smells, or tastes.</span><small>مظهر المنتج وملمسه وصوته ورائحته أو مذاقه.</small></div>
+            <div class="mini-card"><strong>8. Safety (السلامة والأمان)</strong><span class="ltr">Assurance that customer will not suffer injury or harm from a product; vital for automobiles.</span><small>الاطمئنان بعدم تعرض العميل لأذى أو ضرر عند استخدام المنتج.</small></div>
+            <div class="mini-card"><strong>9. Perceptions (الانطباعات الذهنية)</strong><span class="ltr">Subjective perceptions based on brand name, advertising, and the like.</span><small>الانطباعات الذاتية المبنية على اسم العلامة التجارية والإعلانات.</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C -->
+      <div class="essay-item">
+        <div class="essay-top" onclick="toggleEssay(this)">
+          <div>
+            <span class="q-num">c) 5 Points</span>
+            <div class="q-text ltr" style="margin-top:6px;">What are the main dimensions of quality for Service?</div>
+            <div class="translation-box" style="display:block; margin:4px 0 0;">ما هي الأبعاد الرئيسية لجودة الخدمة؟ (7 أبعاد)</div>
+          </div>
+          <strong>فتح / إغلاق</strong>
+        </div>
+        <div class="essay-body">
+          <div class="pill-list">
+            <div class="mini-card"><strong>1. Time and Timeliness (الوقت والتوقيت المناسب)</strong><span class="ltr">How long must a customer wait for service, and is it completed on time?</span><small>مدة انتظار العميل وهل تُنجز الخدمة في الموعد المحدد؟</small></div>
+            <div class="mini-card"><strong>2. Completeness (الاكتمال)</strong><span class="ltr">Is everything customer asked for provided?</span><small>هل تم توفير كل ما طلبه العميل بالكامل؟</small></div>
+            <div class="mini-card"><strong>3. Courtesy (الكياسة واللباقة)</strong><span class="ltr">How are customers treated by employees?</span><small>كيف يتعامل الموظفون مع العملاء بلباقة واحترام؟</small></div>
+            <div class="mini-card"><strong>4. Consistency (الاتساق والثبات)</strong><span class="ltr">Is the same level of service provided to each customer each time?</span><small>هل يُقدم نفس مستوى الخدمة لكل عميل في كل مرة؟</small></div>
+            <div class="mini-card"><strong>5. Accessibility and Convenience (سهولة الوصول والملاءمة)</strong><span class="ltr">How easy is it to obtain service?</span><small>ما مدى سهولة الحصول على الخدمة والتواصل؟</small></div>
+            <div class="mini-card"><strong>6. Accuracy (الدقة)</strong><span class="ltr">Is the service performed right every time?</span><small>هل تُنفذ الخدمة بشكل صحيح ودقيق في كل مرة؟</small></div>
+            <div class="mini-card"><strong>7. Responsiveness (الاستجابة)</strong><span class="ltr">How well does the company react to unusual situations and questions?</span><small>مدى سرعة وكفاءة استجابة الشركة للحالات غير المعتادة واستفسارات العملاء.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Translation & Dictionary -->
+    <section id="translate" class="panel">
+      <div class="card">
+        <h2 style="margin-bottom: 6px; color: var(--primary-dark);">خانة الترجمة والقاموس التخصصي</h2>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;">
+          ابحث بأي كلمة إنجليزية أو عربية (مثل: Quality, Assurance, Cost, Scatter, Conformance, Reliability, الخدمة, الفشل) للترجمة الفورية.
+        </p>
+        <input type="text" id="dictSearch" class="search-input" placeholder="ابحث عن مصطلح إنجليزي أو عربي..." />
+        <div class="dict-grid" id="dictGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Quick Summary -->
+    <section id="summary" class="panel">
+      <div class="card">
+        <h2 style="margin-bottom: 10px; color: var(--primary-dark);">مقارنة سريعة: QA مقابل QC</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>العنصر</th>
+              <th>Quality Assurance (QA) - توكيد الجودة</th>
+              <th>Quality Control (QC) - ضبط الجودة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>التركيز الأساسي</strong></td>
+              <td>موجه نحو العمليات (Process-oriented)</td>
+              <td>موجه نحو المنتج (Product-oriented)</td>
+            </tr>
+            <tr>
+              <td><strong>الهدف</strong></td>
+              <td>منع حدوث العيوب وبناء نظام جودة وقائي شامل</td>
+              <td>اكتشاف العيوب في المنتجات/النتائج قبل التسليم</td>
+            </tr>
+            <tr>
+              <td><strong>أمثلة من الامتحان</strong></td>
+              <td>Documentation, Verification, Validation, Training</td>
+              <td>Inspection, Chemical analysis of finished food, Testing, Scatter diagram</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 10px; color: var(--primary-dark);">أنواع تكاليف الجودة (Cost of Quality)</h2>
+        <div class="pill-list">
+          <div class="mini-card">
+            <strong>Prevention Cost (تكلفة الوقاية)</strong>
+            <span>منع الأخطاء قبل حدوثها مثل التدريب على معايير الجودة وتصميم العمليات.</span>
+          </div>
+          <div class="mini-card">
+            <strong>Appraisal Cost (تكلفة التقييم / الفحص)</strong>
+            <span>الاختبارات والتفتيش والمراجعات للتأكد من مطابقة المنتج للمعايير.</span>
+          </div>
+          <div class="mini-card">
+            <strong>Internal Failure Cost (تكلفة الفشل الداخلي)</strong>
+            <span>اكتشاف العيوب قبل تسليم المنتج للعميل (مثل: Rework - إعادة العمل).</span>
+          </div>
+          <div class="mini-card">
+            <strong>External Failure Cost (تكلفة الفشل الخارجي)</strong>
+            <span>ظهور العيوب بعد وصول المنتج أو الخدمة للعميل (شكاوى، مرتجعات، خسارة سمعة).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const mcqData = [
+      {
+        id: 1,
+        q: "What does QA and QC stand for?",
+        ar: "ماذا يرمز اختصار QA و QC؟",
+        options: [
+          "Quality Assurance and Queuing Control",
+          "Quality Adjustment and Quality completion",
+          "Quality Assurance and Quality control",
+          "Quality Adjustment and Queuing control"
+        ],
+        ans: 2,
+        exp: "QA تعني توكيد الجودة (Quality Assurance) و QC تعني ضبط الجودة (Quality Control)."
+      },
+      {
+        id: 2,
+        q: "What is QA?",
+        ar: "ما هو تعريف توكيد الجودة (QA)؟",
+        options: [
+          "It is the measurement of degree to which a product satisfies the need",
+          "Any systematic process used to ensure quality in the process",
+          "Process of identifying defects",
+          "It is a corrective tool"
+        ],
+        ans: 1,
+        exp: "توكيد الجودة هو أي عملية منهجية تُستخدم لضمان الجودة داخل العمليات."
+      },
+      {
+        id: 3,
+        q: "Which of the following option is correct regarding QA and QC?",
+        ar: "أي خيار مما يلي صحيح فيما يتعلق بـ QA و QC؟",
+        options: [
+          "QC is an integral part of QA",
+          "QA is an integral part of QC",
+          "QA and QC are independent to each other",
+          "QC may or may not depend on QA"
+        ],
+        ans: 0,
+        exp: "يُعد ضبط الجودة (QC) جزءًا لا يتجزأ من منظومة توكيد الجودة (QA)."
+      },
+      {
+        id: 4,
+        q: "What is the first step of QA?",
+        ar: "ما هي الخطوة الأولى في توكيد الجودة (QA)؟",
+        options: [
+          "Development of standards",
+          "Identification of customer need",
+          "Servicing",
+          "Material control"
+        ],
+        ans: 1,
+        exp: "تبدأ الجودة دائمًا بتحديد احتياجات العميل (Identification of customer need)."
+      },
+      {
+        id: 5,
+        q: "Match the following: A) Quality assurance (1) Process oriented, B) Quality control (3) Product oriented, C) Quality management (4) Overall programme of QA, D) National measurement system (2) National physical laboratory.",
+        ar: "صل العمودين: توكيد الجودة (موجه للعمليات)، ضبط الجودة (موجه للمنتج)، إدارة الجودة (البرنامج الشامل)، النظام الوطني للقياس.",
+        options: [
+          "A-3, B-4, C-2, D-1",
+          "A-2, B-3, C-1, D-4",
+          "A-1, B-3, C-4, D-2",
+          "A-4, B-1, C-3, D-2"
+        ],
+        ans: 2,
+        exp: "QA موجه للعمليات (1)، QC موجه للمنتج (3)، Quality Management برنامج شامل (4)، ونظام القياس مرتبط بالمختبر الفيزيائي الوطني (2)."
+      },
+      {
+        id: 6,
+        q: "Which of the following is an example of QA?",
+        ar: "أي مما يلي يُعد مثالاً على توكيد الجودة (QA)؟",
+        options: ["Verification", "Software testing", "Validation", "Documentation"],
+        ans: 3,
+        exp: "التوثيق (Documentation) وتحديد الإجراءات المنهجية من أمثلة أنشطة QA."
+      },
+      {
+        id: 7,
+        q: "Which of the following option is not correct regarding QA and QC?",
+        ar: "أي عبارة مما يلي غير صحيحة فيما يخص QA و QC؟",
+        options: [
+          "Process capabilities should be monitored on intermittent basis",
+          "Measuring equipment's must have a calibration certificate",
+          "Normally many inspections are done during the process of manufacturing",
+          "QA depends on the activities of the entire company"
+        ],
+        ans: 0,
+        exp: "مراقبة قدرات العمليات لا يجب أن تكون عشوائية أو متقطعة دون ضابط؛ بل يجب معايرة الأجهزة وإجراء الفحوصات اللازمة."
+      },
+      {
+        id: 8,
+        q: "Chemical analysis of a finished food product is an example of",
+        ar: "التحليل الكيميائي لمنتج غذائي تام الصنع يُعد مثالاً على:",
+        options: ["Food Safety Audit", "Quality Control", "Quality Assurance", "None of the above"],
+        ans: 1,
+        exp: "فحص واختبار المنتج النهائي للتحقق من مطابقته للمواصفات يُعد ضبط جودة (Quality Control)."
+      },
+      {
+        id: 9,
+        q: "To identify defects in a developed product before it's released is the goal of",
+        ar: "اكتشاف العيوب في منتج تم تطويره قبل طرحه هو هدف:",
+        options: [
+          "Quality Assurance",
+          "Food Business Operator",
+          "Food Safety Management System",
+          "Quality Control"
+        ],
+        ans: 3,
+        exp: "اكتشاف العيوب في المنتج قبل الإطلاق هو الهدف الأساسي لضبط الجودة (Quality Control)."
+      },
+      {
+        id: 10,
+        q: "Quality control is a",
+        ar: "ضبط الجودة (Quality Control) يُعد:",
+        options: [
+          "Managerial tool",
+          "Process oriented approach",
+          "Product oriented approach",
+          "None of these"
+        ],
+        ans: 2,
+        exp: "ضبط الجودة نهج موجه نحو المنتج (Product oriented approach)."
+      },
+      {
+        id: 11,
+        q: "Identify the correct statement:",
+        ar: "حدد العبارة الصحيحة:",
+        options: [
+          "Quality Control is a product focused concept while Quality Assurance is a process focused concept",
+          "Quality Control is a process focused concept while Quality Assurance is a product focused concept",
+          "Quality Control and Quality Assurance are interchangeable in present ISO era",
+          "None of the above is correct"
+        ],
+        ans: 0,
+        exp: "ضبط الجودة يركز على المنتج (Product focused) بينما توكيد الجودة يركز على العمليات (Process focused)."
+      },
+      {
+        id: 12,
+        q: "An example of a critical control point is:",
+        ar: "مثال على نقطة تحكم حرجة (Critical Control Point):",
+        options: [
+          "Dicing raw ingredient for the preparation of soup mix.",
+          "Reviewing the source of raw ingredients for a food product,",
+          "Cooking a raw food product to the critical limit",
+          "Serving the finished, ready-to-eat product."
+        ],
+        ans: 2,
+        exp: "طهي المنتج الغذائي الخام حتى الحد الحرج يقضي أو يقلل المخاطر الغذائية إلى مستوى مقبول."
+      },
+      {
+        id: 13,
+        q: "The Quality Management Plan must address",
+        ar: "يجب أن تتناول خطة إدارة الجودة:",
+        options: [
+          "A. Quality Control for the project.",
+          "B. Quality Assurance for the project.",
+          "C. Continuous Process Improvement for the project.",
+          "D. All of the above.",
+          "E. None of the above."
+        ],
+        ans: 3,
+        exp: "خطة إدارة الجودة تشمل ضبط الجودة وتوكيد الجودة والتحسين المستمر للعمليات."
+      },
+      {
+        id: 14,
+        q: "TQM stands for",
+        ar: "اختصار TQM يعني:",
+        options: [
+          "A. Team Quality Management",
+          "B. Total Quality Managers",
+          "C. Team Quality Managers",
+          "D. Total Quality Management"
+        ],
+        ans: 3,
+        exp: "TQM تعني إدارة الجودة الشاملة (Total Quality Management)."
+      },
+      {
+        id: 15,
+        q: "The cost of quality refers to",
+        ar: "يشير مصطلح تكلفة الجودة (Cost of Quality) إلى:",
+        options: [
+          "A. The cost to put quality systems and checks in place.",
+          "B. The additional cost to make better products or services.",
+          "C. The total cost of all efforts related to quality.",
+          "D. None of the above."
+        ],
+        ans: 2,
+        exp: "تكلفة الجودة هي إجمالي تكلفة جميع الجهود المرتبطة بالجودة (الوقاية، التقييم، والفشل)."
+      },
+      {
+        id: 16,
+        q: "Quality Control is",
+        ar: "ضبط الجودة (Quality Control) هو:",
+        options: [
+          "A. Evaluating overall project performance to ensure the project will satisfy the relevant quality standards.",
+          "B. Identifying the relevant quality standards to the project and how to satisfy them.",
+          "C. Monitoring specific project results to ensure that they comply with the relevant quality standards while identifying ways to improve overall...",
+          "D. None of these"
+        ],
+        ans: 2,
+        exp: "يركز ضبط الجودة على مراقبة نتائج محددة للتأكد من مطابقتها لمعايير الجودة."
+      },
+      {
+        id: 17,
+        q: "Quality Assurance is",
+        ar: "توكيد الجودة (Quality Assurance) هو:",
+        options: [
+          "A. Evaluating overall project performance to ensure the project will satisfy the relevant quality standards.",
+          "B. Identifying the relevant quality standards to the project and how to satisfy them.",
+          "C. Both of these",
+          "D. None of these"
+        ],
+        ans: 0,
+        exp: "يركز توكيد الجودة على تقييم الأداء الكلي لضمان استيفاء معايير الجودة المطلوبة."
+      },
+      {
+        id: 18,
+        q: "In the context of Project Quality Management, a scatter diagram is a",
+        ar: "في سياق إدارة جودة المشروع، يُعد مخطط الانتشار (Scatter Diagram):",
+        options: [
+          "A. Quality Control tool or technique",
+          "B. Quality Control output",
+          "C. Quality Assurance tool or technique",
+          "D. Quality Assurance output",
+          "E. Quality Planning tool or technique"
+        ],
+        ans: 0,
+        exp: "مخطط الانتشار (Scatter Diagram) يُستخدم كأداة من أدوات ضبط الجودة (QC tool) لدراسة العلاقة بين متغيرين."
+      },
+      {
+        id: 19,
+        q: "When doing Quality Planning, the following need to be considered, except:",
+        ar: "عند القيام بتخطيط الجودة، يجب مراعاة ما يلي باستثناء:",
+        options: [
+          "A. The Project Scope Statement",
+          "B. The Project Network Diagram",
+          "C. Rules, standards, or guidelines that relate to the product or service",
+          "D. Procedures, standards, or guidelines that pertain to the organization"
+        ],
+        ans: 1,
+        exp: "مخطط شبكة المشروع (Project Network Diagram) يرتبط بجدولة الأنشطة الزمنية وليس مدخلاً أساسيًا لتخطيط الجودة."
+      },
+      {
+        id: 20,
+        q: "When a defect is discovered and corrected before product delivery, this is considered what kind of quality cost?",
+        ar: "عند اكتشاف عيب وتصحيحه قبل تسليم المنتج، يُعد ذلك أي نوع من تكاليف الجودة؟",
+        options: [
+          "A. Prevention cost",
+          "B. Appraisal cost",
+          "C. Internal Failure cost",
+          "D. External Failure cost",
+          "E. Measurement and Test Equipment cost"
+        ],
+        ans: 2,
+        exp: "اكتشاف العيب وإصلاحه قبل التسليم للعميل يُصنف كتكلفة فشل داخلي (Internal Failure Cost)."
+      },
+      {
+        id: 21,
+        q: "Which of the following statements is true?",
+        ar: "أي العبارات التالية صحيحة؟",
+        options: [
+          "A. The skills of the worker who is directly involved in the production of the product or service have the most...",
+          "B. Quality only has a cost when it is poor, and the rework is necessary.",
+          "C. It is important for leadership to promote quality.",
+          "D. Quality should first be considered during the \"controlling\" phase of a project."
+        ],
+        ans: 2,
+        exp: "دعم القيادة وتعزيزها لثقافة الجودة أمر أساسي وحيوي لنجاح الجودة."
+      },
+      {
+        id: 22,
+        q: "Which of the following is an example of internal failure cost?",
+        ar: "أي مما يلي يُعد مثالاً على تكلفة الفشل الداخلي؟",
+        options: [
+          "A. Rework",
+          "B. Quality audits",
+          "C. Random quality audits",
+          "D. Project team training"
+        ],
+        ans: 0,
+        exp: "إعادة العمل (Rework) لإصلاح منتج معيب قبل التسليم هي مثال واضح على تكلفة الفشل الداخلي."
+      },
+      {
+        id: 23,
+        q: "Which of the following can be described as a business philosophy to find methods that will continuously improve products, services, and business practices?",
+        ar: "أي مما يلي يُوصف بأنه فلسفة عمل للتحسين المستمر للمنتجات والخدمات والممارسات؟",
+        options: ["A. TOM", "B. ASQ", "C. QA", "D. QC"],
+        ans: 3,
+        exp: "بحسب نموذج الإجابة المرفق، تم اختيار (D)؛ مع التنويه بأن التحسين المستمر الشامل هو جوهر فلسفة TQM."
+      },
+      {
+        id: 24,
+        q: "You are the project manager for the BBB Project. Stacy, a project team member, is confused about what QA is. Which of the following best describes QA?",
+        ar: "بصفتك مدير مشروع BBB، ما الوصف الأفضل لـ QA لعضو الفريق ستايسي؟",
+        options: [
+          "A. QA is quality assurance for the overall project performance.",
+          "B. QA is quality acceptance according to scope verification.",
+          "C. QA is quality assurance for the project deliverable.",
+          "D. QA is quality assurance for the project stakeholders."
+        ],
+        ans: 0,
+        exp: "توكيد الجودة (QA) يضمن أن الأداء العام للمشروع يحقق معايير الجودة المطلوبة."
+      },
+      {
+        id: 25,
+        q: "You are the project manager for the KOY Project, which requires quality that maps to federal guidelines. To ensure that you can meet these standards, you have elected to put the project team through training specific to the federal guidelines your project must adhere to. The costs of these classes can be assigned to which of the following?",
+        ar: "تدريب فريق المشروع على الإرشادات الفيدرالية لضمان الالتزام بالمعايير يُدرج تحت أي تكلفة؟",
+        options: [
+          "A. Cost of doing business",
+          "B. Cost of quality",
+          "C. Cost of adherence",
+          "D. Cost of nonconformance"
+        ],
+        ans: 1,
+        exp: "تدريب الفريق للالتزام بمعايير الجودة المطلوبة يُعد جزءًا من تكلفة الجودة (Cost of Quality)."
+      }
+    ];
+
+    const dictionary = [
+      { en: "Quality Assurance (QA)", ar: "توكيد الجودة", note: "عملية منهجية تركز على العمليات لمنع العيوب." },
+      { en: "Quality Control (QC)", ar: "ضبط الجودة", note: "فحص ومراقبة المنتج/النتائج لاكتشاف العيوب." },
+      { en: "Total Quality Management (TQM)", ar: "إدارة الجودة الشاملة", note: "فلسفة تحسين مستمر بمشاركة الجميع." },
+      { en: "Conformance to requirements", ar: "المطابقة للمتطلبات", note: "تعريف فيليب كروسبي للجودة." },
+      { en: "Fitness for purpose or use", ar: "الملاءمة للغرض أو الاستخدام", note: "تعريف جوزيف جوران للجودة." },
+      { en: "Performance", ar: "الأداء", note: "الخصائص التشغيلية الأساسية للمنتج." },
+      { en: "Reliability", ar: "الاعتمادية", note: "احتمالية عمل المنتج دون أعطال خلال فترة محددة." },
+      { en: "Durability", ar: "المتانة / العمر الافتراضي", note: "مدة بقاء المنتج قبل الحاجة لاستبداله." },
+      { en: "Serviceability", ar: "سهولة الصيانة والخدمة", note: "سرعة وسهولة الإصلاح وكفاءة الفني." },
+      { en: "Aesthetics", ar: "الجماليات", note: "المظهر والملمس والصوت والرائحة أو المذاق." },
+      { en: "Timeliness", ar: "التوقيت المناسب", note: "إنجاز الخدمة في الوقت المحدد دون تأخير." },
+      { en: "Consistency", ar: "الاتساق والثبات", note: "تقديم نفس مستوى الجودة في كل مرة." },
+      { en: "Responsiveness", ar: "الاستجابة", note: "سرعة التفاعل مع الاستفسارات والحالات الخاصة." },
+      { en: "Scatter diagram", ar: "مخطط الانتشار", note: "أداة من أدوات ضبط الجودة (QC)." },
+      { en: "Internal failure cost", ar: "تكلفة الفشل الداخلي", note: "إصلاح العيوب قبل تسليم المنتج للعميل (مثل Rework)." },
+      { en: "Critical control point", ar: "نقطة تحكم حرجة", note: "خطوة حاسمة لمنع أو تقليل خطر إلى حد مقبول." }
+    ];
+
+    const userAnswers = {};
+    let currentFilter = "all";
+
+    function renderMCQ() {
+      const container = document.getElementById("mcqContainer");
+      container.innerHTML = "";
+
+      const filtered = mcqData.filter(item => {
+        const chosen = userAnswers[item.id];
+        if (currentFilter === "unanswered") return chosen === undefined;
+        if (currentFilter === "wrong") return chosen !== undefined && chosen !== item.ans;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color: var(--muted);">لا توجد أسئلة مطابقة لهذا الفلتر حاليًا.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const chosen = userAnswers[item.id];
+        const isAnswered = chosen !== undefined;
+
+        const optionsHtml = item.options.map((opt, idx) => {
+          let cls = "option-btn";
+          let statusIcon = "";
+          if (isAnswered) {
+            if (idx === item.ans) {
+              cls += " correct";
+              statusIcon = "✓";
+            } else if (idx === chosen && chosen !== item.ans) {
+              cls += " wrong";
+              statusIcon = "✕";
+            }
+          }
+          return `
+            <button class="${cls}" ${isAnswered ? "disabled" : ""} onclick="selectOption(${item.id}, ${idx})">
+              <span>${opt}</span>
+              <span>${statusIcon}</span>
+            </button>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">Question # II — سؤال ${item.id}</span>
+            <span style="font-size: 0.85rem; color: var(--muted);">1 Point</span>
+          </div>
+          <div class="q-text ltr">${item.id}- ${item.q}</div>
+          <div class="translation-box"><strong>الترجمة:</strong> ${item.ar}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="explanation ${isAnswered ? "show" : ""}">
+            <strong>الشرح:</strong> ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+      updateStats();
+      renderMCQ();
+    }
+
+    function updateStats() {
+      const total = mcqData.length;
+      const answeredIds = Object.keys(userAnswers);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+
+      answeredIds.forEach(id => {
+        const q = mcqData.find(x => x.id === Number(id));
+        if (q && userAnswers[id] === q.ans) correctCount++;
+      });
+
+      const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      document.getElementById("scoreVal").textContent = `${correctCount}/${total}`;
+      document.getElementById("answeredVal").textContent = answeredCount;
+      document.getElementById("accVal").textContent = `${acc}%`;
+    }
+
+    function renderDictionary(query = "") {
+      const grid = document.getElementById("dictGrid");
+      const q = query.trim().toLowerCase();
+      const list = dictionary.filter(item =>
+        item.en.toLowerCase().includes(q) ||
+        item.ar.toLowerCase().includes(q) ||
+        item.note.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = list.map(item => `
+        <div class="dict-card">
+          <div class="dict-en">${item.en}</div>
+          <div class="dict-ar">${item.ar}</div>
+          <div class="dict-note">${item.note}</div>
+        </div>
+      `).join("") || `<p style="color: var(--muted);">لا توجد نتائج مطابقة للبحث.</p>`;
+    }
+
+    function toggleEssay(headerEl) {
+      const body = headerEl.nextElementSibling;
+      body.classList.toggle("open");
+    }
+
+    // Tabs switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Filters
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        renderMCQ();
+      });
+    });
+
+    // Toggle translations
+    document.getElementById("toggleTransBtn").addEventListener("click", () => {
+      document.body.classList.toggle("show-translations");
+    });
+
+    // Study mode: reveal all answers
+    document.getElementById("studyModeBtn").addEventListener("click", () => {
+      mcqData.forEach(item => {
+        userAnswers[item.id] = item.ans;
+      });
+      updateStats();
+      renderMCQ();
+    });
+
+    // Reset quiz
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      updateStats();
+      renderMCQ();
+    });
+
+    // Dictionary search
+    document.getElementById("dictSearch").addEventListener("input", (e) => {
+      renderDictionary(e.target.value);
+    });
+
+    // Initial render
+    updateStats();
+    renderMCQ();
+    renderDictionary();
+  </script>
+</body>
+</html>
