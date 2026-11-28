@@ -2,1802 +2,2014 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>بنك أسئلة وامتحان تكنولوجيا الإنتاج - MITU</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام إدارة العمليات والمنشآت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #0f4c81;
-      --primary-light: #e0f2fe;
-      --accent: #0284c7;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warning: #d97706;
-      --border: #e2e8f0;
-      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-
-    body.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-light: #0c4a6e;
-      --accent: #0ea5e9;
-      --success: #22c55e;
-      --success-bg: #14532d;
+      --bg-main: #090d16;
+      --bg-panel: #111827;
+      --bg-card: #161f30;
+      --bg-input: #0d1320;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-gold: #d4af37;
+      --accent-gold-hover: #e5c158;
+      --accent-blue: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
       --danger: #ef4444;
-      --danger-bg: #7f1d1d;
-      --border: #334155;
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', sans-serif;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.08), transparent 45%),
+                  var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
       line-height: 1.6;
-      padding-top: 66px;
-      padding-bottom: 35px;
-      transition: background-color 0.25s, color 0.25s;
     }
 
-    /* Top App Bar with Right Icons */
-    .topbar {
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 58px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      z-index: 1000;
-      box-shadow: var(--shadow);
-    }
+    .hidden { display: none !important; }
 
-    .nav-icons {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
+    /* ---------------- LOGIN SCREEN ---------------- */
+    .login-wrapper {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
+      padding: 24px;
     }
 
-    .icon-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .icon-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
-    .brand-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 12px;
-    }
-
-    /* Mode & Controls Bar */
-    .control-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .mode-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .sub-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .action-pill {
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      flex: 1;
-      text-align: center;
-    }
-
-    .action-pill.active-lang {
-      background: var(--warning);
-      color: #fff;
-      border-color: var(--warning);
-    }
-
-    .timer-box {
-      background: var(--danger-bg);
-      color: var(--danger);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      font-size: 0.92rem;
-      display: none;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .timer-box.visible {
-      display: inline-flex;
-    }
-
-    /* Section Quick Tabs */
-    .section-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .sec-tab-btn {
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .sec-tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Section Cards */
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--primary-light);
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-
-    .section-header h2 {
-      font-size: 1.02rem;
-      color: var(--primary);
-    }
-
-    .badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 3px 9px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    /* Progress Bar */
-    .progress-wrap {
-      margin-bottom: 12px;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .progress-track {
+    .login-card {
       width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border-radius: 99px;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(22, 31, 48, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow-luxury);
+      text-align: center;
+      position: relative;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
-    .progress-fill {
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-blue), transparent);
+    }
+
+    .profile-avatar-box {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-blue));
+      position: relative;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.25);
+    }
+
+    .profile-avatar-inner {
+      width: 100%;
       height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    /* Single Question Card */
-    .q-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--bg);
-    }
-
-    .q-sheet-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--primary-light);
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .q-title {
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 12px;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .q-ar-text {
-      display: none;
-      direction: rtl;
-      text-align: right;
-      font-size: 0.88rem;
-      color: var(--warning);
-      font-weight: 700;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .q-ar-text.show {
-      display: block;
-    }
-
-    .options-list {
+      border-radius: 50%;
+      background: var(--bg-input);
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .opt-btn {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.9rem;
-      text-align: left;
-      cursor: pointer;
-      transition: 0.15s;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .opt-ar {
-      display: none;
-      direction: rtl;
-      text-align: right;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .opt-ar.show {
-      display: block;
-    }
-
-    .opt-btn.selected {
-      border-color: var(--accent);
-      background: var(--primary-light);
-      font-weight: 700;
-    }
-
-    .opt-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .opt-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .feedback-banner {
-      display: none;
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .feedback-banner.ok {
-      display: block;
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .feedback-banner.bad {
-      display: block;
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .q-nav-bar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-top: 14px;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--accent-gold);
     }
 
-    .nav-step-btn {
-      padding: 10px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.86rem;
+    .profile-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
       cursor: pointer;
-      flex: 1;
-    }
-
-    .nav-step-btn.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .nav-step-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .explanation-box {
-      display: none;
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 9px;
-      background: var(--card);
-      border-right: 4px solid var(--success);
-      font-size: 0.86rem;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .explanation-box.show {
-      display: block;
-    }
-
-    /* Drawings & Problems Blocks */
-    .problem-block {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
       margin-bottom: 14px;
-      background: var(--bg);
+      transition: 0.2s;
     }
 
-    .problem-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      gap: 6px;
+    .photo-upload-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
     }
 
-    .problem-tag {
-      background: var(--warning);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .drawing-tag {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .toggle-ans-btn {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--primary);
-      background: transparent;
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .diagram-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      margin: 10px 0;
-      text-align: center;
-      overflow-x: auto;
-    }
-
-    .diagram-box svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .solution-steps {
-      display: none;
-      margin-top: 10px;
-      padding: 12px;
-      background: var(--card);
-      border-radius: 10px;
-      border-right: 4px solid var(--primary);
-      font-size: 0.86rem;
-    }
-
-    .solution-steps.show {
-      display: block;
-    }
-
-    .math-line {
-      direction: ltr;
-      text-align: left;
-      font-family: "Courier New", monospace;
-      background: var(--bg);
-      padding: 7px 9px;
-      border-radius: 6px;
-      margin: 6px 0;
-      font-weight: 700;
-      overflow-x: auto;
-      font-size: 0.82rem;
-    }
-
-    .self-grade-check {
-      display: flex;
-      margin-top: 10px;
-      padding: 8px;
-      background: var(--primary-light);
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    /* Finish & Mistakes Review Panel */
-    .finish-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      background: var(--success);
-      color: #fff;
-      font-size: 1rem;
+    .owner-name {
+      font-size: 22px;
       font-weight: 800;
-      cursor: pointer;
-      margin-top: 8px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
     }
 
-    .result-panel {
-      display: none;
-      background: var(--card);
-      border: 2px solid var(--primary);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
     }
 
-    .result-panel.show {
+    .form-group {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .form-label {
       display: block;
-    }
-
-    .score-header {
-      text-align: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .score-big {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--success);
-      margin: 4px 0;
-    }
-
-    .mistakes-box {
-      margin-top: 12px;
-    }
-
-    .mistakes-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--danger);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mistake-card {
-      background: var(--bg);
-      border: 1px solid var(--danger);
-      border-right: 4px solid var(--danger);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
-
-    .mistake-q {
-      font-weight: 700;
-      direction: ltr;
-      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
       margin-bottom: 6px;
     }
 
-    .mistake-ans-row {
-      direction: ltr;
-      text-align: left;
-      padding: 4px 0;
+    .form-control, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .pass-input-center {
+      text-align: center;
+      letter-spacing: 4px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), #b8911e);
+      color: #090d16;
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--accent-gold-hover), var(--accent-gold));
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .security-alert {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      text-align: right;
+    }
+
+    /* ---------------- APP SHELL ---------------- */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 270px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .sidebar-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-gold);
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      transition: 0.2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(59, 130, 246, 0.08));
+      border-color: var(--border-gold);
+      color: var(--accent-gold);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 24px 28px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      margin-bottom: 24px;
+    }
+
+    .role-badge {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid var(--border-gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .stat-title {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      color: var(--text-secondary);
+      font-weight: 700;
+      background: rgba(13, 19, 32, 0.55);
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 18px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-success { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pill-warning { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .pill-danger  { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .pill-info    { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        right: -280px;
+        transition: right 0.25s ease;
+      }
+      .sidebar.open { right: 0; }
+      .main-content { padding: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top App Bar with Right Icons -->
-  <header class="topbar">
-    <nav class="nav-icons" aria-label="التنقل السريع">
-      <button class="icon-btn active" onclick="scrollToSection('mcq-section', this)" title="قسم الاختيار من متعدد">
-        <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      </button>
-      <button class="icon-btn" onclick="scrollToSection('drawings-section', this)" title="قسم الرسومات والمنحنيات">
-        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
-      </button>
-      <button class="icon-btn" onclick="scrollToSection('problems-section', this)" title="قسم المسائل والمقالي">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-      </button>
-      <button class="icon-btn" onclick="setMode('exam')" title="امتحان ساعة">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      </button>
-      <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الليلي">
-        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
-    </nav>
-    <div class="brand-title">تكنولوجيا الإنتاج • MITU</div>
-  </header>
-
-  <main class="container" id="top">
-    <!-- Control Panel -->
-    <section class="control-panel">
-      <div class="mode-switch">
-        <button id="btn-study" class="mode-btn active" onclick="setMode('study')">📖 وضع المذاكرة</button>
-        <button id="btn-exam" class="mode-btn" onclick="setMode('exam')">⏱️ امتحان (ساعة)</button>
-      </div>
-      <div class="sub-controls">
-        <button id="btn-translate" class="action-pill" onclick="toggleTranslation()">🌐 ترجمة السؤال والإجابة</button>
-        <button id="btn-show-ans" class="action-pill" onclick="toggleCurrentAnswer()">👁️ إظهار الإجابة</button>
-        <div id="timer-display" class="timer-box">⏳ <span id="time-text">60:00</span></div>
-      </div>
-    </section>
-
-    <!-- Section Navigation Bar -->
-    <nav class="section-tabs">
-      <button class="sec-tab-btn active" onclick="scrollToSection('mcq-section', this)">1️⃣ قسم اختر (54)</button>
-      <button class="sec-tab-btn" onclick="scrollToSection('drawings-section', this)">2️⃣ قسم الرسم (4)</button>
-      <button class="sec-tab-btn" onclick="scrollToSection('problems-section', this)">3️⃣ قسم المسائل (7)</button>
-    </nav>
-
-    <!-- Result & Mistakes Review Panel -->
-    <section id="result-panel" class="result-panel">
-      <div class="score-header">
-        <h3>📊 نتيجتك النهائية</h3>
-        <div class="score-big" id="score-text">0 / 61</div>
-        <p id="score-msg" style="font-size: 0.88rem; color: var(--muted);"></p>
-        <button class="action-pill" style="margin-top: 10px; width: 100%;" onclick="restartQuiz()">🔄 إعادة الاختبار من البداية</button>
-      </div>
-      <div id="mistakes-container" class="mistakes-box"></div>
-    </section>
-
-    <!-- SECTION 1: MCQ SECTION -->
-    <section id="mcq-section" class="section-card">
-      <div class="section-header">
-        <h2>1️⃣ قسم الاختيار من متعدد (MCQ)</h2>
-        <span class="badge" id="q-counter-badge">1 / 54</span>
+  <!-- ==================== شاشة تسجيل الدخول بكلمة السر فقط ==================== -->
+  <section id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="profile-avatar-box">
+        <div id="loginAvatarContainer" class="profile-avatar-inner">ت</div>
       </div>
 
-      <div class="progress-wrap">
-        <div class="progress-info">
-          <span id="answered-count-text">تم حل: 0 من 54</span>
-          <span id="progress-pct-text">0%</span>
+      <label class="photo-upload-btn" for="avatarFileInput">
+        <span>تغيير الصورة الشخصية</span>
+      </label>
+      <input type="file" id="avatarFileInput" accept="image/*" class="hidden" />
+
+      <div class="owner-name">توماس عاطف</div>
+      <div class="login-subtitle">بوابة الدخول الآمنة • أدخل كلمة المرور الخاصة بصلاحيتك</div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="loginPassword" style="text-align:center;">كلمة المرور (رمز الدخول)</label>
+          <input type="password" id="loginPassword" class="form-control pass-input-center" required placeholder="••••••" autofocus />
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
+
+        <button type="submit" id="loginBtn" class="btn btn-gold">دخول إلى النظام</button>
+      </form>
+
+      <div id="loginAlert" class="security-alert hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== النظام الرئيسي بعد الدخول ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img id="sidebarAvatarImg" src="" alt="توماس عاطف" class="hidden" />
+        <div id="sidebarAvatarFallback" class="profile-avatar-inner" style="width:44px;height:44px;font-size:18px;border-radius:50%;border:2px solid var(--accent-gold);">ت</div>
+        <div>
+          <div style="font-weight:800;font-size:14px;">توماس عاطف</div>
+          <div style="font-size:11px;color:var(--text-secondary);">نظام الإدارة والصلاحيات</div>
         </div>
       </div>
 
-      <div id="single-mcq-holder"></div>
+      <nav id="navMenu"></nav>
 
-      <div class="q-nav-bar">
-        <button class="nav-step-btn" id="prev-q-btn" onclick="prevQuestion()">⬅️ السابق</button>
-        <button class="nav-step-btn primary" id="next-q-btn" onclick="nextQuestion()">التالي ➡️</button>
+      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);">
+        <button class="btn btn-danger" style="width:100%;" onclick="logoutUser()">تسجيل الخروج الآمن</button>
       </div>
-    </section>
+    </aside>
 
-    <!-- SECTION 2: DRAWINGS & DIAGRAMS SECTION -->
-    <section id="drawings-section" class="section-card">
-      <div class="section-header">
-        <h2>2️⃣ قسم الرسومات والمنحنيات الهندسية</h2>
-        <span class="badge">4 رسومات أساسية</span>
-      </div>
-
-      <!-- Drawing 1: Stress-Strain Curve -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="drawing-tag">رسمة 1 • منحنى الإجهاد والانفعال (Stress–Strain Curve)</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('draw-1')">بيانات الرسمة</button>
-        </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 360 215" width="340" height="200">
-            <line x1="50" y1="180" x2="50" y2="20" stroke="#1e293b" stroke-width="2"/>
-            <line x1="50" y1="180" x2="335" y2="180" stroke="#1e293b" stroke-width="2"/>
-            <path d="M 50 180 L 125 95 Q 145 72 175 68 Q 225 42 260 55 L 305 78" fill="none" stroke="#0f4c81" stroke-width="2.5"/>
-            <line x1="65" y1="180" x2="155" y2="78" stroke="#64748b" stroke-dasharray="4"/>
-            <circle cx="125" cy="95" r="4.5" fill="#dc2626"/><text x="132" y="102" font-size="11" font-weight="bold" fill="#dc2626">A</text>
-            <circle cx="138" cy="82" r="4.5" fill="#dc2626"/><text x="115" y="78" font-size="11" font-weight="bold" fill="#dc2626">B</text>
-            <circle cx="155" cy="72" r="4.5" fill="#dc2626"/><text x="150" y="60" font-size="11" font-weight="bold" fill="#dc2626">C</text>
-            <circle cx="232" cy="48" r="4.5" fill="#dc2626"/><text x="228" y="38" font-size="11" font-weight="bold" fill="#dc2626">D</text>
-            <circle cx="305" cy="78" r="4.5" fill="#dc2626"/><text x="312" y="82" font-size="11" font-weight="bold" fill="#dc2626">F</text>
-            <text x="10" y="32" font-size="11" font-weight="bold" fill="#0f4c81">[1] Stress (Pa)</text>
-            <text x="275" y="198" font-size="11" font-weight="bold" fill="#0f4c81">[2] Strain</text>
-          </svg>
-        </div>
-        <div id="draw-1" class="solution-steps show">
-          <div class="math-line">
-            1: Stress (Pa) [الإجهاد] | 2: Strain [الانفعال]<br>
-            A: Proportional limit [حد التناسب] | B: Elastic limit [حد المرونة]<br>
-            C: Yield stress [إجهاد الخضوع] | D: Ultimate strength [أقصى مقاومة للشد]<br>
-            F: Fracture strength [مقاومة الكسر]
+    <main class="main-content">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn btn-outline mobile-menu-btn" onclick="toggleSidebar()">القائمة</button>
+          <div>
+            <h1 id="pageTitle" style="font-size:20px;font-weight:800;">لوحة التحكم الرئيسية</h1>
+            <div id="currentUserInfo" style="font-size:12px;color:var(--text-secondary);"></div>
           </div>
         </div>
-      </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="currentRoleBadge" class="role-badge">الصلاحية</span>
+          <button id="resetBtn" class="btn btn-outline" onclick="resetSystemData()">تصفير كل البيانات</button>
+        </div>
+      </header>
 
-      <!-- Drawing 2: Cu-Ni Isomorphous Phase Diagram -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="drawing-tag">رسمة 2 • منحنى أطوار النحاس والنيكل (Cu–Ni)</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('draw-2')">بيانات الرسمة</button>
-        </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 360 220" width="340" height="205">
-            <line x1="45" y1="20" x2="45" y2="180" stroke="#1e293b" stroke-width="2"/>
-            <line x1="45" y1="180" x2="330" y2="180" stroke="#1e293b" stroke-width="2"/>
-            <path d="M 45 160 Q 170 95 330 40" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
-            <path d="M 45 160 Q 200 120 330 40" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
-            <line x1="120" y1="115" x2="185" y2="115" stroke="#0284c7" stroke-width="2"/>
-            <circle cx="145" cy="115" r="4.5" fill="#0f4c81"/>
-            <text x="142" y="107" font-size="11" font-weight="bold" fill="#0f4c81">B (35%)</text>
-            <line x1="120" y1="115" x2="120" y2="180" stroke="#0284c7" stroke-dasharray="3"/>
-            <line x1="145" y1="115" x2="145" y2="180" stroke="#0f4c81" stroke-dasharray="3"/>
-            <line x1="185" y1="115" x2="185" y2="180" stroke="#0284c7" stroke-dasharray="3"/>
-            <text x="108" y="194" font-size="10" fill="#0284c7" font-weight="bold">CL=31.5</text>
-            <text x="140" y="206" font-size="10" fill="#0f4c81" font-weight="bold">C0=35</text>
-            <text x="175" y="194" font-size="10" fill="#0284c7" font-weight="bold">Cα=42.5</text>
-            <text x="8" y="162" font-size="10" fill="#334155" font-weight="bold">1085°C</text>
-            <text x="8" y="118" font-size="10" fill="#0284c7" font-weight="bold">1250°C</text>
-            <text x="275" y="34" font-size="10" fill="#334155" font-weight="bold">1453°C</text>
-            <text x="120" y="50" font-size="12" font-weight="bold" fill="#334155">Liquid (L)</text>
-            <text x="230" y="150" font-size="12" font-weight="bold" fill="#334155">Solid (α)</text>
-          </svg>
-        </div>
-        <div id="draw-2" class="solution-steps show">
-          <div class="math-line">
-            • Pure Cu melting point = 1085°C | Pure Ni melting point = 1453°C<br>
-            • Upper curve: Liquidus line | Lower curve: Solidus line<br>
-            • Horizontal blue line: Tie line at 1250°C
+      <!-- قسم النظرة العامة -->
+      <section id="tab-overview" class="tab-section">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">مراحل التشغيل الحالية</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المرحلة</th>
+                    <th>البيان التفصيلي</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewStagesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">سجل الأمان ومراقبة الدخول</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الوقت</th>
+                    <th>الصلاحية</th>
+                    <th>الحدث</th>
+                  </tr>
+                </thead>
+                <tbody id="securityLogsBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Drawing 3: Pb-Sn Eutectic Phase Diagram -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="drawing-tag">رسمة 3 • منحنى أطوار الرصاص والقصدير (Pb–Sn)</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('draw-3')">بيانات الرسمة</button>
+      <!-- 1. مكن حقن البلاستيك -->
+      <section id="tab-injection" class="tab-section hidden">
+        <div id="injectionAccessNotice" class="security-alert hidden" style="margin-bottom:16px;"></div>
+
+        <div id="injectionFormPanel" class="panel">
+          <div class="panel-header">
+            <div class="panel-title">مكن التشغيل — حقن البلاستيك (كل نوع بلاستيك مستقل)</div>
+          </div>
+          <form id="injectionForm" onsubmit="addInjectionRun(event)">
+            <div class="form-row">
+              <div>
+                <label class="form-label">الماكينة</label>
+                <input type="text" id="injMachine" class="form-control" required placeholder="مثال: ماكينة حقن #01" />
+              </div>
+              <div>
+                <label class="form-label">نوع البلاستيك</label>
+                <select id="injPlasticType" class="form-select" required>
+                  <option value="ABS (مقاوم للصدمات والحرارة)">ABS (مقاوم للصدمات والحرارة)</option>
+                  <option value="PP (بولي بروبيلين للهيكل الداخلي)">PP (بولي بروبيلين للهيكل الداخلي)</option>
+                  <option value="PC (بولي كربونات عالي الصلابة)">PC (بولي كربونات عالي الصلابة)</option>
+                  <option value="PA66 / نايلون (أجزاء ميكانيكية)">PA66 / نايلون (أجزاء ميكانيكية)</option>
+                  <option value="PVC / خامة أخرى">PVC / خامة أخرى</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">درجة حرارة الحقن (°C)</label>
+                <input type="number" id="injTemp" class="form-control" required min="100" max="400" placeholder="235" />
+              </div>
+              <div>
+                <label class="form-label">الكمية المنتجة (قطعة)</label>
+                <input type="number" id="injQty" class="form-control" required min="1" placeholder="0" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">تسجيل تشغيلة حقن البلاستيك</button>
+          </form>
         </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 360 220" width="340" height="205">
-            <line x1="45" y1="20" x2="45" y2="180" stroke="#1e293b" stroke-width="2"/>
-            <line x1="45" y1="180" x2="330" y2="180" stroke="#1e293b" stroke-width="2"/>
-            <line x1="95" y1="95" x2="320" y2="95" stroke="#b91c1c" stroke-width="2.5"/>
-            <path d="M 45 30 Q 80 65 95 95 Q 70 130 58 175" fill="none" stroke="#b91c1c" stroke-width="2"/>
-            <path d="M 45 30 L 215 95 L 330 65" fill="none" stroke="#b91c1c" stroke-width="2"/>
-            <path d="M 330 65 Q 320 80 320 95 Q 322 135 325 175" fill="none" stroke="#b91c1c" stroke-width="2"/>
-            <line x1="75" y1="125" x2="322" y2="125" stroke="#0284c7" stroke-width="2"/>
-            <circle cx="155" cy="125" r="4.5" fill="#0f4c81"/>
-            <text x="148" y="117" font-size="11" font-weight="bold" fill="#0f4c81">B (40% Sn)</text>
-            <text x="60" y="194" font-size="10" fill="#0284c7" font-weight="bold">Cα=11</text>
-            <text x="142" y="194" font-size="10" fill="#0f4c81" font-weight="bold">C1=40</text>
-            <text x="300" y="194" font-size="10" fill="#0284c7" font-weight="bold">Cβ=98</text>
-            <text x="10" y="128" font-size="10" fill="#0284c7" font-weight="bold">150°C</text>
-            <text x="165" y="55" font-size="12" font-weight="bold" fill="#334155">Liquid</text>
-            <text x="180" y="155" font-size="12" font-weight="bold" fill="#334155">α + β</text>
-          </svg>
-        </div>
-        <div id="draw-3" class="solution-steps show">
-          <div class="math-line">
-            • Eutectic horizontal line at 183°C (61.9 wt% Sn)<br>
-            • Tie line at 150°C intersects α/(α+β) at Cα ≈ 11% Sn and (α+β)/β at Cβ ≈ 98% Sn
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">سجل تشغيلات حقن البلاستيك</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الماكينة</th>
+                  <th>نوع البلاستيك</th>
+                  <th>الحرارة</th>
+                  <th>الكمية</th>
+                  <th>الوقت</th>
+                </tr>
+              </thead>
+              <tbody id="injectionTableBody"></tbody>
+            </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Drawing 4: Crystal Structures (BCC, FCC, HCP) -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="drawing-tag">رسمة 4 • الخلايا البلورية (BCC / FCC / HCP)</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('draw-4')">بيانات الرسمة</button>
-        </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 360 155" width="340" height="145">
-            <!-- BCC -->
-            <rect x="20" y="30" width="75" height="75" fill="none" stroke="#0f4c81" stroke-width="2"/>
-            <line x1="20" y1="105" x2="95" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="3"/>
-            <circle cx="57" cy="67" r="14" fill="#38bdf8" opacity="0.85" stroke="#0f4c81"/>
-            <circle cx="20" cy="30" r="8" fill="#0f4c81"/><circle cx="95" cy="30" r="8" fill="#0f4c81"/>
-            <circle cx="20" cy="105" r="8" fill="#0f4c81"/><circle cx="95" cy="105" r="8" fill="#0f4c81"/>
-            <text x="42" y="130" font-size="11" font-weight="bold" fill="#0f4c81">BCC (2 atoms)</text>
-            <text x="35" y="145" font-size="10" fill="#334155">4r = √3·a</text>
+      <!-- 2. استيراد وتجميع المواتير -->
+      <section id="tab-motors" class="tab-section hidden">
+        <div id="motorsAccessNotice" class="security-alert hidden" style="margin-bottom:16px;"></div>
 
-            <!-- FCC -->
-            <rect x="140" y="30" width="75" height="75" fill="none" stroke="#16a34a" stroke-width="2"/>
-            <line x1="140" y1="105" x2="215" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="3"/>
-            <circle cx="177" cy="67" r="14" fill="#4ade80" opacity="0.85" stroke="#16a34a"/>
-            <circle cx="140" cy="30" r="8" fill="#16a34a"/><circle cx="215" cy="30" r="8" fill="#16a34a"/>
-            <circle cx="140" cy="105" r="8" fill="#16a34a"/><circle cx="215" cy="105" r="8" fill="#16a34a"/>
-            <text x="160" y="130" font-size="11" font-weight="bold" fill="#16a34a">FCC (4 atoms)</text>
-            <text x="155" y="145" font-size="10" fill="#334155">4r = √2·a</text>
+        <div id="motorsFormsGrid" class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">استيراد مواتير من الصين</div>
+            </div>
+            <form id="importMotorForm" onsubmit="addMotorBatch(event)">
+              <div class="form-row">
+                <div>
+                  <label class="form-label">رقم الشحنة / الحاوية</label>
+                  <input type="text" id="motorBatchCode" class="form-control" required placeholder="رقم الشحنة" />
+                </div>
+                <div>
+                  <label class="form-label">طراز الموتور</label>
+                  <input type="text" id="motorModel" class="form-control" required placeholder="طراز الموتور" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="form-label">عدد المواتير المستوردة</label>
+                  <input type="number" id="motorQty" class="form-control" required min="1" placeholder="0" />
+                </div>
+                <div>
+                  <label class="form-label">حالة الشحنة</label>
+                  <select id="motorStatus" class="form-select">
+                    <option value="تم الاستلام بالمخزن">تم الاستلام بالمخزن</option>
+                    <option value="في الطريق من الصين">في الطريق من الصين</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">إضافة شحنة مواتير</button>
+            </form>
+          </div>
 
-            <!-- HCP -->
-            <polygon points="295,25 325,38 325,95 295,110 265,95 265,38" fill="none" stroke="#d97706" stroke-width="2"/>
-            <line x1="265" y1="38" x2="325" y2="38" stroke="#d97706" stroke-dasharray="2"/>
-            <line x1="265" y1="95" x2="325" y2="95" stroke="#d97706" stroke-dasharray="2"/>
-            <circle cx="295" cy="67" r="9" fill="#fbbf24" stroke="#d97706"/>
-            <text x="275" y="130" font-size="11" font-weight="bold" fill="#d97706">HCP (6 atoms)</text>
-            <text x="272" y="145" font-size="10" fill="#334155">a = 2r, c/a=1.633</text>
-          </svg>
-        </div>
-        <div id="draw-4" class="solution-steps show">
-          <div class="math-line">
-            • BCC: 2 atoms/cell | APF = 0.68 | Examples: Ferrite (α-Fe), Cr, W<br>
-            • FCC: 4 atoms/cell | APF = 0.74 | Examples: Austenite (γ-Fe), Cu, Al, Ni<br>
-            • HCP: 6 atoms/cell | APF = 0.74 | Examples: Mg, Zn, Ti
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">تجميع الموتور مع البلاستيك</div>
+            </div>
+            <form id="assembleForm" onsubmit="addAssemblyRecord(event)">
+              <div class="form-row">
+                <div>
+                  <label class="form-label">طراز الموتور</label>
+                  <input type="text" id="asmMotorModel" class="form-control" required placeholder="طراز الموتور" />
+                </div>
+                <div>
+                  <label class="form-label">نوع البلاستيك المستخدم</label>
+                  <select id="asmPlasticType" class="form-select">
+                    <option value="ABS">ABS</option>
+                    <option value="PP">PP</option>
+                    <option value="PC">PC</option>
+                    <option value="PA66 / نايلون">PA66 / نايلون</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="form-label">عدد الأجهزة المجمعة</label>
+                  <input type="number" id="asmQty" class="form-control" required min="1" placeholder="0" />
+                </div>
+                <div>
+                  <label class="form-label">خط التجميع</label>
+                  <input type="text" id="asmLine" class="form-control" required placeholder="رقم / اسم الخط" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold">تسجيل عملية التجميع</button>
+            </form>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 3: PROBLEMS & ESSAYS SECTION (LAST SECTION) -->
-    <section id="problems-section" class="section-card">
-      <div class="section-header">
-        <h2>3️⃣ قسم المسائل الكبيرة والأسئلة المقالية</h2>
-        <span class="badge">7 مسائل شاملة</span>
-      </div>
-
-      <!-- Problem 1: Cu-Ni Phase Diagram -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 1 • منحنى الأطوار Cu-Ni</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-1')">إظهار الحل</button>
-        </div>
-        <div class="q-title">
-          Using the Copper–Nickel (Cu–Ni) phase diagram (Drawing 2), for a 35 wt% Ni – 65 wt% Cu alloy at point B (1250°C), determine: (1) Phases present, (2) Compositions of phases, (3) Mass fractions of each phase.
-          <div class="q-ar-text">باستخدام منحنى الأطوار (نحاس-نيكل) لسبيكة 35% نيكل و65% نحاس عند نقطة B (1250°C)، أوجد: (1) الأطوار الموجودة، (2) تركيب كل طور، (3) الكسر الوزني لكل طور.</div>
-        </div>
-        <div id="sol-1" class="solution-steps">
-          <strong>1) الأطوار الموجودة:</strong> Both α (solid) and Liquid (L) phases coexist: (α + L)
-          <div class="math-line">C0 = 35 wt% Ni - 65 wt% Cu | CL = 31.5 wt% Ni | Cα = 42.5 wt% Ni<br>WL = (42.5 - 35) / (42.5 - 31.5) = 0.68 (68%)<br>Wα = (35 - 31.5) / (42.5 - 31.5) = 0.32 (32%)</div>
-        </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 1: منحنى الأطوار Cu-Ni"> حليت المسألة دي صح</label>
-      </div>
-
-      <!-- Problem 2: Pb-Sn Phase Diagram -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 2 • منحنى الأطوار Pb-Sn</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-2')">إظهار الحل</button>
-        </div>
-        <div class="q-title">
-          For a 40 wt% Sn – 60 wt% Pb alloy at 150°C (Drawing 3), determine: (a) Phases present, (b) Compositions of phases, (c) Mass fraction of each phase.
-          <div class="q-ar-text">لسبيكة 40% قصدير و60% رصاص عند درجة حرارة 150°C، حدد: (أ) الأطوار الموجودة، (ب) تركيب الأطوار، (ج) الكسر الوزني لكل طور.</div>
-        </div>
-        <div id="sol-2" class="solution-steps">
-          <strong>(a) الأطوار:</strong> (α + β) solid phases coexist.
-          <div class="math-line">Cα ≈ 11 wt% Sn – 89 wt% Pb | Cβ ≈ 98 wt% Sn – 2 wt% Pb<br>Wα = (98 - 40) / (98 - 11) = 0.67 (67%)<br>Wβ = (40 - 11) / (98 - 11) = 0.33 (33%)</div>
-        </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 2: منحنى الأطوار Pb-Sn"> حليت المسألة دي صح</label>
-      </div>
-
-      <!-- Problem 3: Crystal Structures (BCC, FCC, HCP) -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 3 • البنية البلورية (Sheet 3 - محلول ومراجع)</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-3')">إظهار الحل</button>
-        </div>
-        <div class="q-title">
-          Derive the Atomic Packing Factor (APF), number of atoms per unit cell, and lattice parameter (a) in terms of atomic radius (r) for: (1) BCC, (2) FCC, and (3) HCP crystal structures.
-          <div class="q-ar-text">استنتج معامل التعبئة الذرية (APF) وعدد الذرات في الخلية وطول الضلع (a) بدلالة نصف القطر الذري (r) لكل من: BCC و FCC و HCP.</div>
-        </div>
-        <div id="sol-3" class="solution-steps">
-          <strong>1) BCC (Body-Centered Cubic):</strong>
-          <div class="math-line">Atoms/cell = (8 × 1/8) + 1 = 2 atoms | 4r = √3·a ⇒ a = 4r / √3<br>V_cell = a³ = (4r / √3)³ = 64r³ / (3√3)<br>APF = [2 × (4/3)πr³] / [64r³ / (3√3)] = (π√3) / 8 ≈ 0.68 (68%)</div>
-          <strong>2) FCC (Face-Centered Cubic):</strong>
-          <div class="math-line">Atoms/cell = (8 × 1/8) + (6 × 1/2) = 4 atoms | 4r = √2·a ⇒ a = 2√2·r<br>V_cell = a³ = 16√2·r³<br>APF = [4 × (4/3)πr³] / [16√2·r³] = π / (3√2) ≈ 0.74 (74%)</div>
-          <strong>3) HCP (Hexagonal Close-Packed):</strong>
-          <div class="math-line">Atoms/cell = (12 × 1/6) + (2 × 1/2) + 3 = 6 atoms | a = 2r, c/a = 1.633<br>V_cell = 6 × (√3/4)a² × c ≈ 33.94 r³<br>APF = [6 × (4/3)πr³] / V_cell = π / (3√2) ≈ 0.74 (74%)</div>
-        </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 3: حسابات البنية البلورية BCC / FCC / HCP"> حليت المسألة دي صح</label>
-      </div>
-
-      <!-- Problem 4: Stress-Strain Curve -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 4 • نقاط منحنى الإجهاد والانفعال</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-4')">إظهار الحل</button>
-        </div>
-        <div class="q-title">
-          Define Elastic Limit, Yield Stress, Ultimate Strength, Fracture Strength, Toughness, and Fatigue.
-          <div class="q-ar-text">عرّف كلاً من: حد المرونة، إجهاد الخضوع، أقصى مقاومة للشد، مقاومة الكسر، المتانة (Toughness)، والكلال (Fatigue).</div>
-        </div>
-        <div id="sol-4" class="solution-steps">
-          <div class="math-line">
-            • Elastic Limit (B): Max stress without permanent deformation.<br>
-            • Yield Stress (C): Stress at which permanent (plastic) deformation begins.<br>
-            • Ultimate Strength (D): Max stress a material withstands before necking/fracture.<br>
-            • Fracture Strength (F): Stress at which the material breaks.<br>
-            • Toughness: Ability to absorb energy and plastically deform without fracturing (J/m³).<br>
-            • Fatigue: Weakening of material caused by repeated cyclic loading below yield strength.
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">سجل استيراد وتجميع المواتير</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>النوع</th>
+                  <th>الطراز / الكود</th>
+                  <th>التفاصيل (بلاستيك / حالة)</th>
+                  <th>الكمية</th>
+                  <th>التاريخ</th>
+                </tr>
+              </thead>
+              <tbody id="motorsTableBody"></tbody>
+            </table>
           </div>
         </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 4: تعريفات الخواص الميكانيكية"> حليت المسألة دي صح</label>
-      </div>
+      </section>
 
-      <!-- Problem 5: Case Hardening & Iron-Carbon Phases -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 5 • التصلد السطحي وأطوار الصلب (Sheet 4)</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-5')">إظهار الحل</button>
+      <!-- 3. مكن طباعة الليزر -->
+      <section id="tab-laser" class="tab-section hidden">
+        <div id="laserAccessNotice" class="security-alert hidden" style="margin-bottom:16px;"></div>
+
+        <div id="laserFormPanel" class="panel">
+          <div class="panel-header">
+            <div class="panel-title">مكن طباعة الليزر — طباعة بيانات الجهاز</div>
+          </div>
+          <form id="laserForm" onsubmit="addLaserPrint(event)">
+            <div class="form-row">
+              <div>
+                <label class="form-label">الرقم التسلسلي للجهاز (Serial No)</label>
+                <input type="text" id="laserSerial" class="form-control" required placeholder="SN-..." />
+              </div>
+              <div>
+                <label class="form-label">الموديل / القدرة</label>
+                <input type="text" id="laserModel" class="form-control" required placeholder="بيانات الجهاز" />
+              </div>
+              <div>
+                <label class="form-label">عدد الوحدات المطبوعة</label>
+                <input type="number" id="laserQty" class="form-control" required min="1" placeholder="0" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">تسجيل طباعة ليزر</button>
+          </form>
         </div>
-        <div class="q-title">
-          (A) What is Case Hardening and what are its main methods?<br>
-          (B) Compare Austenite, Martensite, Pearlite, Ferrite, and Cementite.
-          <div class="q-ar-text">(أ) ما هو التصلد السطحي وما هي طرقه الرئيسية؟ (ب) قارن بين الأوستنيت، المارتنزيت، البرليت، الفيريت، والسمنتيت.</div>
-        </div>
-        <div id="sol-5" class="solution-steps">
-          <div class="math-line">
-            • Case Hardening: Thermo-chemical process enriching the surface with carbon/nitrogen (hard wear-resistant shell + soft tough core). Methods: Carburizing (850–950°C + Quenching), Nitriding, Flame/Induction hardening.<br>
-            • Austenite (γ): FCC, >723°C, up to 2.11% C, ductile & non-magnetic.<br>
-            • Martensite: BCT, rapid quenching, very hard & brittle.<br>
-            • Pearlite: Lamellar (Ferrite + Cementite) at 727°C, balanced strength & ductility.<br>
-            • Ferrite (α): BCC, max 0.02% C at room temp, soft & ductile.<br>
-            • Cementite (Fe3C): 6.67% C, extremely hard & brittle.
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">سجل طباعة الليزر لبيانات الأجهزة</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الرقم التسلسلي</th>
+                  <th>بيانات الجهاز / الموديل</th>
+                  <th>الكمية المطبوعة</th>
+                  <th>الوقت</th>
+                </tr>
+              </thead>
+              <tbody id="laserTableBody"></tbody>
+            </table>
           </div>
         </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 5: التصلد السطحي وأطوار الصلب"> حليت المسألة دي صح</label>
-      </div>
+      </section>
 
-      <!-- Problem 6: Manufacturing Processes & Casting -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 6 • عمليات التصنيع والسباكة</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-6')">إظهار الحل</button>
-        </div>
-        <div class="q-title">
-          (A) Classify Manufacturing Processes. (B) Define Casting and list its main types.
-          <div class="q-ar-text">(أ) صنّف عمليات التصنيع. (ب) عرّف عملية السباكة واذكر أنواعها الرئيسية.</div>
-        </div>
-        <div id="sol-6" class="solution-steps">
-          <div class="math-line">
-            1. Processing Operations: Shaping (Solidification, Particulate, Deformation, Material removal), Property-enhancing (Heat treatment), Surface processing (Cleaning, Coating).<br>
-            2. Assembly Operations: Permanent joining (Welding, Brazing & soldering, Adhesive bonding), Mechanical fastening (Threaded, Permanent).<br>
-            • Casting: Pouring molten liquid metal into a mould cavity of desired shape to solidify. Types: Sand, Shell, Investment, Die, Centrifugal casting.
+      <!-- 4. المحاسبة (مرتبات العمال + المشتريات) -->
+      <section id="tab-accounting" class="tab-section hidden">
+        <div id="accountingAccessNotice" class="security-alert hidden" style="margin-bottom:16px;"></div>
+
+        <div id="accountingFormsGrid" class="grid-2">
+          <!-- إضافة مرتبات العمال -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">إضافة مرتبات العمال</div>
+            </div>
+            <form id="salaryForm" onsubmit="addSalaryRecord(event)">
+              <div class="form-row">
+                <div>
+                  <label class="form-label">اسم العامل</label>
+                  <input type="text" id="salWorkerName" list="workersDatalist" class="form-control" required placeholder="اكتب اسم العامل أو اختر من القائمة" />
+                  <datalist id="workersDatalist"></datalist>
+                </div>
+                <div>
+                  <label class="form-label">الشهر</label>
+                  <input type="month" id="salMonth" class="form-control" value="2026-11" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="form-label">المرتب الأساسي (ج.م)</label>
+                  <input type="number" id="salBase" class="form-control" required min="0" placeholder="0" />
+                </div>
+                <div>
+                  <label class="form-label">حوافز / إضافي (ج.م)</label>
+                  <input type="number" id="salBonus" class="form-control" value="0" min="0" />
+                </div>
+                <div>
+                  <label class="form-label">خصومات (ج.م)</label>
+                  <input type="number" id="salDeduction" class="form-control" value="0" min="0" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold">حفظ واعتماد المرتب</button>
+            </form>
+          </div>
+
+          <!-- إضافة الحاجات التي تم شراؤها -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">إضافة الحاجات المشتراة</div>
+            </div>
+            <form id="purchaseForm" onsubmit="addPurchaseRecord(event)">
+              <div class="form-row">
+                <div>
+                  <label class="form-label">اسم الصنف / الحاجة المشتراة</label>
+                  <input type="text" id="purItem" class="form-control" required placeholder="اكتب اسم الصنف" />
+                </div>
+                <div>
+                  <label class="form-label">الفئة</label>
+                  <select id="purCategory" class="form-select">
+                    <option value="خامات بلاستيك">خامات بلاستيك</option>
+                    <option value="مواتير وقطع غيار">مواتير وقطع غيار</option>
+                    <option value="مستلزمات تشغيل وصيانة">مستلزمات تشغيل وصيانة</option>
+                    <option value="مصاريف تشغيل عامة">مصاريف تشغيل عامة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="form-label">التكلفة الإجمالية (ج.م)</label>
+                  <input type="number" id="purCost" class="form-control" required min="1" placeholder="0" />
+                </div>
+                <div>
+                  <label class="form-label">ملاحظات / المورد</label>
+                  <input type="text" id="purNotes" class="form-control" placeholder="اختياري" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">تسجيل المشتريات</button>
+            </form>
           </div>
         </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 6: تصنيف عمليات التصنيع والسباكة"> حليت المسألة دي صح</label>
-      </div>
 
-      <!-- Problem 7: Ferrous vs Nonferrous & Industries -->
-      <div class="problem-block">
-        <div class="problem-header">
-          <span class="problem-tag">مسألة 7 • المعادن الحديدية وغير الحديدية والصناعات</span>
-          <button class="toggle-ans-btn" onclick="toggleSolution('sol-7')">إظهار الحل</button>
-        </div>
-        <div class="q-title">
-          (1) Compare Ferrous and Nonferrous metals. (2) Differentiate between Primary, Secondary, and Tertiary industries, and define Capital Goods.
-          <div class="q-ar-text">(1) قارن بين المعادن الحديدية وغير الحديدية. (2) فرّق بين الصناعات الأولية والثانوية والثالثية، وعرّف السلع الرأسمالية.</div>
-        </div>
-        <div id="sol-7" class="solution-steps">
-          <div class="math-line">
-            • Ferrous: Contains iron, magnetic, low corrosion resistance, heavier.<br>
-            • Nonferrous: No iron, non-magnetic, high corrosion resistance, lighter (Brass = Cu+Zn, Bronze = Cu+Sn, Solder = Pb+Sn; Mercury is the only liquid nonferrous metal).<br>
-            • Industries: Primary (Mining/Agriculture), Secondary (Textiles/Electronics), Tertiary (Banking/Education). Capital goods: Equipment bought by companies to produce goods (e.g., Aircraft).
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">سجل مرتبات العمال</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>العامل</th>
+                    <th>الشهر</th>
+                    <th>صافي المرتب</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="salariesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">سجل الحاجات المشتراة</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الصنف</th>
+                    <th>الفئة</th>
+                    <th>التكلفة</th>
+                    <th>التاريخ</th>
+                  </tr>
+                </thead>
+                <tbody id="purchasesTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 7: المعادن الحديدية وغير الحديدية والصناعات"> حليت المسألة دي صح</label>
-      </div>
-    </section>
+      </section>
 
-    <button id="finish-btn" class="finish-btn" onclick="finishQuiz()">✅ إنهاء الاختبار وعرض النتيجة والأخطاء</button>
-  </main>
+      <!-- 5. قائمة العمال -->
+      <section id="tab-workers" class="tab-section hidden">
+        <div class="panel" id="addWorkerPanel">
+          <div class="panel-header">
+            <div class="panel-title">إضافة عامل إلى قائمة العمال</div>
+          </div>
+          <form id="workerForm" onsubmit="addWorkerRecord(event)">
+            <div class="form-row">
+              <div>
+                <label class="form-label">اسم العامل</label>
+                <input type="text" id="wrkName" class="form-control" required placeholder="اكتب اسم العامل" />
+              </div>
+              <div>
+                <label class="form-label">القسم / الوظيفة</label>
+                <select id="wrkDept" class="form-select">
+                  <option value="حقن البلاستيك">حقن البلاستيك</option>
+                  <option value="تجميع المواتير">تجميع المواتير</option>
+                  <option value="طباعة الليزر">طباعة الليزر</option>
+                  <option value="الصيانة">الصيانة</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">الوردية</label>
+                <select id="wrkShift" class="form-select">
+                  <option value="الوردية الأولى">الوردية الأولى</option>
+                  <option value="الوردية الثانية">الوردية الثانية</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">إضافة للقائمة</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">قائمة العمال المعتمدة</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكود</th>
+                  <th>الاسم</th>
+                  <th>القسم</th>
+                  <th>الوردية</th>
+                  <th>آخر تقييم</th>
+                  <th id="workerActionCol">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="workersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. تقييمات العمال (لمشرف خط الإنتاج والمدير) -->
+      <section id="tab-evaluations" class="tab-section hidden">
+        <div id="evalAccessNotice" class="security-alert hidden" style="margin-bottom:16px;"></div>
+
+        <div id="evalFormPanel" class="panel">
+          <div class="panel-header">
+            <div class="panel-title">إضافة تقييم عامل — صلاحية مشرف خط الإنتاج</div>
+          </div>
+          <form id="evaluationForm" onsubmit="addEvaluationRecord(event)">
+            <div class="form-row">
+              <div>
+                <label class="form-label">اسم العامل</label>
+                <input type="text" id="evalWorkerInput" list="workersDatalist" class="form-control" required placeholder="اكتب اسم العامل أو اختر من القائمة" />
+              </div>
+              <div>
+                <label class="form-label">التقييم (من 1 إلى 10)</label>
+                <input type="number" id="evalScore" class="form-control" required min="1" max="10" step="0.5" placeholder="10" />
+              </div>
+              <div>
+                <label class="form-label">الانضباط والإنتاجية</label>
+                <select id="evalStatus" class="form-select">
+                  <option value="ممتاز">ممتاز</option>
+                  <option value="جيد جداً">جيد جداً</option>
+                  <option value="يحتاج متابعة">يحتاج متابعة</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ملاحظات مشرف خط الإنتاج</label>
+              <input type="text" id="evalNotes" class="form-control" required placeholder="اكتب ملاحظات التقييم" />
+            </div>
+            <button type="submit" class="btn btn-gold">حفظ تقييم العامل</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">سجل تقييمات العمال على خط الإنتاج</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>العامل</th>
+                  <th>الدرجة</th>
+                  <th>المستوى</th>
+                  <th>ملاحظات المشرف</th>
+                  <th>التاريخ</th>
+                </tr>
+              </thead>
+              <tbody id="evaluationsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. الصيانة لإصلاح الأجهزة العطلانة -->
+      <section id="tab-maintenance" class="tab-section hidden">
+        <div id="maintAccessNotice" class="security-alert hidden" style="margin-bottom:16px;"></div>
+
+        <div id="maintFormPanel" class="panel">
+          <div class="panel-header">
+            <div class="panel-title">فئة الصيانة — تسجيل وإصلاح الأجهزة العطلانة</div>
+          </div>
+          <form id="maintenanceForm" onsubmit="addMaintenanceRecord(event)">
+            <div class="form-row">
+              <div>
+                <label class="form-label">كود / موديل الجهاز العطلان</label>
+                <input type="text" id="mntDevice" class="form-control" required placeholder="كود الجهاز" />
+              </div>
+              <div>
+                <label class="form-label">وصف العطل</label>
+                <input type="text" id="mntIssue" class="form-control" required placeholder="وصف العطل" />
+              </div>
+              <div>
+                <label class="form-label">حالة الإصلاح</label>
+                <select id="mntStatus" class="form-select">
+                  <option value="قيد الإصلاح">قيد الإصلاح</option>
+                  <option value="تم الإصلاح والاختبار">تم الإصلاح والاختبار</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">إضافة بلاغ / عملية صيانة</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">سجل الأجهزة العطلانة وحالة الإصلاح</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الجهاز</th>
+                  <th>العطل</th>
+                  <th>الحالة</th>
+                  <th>تحديث سريع</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const mcqData = [
-      // Sheet 1: Ferrous Metals (1 - 24)
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Latin word for iron is",
-        qAr: "الاسم اللاتيني لعنصر الحديد هو:",
-        options: ["a) Ferrium", "b) Ferrious", "c) Ferrumous", "d) Ferrum"],
-        optionsAr: ["فيريوم", "فيريوس", "فيروموس", "فيرم (Ferrum)"],
-        ans: 3,
-        exp: "Latin word for iron is Ferrum, chemically denoted as Fe."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Which of the following is the red oxide of iron?",
-        qAr: "أي مما يلي يُعد الأكسيد الأحمر للحديد؟",
-        options: ["a) Haematite", "b) Limonite", "c) Pyrite", "d) Siderite"],
-        optionsAr: ["الهيماتيت", "الليمونيت", "البيريت", "السيدريت"],
-        ans: 0,
-        exp: "Haematite is the red oxide of iron containing about 65–70% pure iron."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Pyrite is an oxide of iron.",
-        qAr: "البيريت (Pyrite) هو أحد أكاسيد الحديد.",
-        options: ["a) True", "b) False"],
-        optionsAr: ["صواب", "خطأ"],
-        ans: 1,
-        exp: "False. Pyrite is a sulphide of iron (FeS2) with ~45–47% iron content."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Which of the following is the black oxide of iron?",
-        qAr: "أي مما يلي يُعد الأكسيد الأسود للحديد؟",
-        options: ["a) Limonite", "b) Magnetite", "c) Siderite", "d) Pyrite"],
-        optionsAr: ["الليمونيت", "الماجنتيت", "السيدريت", "البيريت"],
-        ans: 1,
-        exp: "Magnetite is the black oxide of iron and the richest iron ore (70–73% iron)."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "The crude impure iron extracted from the ores of iron is called as",
-        qAr: "يُطلق على الحديد الخام غير النقي المستخرج من خامات الحديد اسم:",
-        options: ["a) Cast iron", "b) Wrought iron", "c) Steel", "d) Pig iron"],
-        optionsAr: ["الحديد الزهر", "الحديد المطاوع", "الصلب", "الحديد الغفل (Pig iron)"],
-        ans: 3,
-        exp: "Pig iron is the crude impure iron extracted directly from iron ores in a blast furnace."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Which of the following is not a variety of pig iron?",
-        qAr: "أي مما يلي ليس من أنواع الحديد الغفل (Pig iron)؟",
-        options: ["a) Bessemer pig", "b) Pink pig", "c) Grey pig", "d) White pig"],
-        optionsAr: ["غفل بسمر", "الغفل الوردي", "الغفل الرمادي", "الغفل الأبيض"],
-        ans: 1,
-        exp: "Varieties of pig iron are Bessemer, mottled, white, and grey pig. 'Pink pig' does not exist."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Small amounts of ______ and ______ improve the quality of Bessemer pig.",
-        qAr: "تعمل كميات صغيرة من ______ و ______ على تحسين جودة حديد بسمر الغفل.",
-        options: ["a) Copper and sulphur", "b) Silicon and phosphorus", "c) Silicon and manganese", "d) Phosphorus and sulphur"],
-        optionsAr: ["النحاس والكبريت", "السيليكون والفوسفور", "السيليكون والمنجنيز", "الفوسفور والكبريت"],
-        ans: 2,
-        exp: "Small amounts of silicon and manganese improve Bessemer pig, while P, Cu, and S must be avoided."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Pig iron is a product of",
-        qAr: "الحديد الغفل (Pig iron) هو ناتج:",
-        options: ["a) Cupola", "b) Bessemer converter", "c) Open hearth furnace", "d) Blast furnace"],
-        optionsAr: ["فرن الدست (الكوبولا)", "محول بسمر", "فرن المجمرة المكشوفة", "الفرن العالي (Blast furnace)"],
-        ans: 3,
-        exp: "Blast furnace smelts iron ore to produce pig iron (3.5–4.5% carbon)."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Cast iron is a product of",
-        qAr: "الحديد الزهر (Cast iron) هو ناتج:",
-        options: ["a) Cupola", "b) Bessemer converter", "c) Open hearth furnace", "d) Blast furnace"],
-        optionsAr: ["فرن الدست (Cupola)", "محول بسمر", "فرن المجمرة المكشوفة", "الفرن العالي"],
-        ans: 0,
-        exp: "Cupola furnace is used to remelt pig iron and scrap to produce cast iron (2–4% carbon)."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Steel is a product of",
-        qAr: "الصلب (Steel) هو ناتج:",
-        options: ["a) Cupola", "b) Blast furnace", "c) Puddling furnace", "d) Bessemer converter"],
-        optionsAr: ["فرن الدست", "الفرن العالي", "فرن التسويط", "محول بسمر (Bessemer converter)"],
-        ans: 3,
-        exp: "Bessemer converter removes impurities from pig iron by oxidation to produce steel."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Red hardness of an alloy steel can be improved by adding",
-        qAr: "يمكن تحسين الصلادة الساخنة (Red hardness) للصلب السبائكي بإضافة:",
-        options: ["a) Tungsten", "b) Vanadium", "c) Manganese", "d) Titanium"],
-        optionsAr: ["التنجستن", "الفاناديوم", "المنجنيز", "التيتانيوم"],
-        ans: 0,
-        exp: "Tungsten maintains hardness at high cutting temperatures (red hardness)."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Abrasion resistance of an alloy steel can be improved by adding",
-        qAr: "يمكن تحسين مقاومة الحك/البري (Abrasion resistance) للصلب السبائكي بإضافة:",
-        options: ["a) Tungsten", "b) Vanadium", "c) Manganese", "d) Chromium"],
-        optionsAr: ["التنجستن", "الفاناديوم", "المنجنيز", "الكروم (Chromium)"],
-        ans: 3,
-        exp: "Chromium forms hard carbides (Cr7C3) that improve abrasion resistance."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Wear resistance of an alloy steel can be improved by adding",
-        qAr: "يمكن تحسين مقاومة التآكل الميكانيكي (Wear resistance) للصلب السبائكي بإضافة:",
-        options: ["a) Tungsten", "b) Vanadium", "c) Manganese", "d) Titanium"],
-        optionsAr: ["التنجستن", "الفاناديوم", "المنجنيز (Manganese)", "التيتانيوم"],
-        ans: 2,
-        exp: "High manganese produces tough austenitic steel with superior wear resistance."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Corrosion resistance of an alloy steel can be improved by adding",
-        qAr: "يمكن تحسين مقاومة التآكل الكيميائي/الصدأ (Corrosion resistance) للصلب بإضافة:",
-        options: ["a) Tungsten", "b) Vanadium", "c) Chromium", "d) Titanium"],
-        optionsAr: ["التنجستن", "الفاناديوم", "الكروم (Chromium)", "التيتانيوم"],
-        ans: 2,
-        exp: "Adding 10.5–18% Chromium forms a passive Cr2O3 layer (stainless steel)."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Tensile strength of an alloy steel can be improved by adding",
-        qAr: "يمكن تحسين مقاومة الشد (Tensile strength) للصلب السبائكي بإضافة:",
-        options: ["a) Nickel", "b) Vanadium", "c) Manganese", "d) Titanium"],
-        optionsAr: ["النيكل (Nickel)", "الفاناديوم", "المنجنيز", "التيتانيوم"],
-        ans: 0,
-        exp: "Nickel improves both tensile strength and toughness of alloy steel."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Which of the following statements is not true about white cast iron?",
-        qAr: "أي من العبارات التالية غير صحيحة عن الحديد الزهر الأبيض؟",
-        options: ["a) It has a silvery-white colour", "b) White cast iron is quite hard", "c) It melts with great difficulty", "d) It can be used for delicate castings"],
-        optionsAr: ["لونه أبيض فضي", "صلد جداً", "ينصهر بصعوبة كبيرة", "يمكن استخدامه للمسبوكات الدقيقة"],
-        ans: 3,
-        exp: "White cast iron is very hard and brittle; it cannot be used for delicate castings."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "In which type of casting, molten metal is poured into moulds which keep on rotating?",
-        qAr: "في أي نوع من السباكة يُصب المعدن المنصهر في قوالب تدور باستمرار؟",
-        options: ["a) Centrifugal casting", "b) Chilled casting", "c) Hollow casting", "d) Sand casting"],
-        optionsAr: ["السباكة بالطرد المركزي", "السباكة المبردة", "السباكة المجوفة", "السباكة الرملية"],
-        ans: 0,
-        exp: "Centrifugal casting uses rotating moulds to cast hollow cylindrical parts like pipes."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Which of the following is not a property of cast iron?",
-        qAr: "أي مما يلي ليس من خواص الحديد الزهر؟",
-        options: ["a) Cast iron is hard but brittle", "b) Cast iron can be magnetised", "c) It does not rust readily", "d) Cast iron is not ductile"],
-        optionsAr: ["صلد ولكنه هش", "يمكن مغنطته", "لا يصدأ بسهولة", "غير مطيل (ليس لديه ليونة)"],
-        ans: 1,
-        exp: "Standard cast iron is listed as cannot be magnetised in this curriculum."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "The manganese content in cast iron should be kept below",
-        qAr: "يجب إبقاء نسبة المنجنيز في الحديد الزهر أقل من:",
-        options: ["a) 0.75%", "b) 1%", "c) 1.5%", "d) 1.75%"],
-        optionsAr: ["0.75%", "1%", "1.5%", "1.75%"],
-        ans: 0,
-        exp: "Manganese makes cast iron overly hard and brittle, so it is kept below 0.75%."
-      },
-      {
-        sheet: "Sheet 1 • Ferrous Metals",
-        q: "Percentage of carbon content in steel varies from",
-        qAr: "تتراوح نسبة الكربون في الصلب (Steel) بين:",
-        options: ["a) 0.25–1.50%", "b) 2.00–4.00%", "c) 3.00–4.50%", "d) 2.50–3.50%"],
-        optionsAr: ["0.25–1.50%", "2.00–4.00%", "3.00–4.50%", "2.50–3.50%"],
-        ans: 0,
-        exp: "Steel contains 0.25–1.50% carbon (between wrought iron <0.15% and cast iron 2–4%)."
-      },
-      {
-        sheet: "Midterm • Blast Furnace",
-        q: "Smelting is carried out in a",
-        qAr: "تتم عملية الصهر واستخلاص المعدن من الخام (Smelting) في:",
-        options: ["a) Funnel", "b) Kiln", "c) Blast furnace", "d) Flask"],
-        optionsAr: ["قمع", "قمين", "الفرن العالي (Blast furnace)", "دورق"],
-        ans: 2,
-        exp: "Smelting is carried out in a blast furnace."
-      },
-      {
-        sheet: "Midterm • Blast Furnace",
-        q: "Which of the following is the lowest part of the blast furnace?",
-        qAr: "أي مما يلي هو الجزء السفلي في الفرن العالي؟",
-        options: ["a) Hearth", "b) Stack", "c) Throat", "d) Bosh"],
-        optionsAr: ["الموقد / البوتقة (Hearth)", "البدن", "الحلق", "البوش"],
-        ans: 0,
-        exp: "The hearth (crucible) is the lowest section where molten iron and slag collect."
-      },
-      {
-        sheet: "Midterm • Blast Furnace",
-        q: "Commonly used fluxing material used in the process of smelting is",
-        qAr: "المادة الصهارة (Fluxing material) الشائع استخدامها في عملية الصهر هي:",
-        options: ["a) Limestone", "b) Sandstone", "c) Concrete", "d) Cement"],
-        optionsAr: ["الحجر الجيري (Limestone)", "الحجر الرملي", "الخرسانة", "الأسمنت"],
-        ans: 0,
-        exp: "Limestone acts as a flux to combine with impurities and form fusible slag."
-      },
-      {
-        sheet: "Midterm • Blast Furnace",
-        q: "Which of the following is the hottest part of the blast furnace?",
-        qAr: "أي مما يلي هو الجزء الأكثر سخونة في الفرن العالي؟",
-        options: ["a) Throat", "b) Stack", "c) Bosh", "d) Cylinder"],
-        optionsAr: ["الحلق", "البدن", "البوش (Bosh)", "الأسطوانة"],
-        ans: 2,
-        exp: "The bosh is the burning zone between the cylinder and hearth, reaching the highest temperature."
-      },
+    const STORAGE_KEY = "ENTERPRISE_SYSTEM_CLEAN_V2";
+    const MAX_FAILED_ATTEMPTS = 4;
+    const LOCKOUT_DURATION_MS = 60 * 1000;
 
-      // Sheet 2: Heat Treatment & Phase Diagrams (25 - 54)
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "It is known as dead steel when the percentage of carbon content is less than",
-        qAr: "يُعرف الصلب باسم الصلب الميت (Dead steel) عندما تقل نسبة الكربون فيه عن:",
-        options: ["a) 0.10%", "b) 0.20%", "c) 0.25%", "d) 0.30%"],
-        optionsAr: ["0.10%", "0.20%", "0.25%", "0.30%"],
-        ans: 0,
-        exp: "Dead steel (very low carbon steel) has a carbon content less than 0.10%."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The melting point of iron (in °C) is?",
-        qAr: "درجة انصهار الحديد النقي (بالدرجة المئوية °C) هي:",
-        options: ["a) 768", "b) 1535", "c) 1410", "d) 910"],
-        optionsAr: ["768°C", "1535°C", "1410°C", "910°C"],
-        ans: 1,
-        exp: "Melting point of pure iron is approximately 1535°C (1538°C on modern charts)."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Iron-Carbon phase diagram is a",
-        qAr: "منحنى الأطوار للحديد والكربون (Fe-C) هو منحنى أطوار:",
-        options: ["a) Unary phase diagram", "b) Binary phase diagram", "c) Tertiary phase diagram", "d) Ternary phase diagram"],
-        optionsAr: ["أحادي المكونات", "ثنائي المكونات (Binary)", "ثالثي", "ثلاثي المكونات"],
-        ans: 1,
-        exp: "Binary phase diagrams are based on two-component systems (Iron and Carbon)."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The temperature (in °C) of peritectic reaction in iron-carbon phase diagram is?",
-        qAr: "درجة حرارة التفاعل البيريتكتي (Peritectic reaction) في منحنى الحديد والكربون هي:",
-        options: ["a) 1539", "b) 1493", "c) 910", "d) 1175"],
-        optionsAr: ["1539°C", "1493°C", "910°C", "1175°C"],
-        ans: 1,
-        exp: "The invariant peritectic reaction occurs at 1493°C (L + δ → γ)."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The temperature (in °C) of eutectic reaction in iron-carbon phase diagram is?",
-        qAr: "درجة حرارة التفاعل الأيوتكتي (Eutectic reaction) في منحنى الحديد والكربون هي:",
-        options: ["a) 1539", "b) 1493", "c) 910", "d) 1150"],
-        optionsAr: ["1539°C", "1493°C", "910°C", "1150°C"],
-        ans: 3,
-        exp: "The eutectic reaction occurs at ~1150°C (L [4.3%C] → γ + Fe3C)."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The temperature (in °C) of eutectoid reaction in iron-carbon phase diagram is?",
-        qAr: "درجة حرارة التفاعل الأيوتكتويدي (Eutectoid reaction) في منحنى الحديد والكربون هي:",
-        options: ["a) 1120", "b) 725", "c) 910", "d) 820"],
-        optionsAr: ["1120°C", "725°C", "910°C", "820°C"],
-        ans: 1,
-        exp: "The eutectoid reaction occurs at ~725°C (γ → Ferrite + Cementite = Pearlite)."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The percentage of carbon at eutectic point in Fe-C phase diagram is?",
-        qAr: "نسبة الكربون عند النقطة الأيوتكتية (Eutectic point) في منحنى الحديد والكربون هي:",
-        options: ["a) 2.1%", "b) 4.3%", "c) 0.83%", "d) 0.02%"],
-        optionsAr: ["2.1%", "4.3%", "0.83%", "0.02%"],
-        ans: 1,
-        exp: "Eutectic cast iron contains 4.3% carbon at 1150°C."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The percentage of carbon at eutectoid point in Fe-C phase diagram is?",
-        qAr: "نسبة الكربون عند النقطة الأيوتكتويدية (Eutectoid point) في منحنى الحديد والكربون هي:",
-        options: ["a) 2.1%", "b) 4.3%", "c) 0.83%", "d) 0.02%"],
-        optionsAr: ["2.1%", "4.3%", "0.83%", "0.02%"],
-        ans: 2,
-        exp: "Eutectoid steel has ~0.83% (0.77–0.83%) carbon and transforms completely into pearlite."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The percentage of carbon at peritectic point in Fe-C phase diagram is?",
-        qAr: "نسبة الكربون عند النقطة البيريتكتية (Peritectic point) في منحنى الحديد والكربون هي:",
-        options: ["a) 2.1%", "b) 4.3%", "c) 0.83%", "d) 0.18%"],
-        optionsAr: ["2.1%", "4.3%", "0.83%", "0.18%"],
-        ans: 3,
-        exp: "The peritectic point occurs at 0.18% carbon and 1493°C."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following reaction does not exhibit mushy zone in Fe-C phase diagram?",
-        qAr: "أي من التفاعلات التالية لا يُظهر منطقة عجينية (Mushy zone) في منحنى الحديد والكربون؟",
-        options: ["a) Eutectic reaction", "b) Peritectic reaction", "c) Eutectoid reaction", "d) Peritectoid reaction"],
-        optionsAr: ["التفاعل الأيوتكتي", "التفاعل البيريتكتي", "التفاعل الأيوتكتويدي", "التفاعل البيريتكتويدي"],
-        ans: 0,
-        exp: "A eutectic alloy freezes at a single constant temperature directly from liquid to solid without a mushy zone."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment (مصحح)",
-        q: "γ (Gamma) form of iron (Austenite) is?",
-        qAr: "طور جاما للحديد (الأوستنيت γ-iron) يكون:",
-        options: ["a) Magnetic", "b) Non-magnetic", "c) Occurs below 768°C", "d) Occurs above 1410°C"],
-        optionsAr: ["مغناطيسي", "غير مغناطيسي (Non-magnetic)", "يحدث تحت 768°C", "يحدث فوق 1410°C"],
-        ans: 1,
-        exp: "Austenite (γ-iron, FCC) is non-magnetic, soft, and ductile."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following material has the carbon varying from 2.1 to 4.3%?",
-        qAr: "أي من المواد التالية تتراوح فيها نسبة الكربون من 2.1% إلى 4.3%؟",
-        options: ["a) Dead steel", "b) Mild steel", "c) Medium carbon steel", "d) Cast iron"],
-        optionsAr: ["الصلب الميت", "الصلب الطري", "الصلب متوسط الكربون", "الحديد الزهر (Cast iron)"],
-        ans: 3,
-        exp: "Cast irons contain 2.1% to 4.3% carbon."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following material has the carbon varying from 4.3 to 6.67%?",
-        qAr: "أي من المواد التالية تتراوح فيها نسبة الكربون من 4.3% إلى 6.67%؟",
-        options: ["a) Pig iron", "b) Mild steel", "c) Medium carbon steel", "d) Cast iron"],
-        optionsAr: ["الحديد الغفل (Pig iron)", "الصلب الطري", "الصلب متوسط الكربون", "الحديد الزهر"],
-        ans: 0,
-        exp: "High-carbon pig iron ranges from 4.3% to 6.67% carbon."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The eutectoid mixture of α + Fe3C is known as",
-        qAr: "يُعرف الخليط الأيوتكتويدي المكون من الفيريت والسمنتيت (α + Fe3C) باسم:",
-        options: ["a) Ferrite", "b) Pearlite", "c) Cementite", "d) Austenite"],
-        optionsAr: ["فيريت", "برليت (Pearlite)", "سمنتيت", "أوستنيت"],
-        ans: 1,
-        exp: "Pearlite is the lamellar eutectoid mixture of ferrite (α) and cementite (Fe3C)."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The BCC structure of Fe-C solid solution is known as",
-        qAr: "يُعرف المحلول الجامد للحديد والكربون ذو البنية المكعبة متمركزة الجسم (BCC) باسم:",
-        options: ["a) Ferrite", "b) Cementite", "c) Pearlite", "d) Austenite"],
-        optionsAr: ["فيريت (Ferrite)", "سمنتيت", "برليت", "أوستنيت"],
-        ans: 0,
-        exp: "Ferrite (α-iron) has a Body-Centered Cubic (BCC) crystal structure."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "The FCC structure of Fe-C solid solution is known as",
-        qAr: "يُعرف المحلول الجامد للحديد والكربون ذو البنية المكعبة متمركزة الأوجه (FCC) باسم:",
-        options: ["a) Ferrite", "b) Cementite", "c) Pearlite", "d) Austenite"],
-        optionsAr: ["فيريت", "سمنتيت", "برليت", "أوستنيت (Austenite)"],
-        ans: 3,
-        exp: "Austenite (γ-iron) has a Face-Centered Cubic (FCC) crystal structure."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following is soft in nature?",
-        qAr: "أي مما يلي يتميز بطبيعة لينة (طرية)؟",
-        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
-        optionsAr: ["البرليت الخشن (Coarse pearlite)", "البرليت الناعم", "الباينيت", "المارتنزيت"],
-        ans: 0,
-        exp: "Coarse pearlite forms during slow furnace cooling (annealing) and is soft."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following is hardest in nature?",
-        qAr: "أي مما يلي هو الأكثر صلادة على الإطلاق بين أطوار الصلب؟",
-        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
-        optionsAr: ["البرليت الخشن", "البرليت الناعم", "الباينيت", "المارتنزيت (Martensite)"],
-        ans: 3,
-        exp: "Martensite (BCT structure, ~700 BHN) is the hardest phase produced by quenching."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following iron carbon mixture is the product of furnace cooling?",
-        qAr: "أي من خلائط الحديد والكربون التالية ينتج عن التبريد البطيء داخل الفرن (التخمير Annealing)؟",
-        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
-        optionsAr: ["البرليت الخشن (Coarse pearlite)", "البرليت الناعم", "الباينيت", "المارتنزيت"],
-        ans: 0,
-        exp: "Furnace cooling (annealing) produces coarse pearlite."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following iron carbon mixture is the product of water cooling?",
-        qAr: "أي من خلائط الحديد والكربون التالية ينتج عن التبريد السريع في الماء (Quenching)؟",
-        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
-        optionsAr: ["البرليت الخشن", "البرليت الناعم", "الباينيت", "المارتنزيت (Martensite)"],
-        ans: 3,
-        exp: "Rapid quenching in water transforms austenite into hard BCT martensite."
-      },
-      {
-        sheet: "Sheet 2 • Heat Treatment",
-        q: "Which of the following iron carbon mixture is the product of air cooling?",
-        qAr: "أي من خلائط الحديد والكربون التالية ينتج عن التبريد في الهواء (المعادلة Normalizing)؟",
-        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
-        optionsAr: ["البرليت الخشن", "البرليت الناعم (Fine pearlite)", "الباينيت", "المارتنزيت"],
-        ans: 1,
-        exp: "Air cooling (normalizing) produces fine pearlite."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "Which of the following equation represents the Gibbs phase rule?",
-        qAr: "أي من المعادلات التالية تمثل قاعدة الأطوار لجبس (Gibbs phase rule)؟",
-        options: ["a) F = C + P + 2", "b) F = C - P + 2", "c) F = C + P + 1", "d) F = C + P - 1"],
-        optionsAr: ["F = C + P + 2", "F = C - P + 2", "F = C + P + 1", "F = C + P - 1"],
-        ans: 1,
-        exp: "Gibbs phase rule: F = C - P + 2 (F = degrees of freedom, C = components, P = phases)."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "Number of degrees of freedom at a triple point in unary phase diagram is?",
-        qAr: "عدد درجات الحرية (Degrees of freedom) عند النقطة الثلاثية في منحنى الأطوار أحادي المكون هو:",
-        options: ["a) 1", "b) 10", "c) 0", "d) -1"],
-        optionsAr: ["1", "10", "0 (صفر)", "-1"],
-        ans: 2,
-        exp: "For unary (C=1) at triple point (P=3): F = 1 - 3 + 2 = 0."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "The invariant reaction involving a liquid phase decomposing into two different solids on cooling is known as",
-        qAr: "التفاعل الثابت الذي يتحلل فيه طور سائل إلى طورين صلبين مختلفين عند التبريد يُعرف بـ:",
-        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
-        optionsAr: ["النقطة الأيوتكتويدية", "النقطة الأيوتكتية (Eutectic)", "النقطة البيريتكتية", "النقطة البيريتكتويدية"],
-        ans: 1,
-        exp: "Eutectic reaction: L → S1 + S2 upon cooling."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "The invariant reaction involving a solid phase decomposing into two different solids on cooling is known as",
-        qAr: "التفاعل الثابت الذي يتحلل فيه طور صلب إلى طورين صلبين مختلفين عند التبريد يُعرف بـ:",
-        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
-        optionsAr: ["النقطة الأيوتكتويدية (Eutectoid)", "النقطة الأيوتكتية", "النقطة البيريتكتية", "النقطة البيريتكتويدية"],
-        ans: 0,
-        exp: "Eutectoid reaction (solid-state): S1 → S2 + S3 upon cooling."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "The invariant reaction involving a liquid phase and a solid phase changing into a single solid phase on cooling is known as",
-        qAr: "التفاعل الثابت الذي يتحول فيه طور سائل مع طور صلب إلى طور صلب واحد عند التبريد يُعرف بـ:",
-        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
-        optionsAr: ["النقطة الأيوتكتويدية", "النقطة الأيوتكتية", "النقطة البيريتكتية (Peritectic)", "النقطة البيريتكتويدية"],
-        ans: 2,
-        exp: "Peritectic reaction: L + S1 → S2 upon cooling."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "The invariant reaction involving two solid phases changing into a single solid phase on cooling is known as",
-        qAr: "التفاعل الثابت الذي يتحول فيه طوران صلبان إلى طور صلب واحد عند التبريد يُعرف بـ:",
-        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
-        optionsAr: ["النقطة الأيوتكتويدية", "النقطة الأيوتكتية", "النقطة البيريتكتية", "النقطة البيريتكتويدية (Peritectoid)"],
-        ans: 3,
-        exp: "Peritectoid reaction: S1 + S2 → S3 upon cooling."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "The line joining a liquid phase with liquid and solid phase mixture is known as",
-        qAr: "الخط الذي يفصل الطور السائل عن خليط السائل والصلب يُعرف باسم:",
-        options: ["a) Liquidus", "b) Solidus", "c) Tie line", "d) Solvus"],
-        optionsAr: ["خط السيولة (Liquidus)", "خط الصلابة", "خط الربط", "خط الذوبانية"],
-        ans: 0,
-        exp: "Liquidus separates the pure liquid phase from the (liquid + solid) two-phase region."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "The line joining a solid phase with liquid and solid phase mixture is known as",
-        qAr: "الخط الذي يفصل الطور الصلب عن خليط السائل والصلب يُعرف باسم:",
-        options: ["a) Liquidus", "b) Solidus", "c) Tie line", "d) Solvus"],
-        optionsAr: ["خط السيولة", "خط الصلابة (Solidus)", "خط الربط", "خط الذوبانية"],
-        ans: 1,
-        exp: "Solidus separates the pure solid phase from the (liquid + solid) two-phase region."
-      },
-      {
-        sheet: "Sheet 2 • Phase Diagram",
-        q: "Melting point of copper (in °C) is?",
-        qAr: "درجة انصهار النحاس النقي (بالدرجة المئوية °C) هي:",
-        options: ["a) 985", "b) 1085", "c) 1453", "d) 1200"],
-        optionsAr: ["985°C", "1085°C", "1453°C", "1200°C"],
-        ans: 1,
-        exp: "Pure copper (Cu) melts at 1085°C (while pure Nickel melts at 1453°C)."
+    // إعدادات الربط السحابي بقاعدة بيانات Firestore
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD3NUsvjy0z3Ke5EWezrN_Sh-7R5hUnWew",
+      authDomain: "sys-core-2026.firebaseapp.com",
+      projectId: "sys-core-2026",
+      storageBucket: "sys-core-2026.firebasestorage.app",
+      messagingSenderId: "840922820923",
+      appId: "1:840922820923:web:b629143e347b7cb12b471e",
+      measurementId: "G-97H9BZSGM3"
+    };
+
+    const CLOUD_DOC_URL = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/system_state/main`;
+
+    async function syncStateToCloud(currentState) {
+      try {
+        await fetch(CLOUD_DOC_URL, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: {
+              payload: { stringValue: JSON.stringify(currentState) },
+              updatedAt: { stringValue: new Date().toISOString() }
+            }
+          })
+        });
+      } catch (err) {
+        console.warn("تعذر المزامنة السحابية مؤقتاً، تم الحفظ محلياً:", err);
       }
+    }
+
+    async function pullStateFromCloud() {
+      try {
+        const res = await fetch(CLOUD_DOC_URL);
+        if (!res.ok) return null;
+        const doc = await res.json();
+        const rawPayload = doc?.fields?.payload?.stringValue;
+        if (!rawPayload) return null;
+        return { ...getDefaultState(), ...JSON.parse(rawPayload) };
+      } catch {
+        return null;
+      }
+    }
+
+    function hashSecret(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = String(text ?? "");
+      return div.innerHTML;
+    }
+
+    // كلمات السر المحددة لكل صلاحية
+    const PASSWORDS_MAP = {
+      [hashSecret("123")]: {
+        name: "توماس عاطف",
+        role: "admin",
+        roleLabel: "المدير العام (مصمم النظام — كامل الصلاحيات)",
+        defaultTab: "overview"
+      },
+      [hashSecret("1234")]: {
+        name: "مشرف خط الإنتاج",
+        role: "line_supervisor",
+        roleLabel: "مشرف خط الإنتاج (صلاحية تقييم العمال)",
+        defaultTab: "evaluations"
+      },
+      [hashSecret("12345")]: {
+        name: "مسؤول المحاسبة",
+        role: "accounting",
+        roleLabel: "المحاسبة (صلاحية المرتبات والمشتريات)",
+        defaultTab: "accounting"
+      },
+      [hashSecret("123456")]: {
+        name: "مسؤول الصيانة",
+        role: "maintenance",
+        roleLabel: "الصيانة (صلاحية إصلاح الأجهزة العطلانة)",
+        defaultTab: "maintenance"
+      }
+    };
+
+    // حالة مصفرة بالكامل (0 أرقام و 0 أسماء)
+    function getDefaultState() {
+      return {
+        ownerAvatar: "",
+        failedAttempts: 0,
+        lockoutUntil: 0,
+        securityLogs: [],
+        injections: [],
+        motors: [],
+        laserPrints: [],
+        workers: [],
+        salaries: [],
+        purchases: [],
+        evaluations: [],
+        maintenance: []
+      };
+    }
+
+    let state = loadState();
+    let currentUser = null;
+    let activeTab = "overview";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      syncStateToCloud(state);
+    }
+
+    async function hydrateFromCloud() {
+      const cloudData = await pullStateFromCloud();
+      if (cloudData) {
+        state = cloudData;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAvatars();
+        if (currentUser) {
+          renderAllSections();
+        }
+      }
+    }
+
+    function logSecurity(roleName, event) {
+      state.securityLogs.unshift({
+        time: new Date().toLocaleTimeString("ar-EG"),
+        user: roleName,
+        event
+      });
+      state.securityLogs = state.securityLogs.slice(0, 25);
+      saveState();
+    }
+
+    function renderAvatars() {
+      const loginBox = document.getElementById("loginAvatarContainer");
+      const sideImg = document.getElementById("sidebarAvatarImg");
+      const sideFallback = document.getElementById("sidebarAvatarFallback");
+
+      if (state.ownerAvatar) {
+        loginBox.innerHTML = `<img src="${state.ownerAvatar}" alt="توماس عاطف" />`;
+        sideImg.src = state.ownerAvatar;
+        sideImg.classList.remove("hidden");
+        sideFallback.classList.add("hidden");
+      } else {
+        loginBox.innerHTML = `ت`;
+        sideImg.classList.add("hidden");
+        sideFallback.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("avatarFileInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showLoginAlert("يرجى اختيار ملف صورة صالح فقط.");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showLoginAlert("حجم الصورة يجب أن يكون أقل من 2 ميجابايت.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.ownerAvatar = ev.target.result;
+        saveState();
+        renderAvatars();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function showLoginAlert(msg) {
+      const alertEl = document.getElementById("loginAlert");
+      alertEl.textContent = msg;
+      alertEl.classList.remove("hidden");
+    }
+
+    function checkLockoutStatus() {
+      const now = Date.now();
+      const loginBtn = document.getElementById("loginBtn");
+      if (state.lockoutUntil > now) {
+        const secLeft = Math.ceil((state.lockoutUntil - now) / 1000);
+        loginBtn.disabled = true;
+        showLoginAlert(`تم إيقاف محاولات الدخول مؤقتاً لأسباب أمنية. المتبقي: ${secLeft} ثانية.`);
+        return true;
+      }
+      loginBtn.disabled = false;
+      return false;
+    }
+
+    setInterval(() => {
+      if (!document.getElementById("loginScreen").classList.contains("hidden")) {
+        checkLockoutStatus();
+      }
+    }, 1000);
+
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (checkLockoutStatus()) return;
+
+      await hydrateFromCloud();
+
+      const pInput = document.getElementById("loginPassword").value.trim();
+      const account = PASSWORDS_MAP[hashSecret(pInput)];
+
+      if (account) {
+        state.failedAttempts = 0;
+        state.lockoutUntil = 0;
+        currentUser = { ...account };
+        activeTab = account.defaultTab;
+        logSecurity(account.name, `دخول ناجح (${account.roleLabel})`);
+        document.getElementById("loginAlert").classList.add("hidden");
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("appShell").classList.remove("hidden");
+        initAppUI();
+      } else {
+        state.failedAttempts += 1;
+        logSecurity("غير مصرح", `محاولة دخول بكلمة مرور خاطئة (#${state.failedAttempts})`);
+        if (state.failedAttempts >= MAX_FAILED_ATTEMPTS) {
+          state.lockoutUntil = Date.now() + LOCKOUT_DURATION_MS;
+          state.failedAttempts = 0;
+          saveState();
+          checkLockoutStatus();
+        } else {
+          saveState();
+          const remaining = MAX_FAILED_ATTEMPTS - state.failedAttempts;
+          showLoginAlert(`كلمة المرور غير صحيحة. متبقي ${remaining} محاولات قبل القفل المؤقت.`);
+        }
+      }
+    });
+
+    function logoutUser() {
+      if (currentUser) {
+        logSecurity(currentUser.name, "تسجيل خروج من النظام");
+      }
+      currentUser = null;
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    const NAV_ITEMS = [
+      { id: "overview", label: "النظرة العامة" },
+      { id: "injection", label: "مكن حقن البلاستيك" },
+      { id: "motors", label: "المواتير والتجميع" },
+      { id: "laser", label: "طباعة الليزر" },
+      { id: "accounting", label: "المحاسبة والمشتريات" },
+      { id: "workers", label: "قائمة العمال" },
+      { id: "evaluations", label: "تقييمات العمال" },
+      { id: "maintenance", label: "الصيانة والإصلاح" }
     ];
 
-    let currentIdx = 0;
-    let currentMode = 'study';
-    let showArabic = false;
-    let showCurrentAns = false;
-    let userSelections = {};
-    let timerInterval = null;
-    let secondsRemaining = 3600;
+    function initAppUI() {
+      renderAvatars();
+      document.getElementById("currentUserInfo").textContent = `الصفة الحالية: ${currentUser.name}`;
+      document.getElementById("currentRoleBadge").textContent = currentUser.roleLabel;
 
-    function renderCurrentQuestion() {
-      const holder = document.getElementById('single-mcq-holder');
-      const item = mcqData[currentIdx];
-      const total = mcqData.length;
-      const chosen = userSelections[currentIdx];
+      const navEl = document.getElementById("navMenu");
+      navEl.innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-item ${item.id === activeTab ? "active" : ""}" onclick="switchTab('${item.id}')">
+          <span>${escapeHtml(item.label)}</span>
+        </button>
+      `).join("");
 
-      document.getElementById('q-counter-badge').textContent = `${currentIdx + 1} / ${total}`;
-      const answeredCount = Object.keys(userSelections).length;
-      const pct = Math.round((answeredCount / total) * 100);
-      document.getElementById('answered-count-text').textContent = `تم حل: ${answeredCount} من ${total}`;
-      document.getElementById('progress-pct-text').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
+      applyPermissions();
+      renderAllSections();
+      switchTab(activeTab);
+    }
 
-      let optionsHTML = '';
-      item.options.forEach((opt, oIdx) => {
-        let cls = 'opt-btn';
-        if (chosen !== undefined) {
-          if (currentMode === 'study') {
-            if (oIdx === item.ans) cls += ' correct';
-            else if (oIdx === chosen) cls += ' wrong';
-          } else {
-            if (oIdx === chosen) cls += ' selected';
-          }
-        } else if (showCurrentAns && currentMode === 'study' && oIdx === item.ans) {
-          cls += ' correct';
-        }
+    function applyPermissions() {
+      const role = currentUser.role;
+      const isAdmin = role === "admin";
+      const canAccounting = isAdmin || role === "accounting";
+      const canEvaluate = isAdmin || role === "line_supervisor";
+      const canMaintenance = isAdmin || role === "maintenance";
 
-        const arText = item.optionsAr && item.optionsAr[oIdx] ? item.optionsAr[oIdx] : '';
-        optionsHTML += `
-          <button class="${cls}" onclick="handleOptionClick(${oIdx})">
-            <span>${opt}</span>
-            <span class="opt-ar ${showArabic ? 'show' : ''}">${arText}</span>
-          </button>
-        `;
+      document.getElementById("resetBtn").classList.toggle("hidden", !isAdmin);
+
+      toggleSectionAccess("injectionFormPanel", "injectionAccessNotice", isAdmin, "إضافة تشغيلات حقن البلاستيك مخصصة للمدير العام فقط.");
+      toggleSectionAccess("motorsFormsGrid", "motorsAccessNotice", isAdmin, "إضافة شحنات المواتير والتجميع مخصصة للمدير العام فقط.");
+      toggleSectionAccess("laserFormPanel", "laserAccessNotice", isAdmin, "تسجيل طباعة الليزر مخصص للمدير العام فقط.");
+
+      toggleSectionAccess("accountingFormsGrid", "accountingAccessNotice", canAccounting, "إضافة مرتبات العمال وتسجيل المشتريات متاحة لصلاحية المحاسبة والمدير العام فقط.");
+      toggleSectionAccess("evalFormPanel", "evalAccessNotice", canEvaluate, "إضافة تقييمات العمال مخصصة لصلاحية مشرف خط الإنتاج والمدير العام فقط.");
+      toggleSectionAccess("maintFormPanel", "maintAccessNotice", canMaintenance, "تسجيل وإصلاح الأجهزة العطلانة مخصص لصلاحية الصيانة والمدير العام فقط.");
+
+      document.getElementById("addWorkerPanel").classList.toggle("hidden", !isAdmin);
+      document.getElementById("workerActionCol").classList.toggle("hidden", !isAdmin);
+    }
+
+    function toggleSectionAccess(formId, noticeId, allowed, message) {
+      const formEl = document.getElementById(formId);
+      const noticeEl = document.getElementById(noticeId);
+      if (allowed) {
+        formEl.classList.remove("hidden");
+        noticeEl.classList.add("hidden");
+      } else {
+        formEl.classList.add("hidden");
+        noticeEl.classList.remove("hidden");
+        noticeEl.textContent = message;
+      }
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+
+      const currentNav = NAV_ITEMS.find(n => n.id === tabId);
+      document.getElementById("pageTitle").textContent = currentNav ? currentNav.label : "النظام";
+
+      document.querySelectorAll(".nav-item").forEach((btn, idx) => {
+        btn.classList.toggle("active", NAV_ITEMS[idx].id === tabId);
       });
 
-      let feedbackHTML = '';
-      if (currentMode === 'study' && chosen !== undefined) {
-        if (chosen === item.ans) {
-          feedbackHTML = `<div class="feedback-banner ok">✔ إجابة صحيحة! اضغط "التالي" للانتقال للسؤال القادم.</div>`;
-        } else {
-          feedbackHTML = `<div class="feedback-banner bad">✖ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر (${item.options[item.ans]}). اضغط "التالي" للمتابعة.</div>`;
-        }
-      }
+      document.getElementById("sidebar").classList.remove("open");
+    }
 
-      const showExp = (currentMode === 'study' && (chosen !== undefined || showCurrentAns));
+    function renderAllSections() {
+      const totalInjected = state.injections.reduce((s, x) => s + Number(x.qty || 0), 0);
+      const totalLaser = state.laserPrints.reduce((s, x) => s + Number(x.qty || 0), 0);
+      const totalPurchases = state.purchases.reduce((s, x) => s + Number(x.cost || 0), 0);
+      const totalSalaries = state.salaries.reduce((s, x) => s + Number(x.net || 0), 0);
 
-      holder.innerHTML = `
-        <div class="q-item">
-          <span class="q-sheet-tag">${item.sheet}</span>
-          <div class="q-title">
-            <span>${currentIdx + 1}. ${item.q}</span>
-            <div class="q-ar-text ${showArabic ? 'show' : ''}">${item.qAr}</div>
-          </div>
-          <div class="options-list">${optionsHTML}</div>
-          ${feedbackHTML}
-          <div class="explanation-box ${showExp ? 'show' : ''}">
-            <strong>Correct Answer:</strong> ${item.options[item.ans]}<br>
-            <span>${item.exp}</span>
-          </div>
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-title">إنتاج حقن البلاستيك</div>
+          <div class="stat-value">${totalInjected.toLocaleString("ar-EG")}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">المطبوع بالليزر</div>
+          <div class="stat-value">${totalLaser.toLocaleString("ar-EG")}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">عدد العمال</div>
+          <div class="stat-value">${state.workers.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">إجمالي المرتبات والمشتريات</div>
+          <div class="stat-value">${(totalSalaries + totalPurchases).toLocaleString("ar-EG")} ج.م</div>
         </div>
       `;
 
-      document.getElementById('prev-q-btn').disabled = currentIdx === 0;
-      const nextBtn = document.getElementById('next-q-btn');
-      if (currentIdx === total - 1) {
-        nextBtn.textContent = '✅ إنهاء وعرض النتيجة';
-        nextBtn.onclick = finishQuiz;
-      } else {
-        nextBtn.textContent = 'التالي ➡️';
-        nextBtn.onclick = nextQuestion;
-      }
+      document.getElementById("overviewStagesBody").innerHTML = `
+        <tr><td>1. حقن البلاستيك</td><td>${state.injections.length} تشغيلة مسجلة</td><td><span class="status-pill pill-info">جاهز</span></td></tr>
+        <tr><td>2. المواتير والتجميع</td><td>${state.motors.length} سجل استيراد وتجميع</td><td><span class="status-pill pill-info">جاهز</span></td></tr>
+        <tr><td>3. طباعة الليزر</td><td>${totalLaser} وحدة مطبوعة</td><td><span class="status-pill pill-info">جاهز</span></td></tr>
+        <tr><td>4. الصيانة</td><td>${state.maintenance.length} جهاز مسجل</td><td><span class="status-pill pill-warning">متابعة</span></td></tr>
+      `;
+
+      document.getElementById("securityLogsBody").innerHTML = state.securityLogs.length
+        ? state.securityLogs.slice(0, 7).map(log => `
+            <tr>
+              <td>${escapeHtml(log.time)}</td>
+              <td>${escapeHtml(log.user)}</td>
+              <td>${escapeHtml(log.event)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="3" class="empty-row">لا توجد سجلات بعد</td></tr>`;
+
+      document.getElementById("injectionTableBody").innerHTML = state.injections.length
+        ? state.injections.map(row => `
+            <tr>
+              <td>${escapeHtml(row.machine)}</td>
+              <td>${escapeHtml(row.plastic)}</td>
+              <td>${escapeHtml(row.temp)} °C</td>
+              <td>${Number(row.qty).toLocaleString("ar-EG")}</td>
+              <td>${escapeHtml(row.time)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" class="empty-row">لا توجد تشغيلات حقن مسجلة حالياً</td></tr>`;
+
+      document.getElementById("motorsTableBody").innerHTML = state.motors.length
+        ? state.motors.map(row => `
+            <tr>
+              <td><span class="status-pill ${row.type.includes("استيراد") ? "pill-info" : "pill-success"}">${escapeHtml(row.type)}</span></td>
+              <td>${escapeHtml(row.code)}</td>
+              <td>${escapeHtml(row.detail)}</td>
+              <td>${Number(row.qty).toLocaleString("ar-EG")}</td>
+              <td>${escapeHtml(row.date)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" class="empty-row">لا توجد شحنات مواتير أو عمليات تجميع مسجلة</td></tr>`;
+
+      document.getElementById("laserTableBody").innerHTML = state.laserPrints.length
+        ? state.laserPrints.map(row => `
+            <tr>
+              <td>${escapeHtml(row.serial)}</td>
+              <td>${escapeHtml(row.model)}</td>
+              <td>${Number(row.qty).toLocaleString("ar-EG")}</td>
+              <td>${escapeHtml(row.time)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" class="empty-row">لا توجد عمليات طباعة ليزر مسجلة</td></tr>`;
+
+      document.getElementById("workersDatalist").innerHTML = state.workers
+        .map(w => `<option value="${escapeHtml(w.name)}"></option>`)
+        .join("");
+
+      document.getElementById("salariesTableBody").innerHTML = state.salaries.length
+        ? state.salaries.map(row => `
+            <tr>
+              <td>${escapeHtml(row.worker)}</td>
+              <td>${escapeHtml(row.month)}</td>
+              <td>${Number(row.net).toLocaleString("ar-EG")} ج.م</td>
+              <td><span class="status-pill pill-success">${escapeHtml(row.status)}</span></td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" class="empty-row">لا توجد مرتبات مسجلة</td></tr>`;
+
+      document.getElementById("purchasesTableBody").innerHTML = state.purchases.length
+        ? state.purchases.map(row => `
+            <tr>
+              <td>${escapeHtml(row.item)}</td>
+              <td>${escapeHtml(row.category)}</td>
+              <td>${Number(row.cost).toLocaleString("ar-EG")} ج.م</td>
+              <td>${escapeHtml(row.date)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" class="empty-row">لا توجد مشتريات مسجلة</td></tr>`;
+
+      const isAdmin = currentUser && currentUser.role === "admin";
+      document.getElementById("workersTableBody").innerHTML = state.workers.length
+        ? state.workers.map(w => `
+            <tr>
+              <td>${escapeHtml(w.code)}</td>
+              <td>${escapeHtml(w.name)}</td>
+              <td>${escapeHtml(w.dept)}</td>
+              <td>${escapeHtml(w.shift)}</td>
+              <td><span class="status-pill pill-info">${escapeHtml(w.lastScore)}</span></td>
+              <td class="${isAdmin ? "" : "hidden"}">
+                <button class="btn btn-danger" onclick="deleteWorker(${w.id})">حذف</button>
+              </td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="6" class="empty-row">قائمة العمال فارغة حالياً</td></tr>`;
+
+      document.getElementById("evaluationsTableBody").innerHTML = state.evaluations.length
+        ? state.evaluations.map(ev => `
+            <tr>
+              <td>${escapeHtml(ev.worker)}</td>
+              <td><strong>${escapeHtml(ev.score)} / 10</strong></td>
+              <td><span class="status-pill pill-success">${escapeHtml(ev.status)}</span></td>
+              <td>${escapeHtml(ev.notes)}</td>
+              <td>${escapeHtml(ev.date)}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" class="empty-row">لا توجد تقييمات مسجلة</td></tr>`;
+
+      const canMaintenance = currentUser && (currentUser.role === "admin" || currentUser.role === "maintenance");
+      document.getElementById("maintenanceTableBody").innerHTML = state.maintenance.length
+        ? state.maintenance.map(m => {
+            const isFixed = m.status.includes("تم الإصلاح");
+            return `
+              <tr>
+                <td>${escapeHtml(m.device)}</td>
+                <td>${escapeHtml(m.issue)}</td>
+                <td><span class="status-pill ${isFixed ? "pill-success" : "pill-warning"}">${escapeHtml(m.status)}</span></td>
+                <td>
+                  ${!isFixed && canMaintenance ? `<button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="markRepaired(${m.id})">تم الإصلاح</button>` : (isFixed ? "مكتمل" : "عرض فقط")}
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="4" class="empty-row">لا توجد أجهزة عطلانة مسجلة</td></tr>`;
     }
 
-    function handleOptionClick(oIdx) {
-      userSelections[currentIdx] = oIdx;
-      showCurrentAns = false;
-      renderCurrentQuestion();
-    }
-
-    function nextQuestion() {
-      if (currentIdx < mcqData.length - 1) {
-        currentIdx++;
-        showCurrentAns = false;
-        renderCurrentQuestion();
-      }
-    }
-
-    function prevQuestion() {
-      if (currentIdx > 0) {
-        currentIdx--;
-        showCurrentAns = false;
-        renderCurrentQuestion();
-      }
-    }
-
-    function toggleTranslation() {
-      showArabic = !showArabic;
-      const btn = document.getElementById('btn-translate');
-      btn.classList.toggle('active-lang', showArabic);
-      btn.textContent = showArabic ? '🌐 إخفاء الترجمة' : '🌐 ترجمة السؤال والإجابة';
-
-      document.querySelectorAll('.problem-block .q-ar-text').forEach(el => {
-        el.classList.toggle('show', showArabic);
+    function addInjectionRun(e) {
+      e.preventDefault();
+      if (currentUser.role !== "admin") return;
+      state.injections.unshift({
+        id: Date.now(),
+        machine: document.getElementById("injMachine").value.trim(),
+        plastic: document.getElementById("injPlasticType").value,
+        temp: Number(document.getElementById("injTemp").value),
+        qty: Number(document.getElementById("injQty").value),
+        time: new Date().toLocaleTimeString("ar-EG")
       });
-      renderCurrentQuestion();
+      saveState();
+      e.target.reset();
+      renderAllSections();
     }
 
-    function toggleCurrentAnswer() {
-      if (currentMode === 'exam') return;
-      showCurrentAns = !showCurrentAns;
-      document.getElementById('btn-show-ans').textContent = showCurrentAns ? '🙈 إخفاء الإجابة' : '👁️ إظهار الإجابة';
-      renderCurrentQuestion();
-    }
-
-    function toggleSolution(id) {
-      if (currentMode === 'exam') return;
-      document.getElementById(id).classList.toggle('show');
-    }
-
-    function setMode(mode) {
-      currentMode = mode;
-      userSelections = {};
-      currentIdx = 0;
-      showCurrentAns = false;
-
-      document.getElementById('result-panel').classList.remove('show');
-      document.getElementById('btn-study').classList.toggle('active', mode === 'study');
-      document.getElementById('btn-exam').classList.toggle('active', mode === 'exam');
-
-      const showAnsBtn = document.getElementById('btn-show-ans');
-      const timerDisplay = document.getElementById('timer-display');
-
-      document.querySelectorAll('#problems-section .solution-steps').forEach(el => el.classList.remove('show'));
-      document.querySelectorAll('.problem-block .toggle-ans-btn').forEach(b => {
-        b.style.display = mode === 'exam' ? 'none' : 'inline-block';
+    function addMotorBatch(e) {
+      e.preventDefault();
+      if (currentUser.role !== "admin") return;
+      state.motors.unshift({
+        id: Date.now(),
+        type: "استيراد من الصين",
+        code: document.getElementById("motorBatchCode").value.trim(),
+        detail: `${document.getElementById("motorModel").value.trim()} • ${document.getElementById("motorStatus").value}`,
+        qty: Number(document.getElementById("motorQty").value),
+        date: new Date().toISOString().slice(0, 10)
       });
-      document.querySelectorAll('.problem-check').forEach(c => c.checked = false);
-
-      if (mode === 'exam') {
-        showAnsBtn.style.display = 'none';
-        timerDisplay.classList.add('visible');
-        startTimer();
-      } else {
-        showAnsBtn.style.display = 'inline-block';
-        showAnsBtn.textContent = '👁️ إظهار الإجابة';
-        timerDisplay.classList.remove('visible');
-        stopTimer();
-      }
-      renderCurrentQuestion();
+      saveState();
+      e.target.reset();
+      renderAllSections();
     }
 
-    function restartQuiz() {
-      setMode(currentMode);
-      scrollToSection('top');
+    function addAssemblyRecord(e) {
+      e.preventDefault();
+      if (currentUser.role !== "admin") return;
+      state.motors.unshift({
+        id: Date.now(),
+        type: "تجميع بالبلاستيك",
+        code: document.getElementById("asmMotorModel").value.trim(),
+        detail: `بلاستيك ${document.getElementById("asmPlasticType").value} • ${document.getElementById("asmLine").value.trim()}`,
+        qty: Number(document.getElementById("asmQty").value),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      e.target.reset();
+      renderAllSections();
     }
 
-    function startTimer() {
-      stopTimer();
-      secondsRemaining = 3600;
-      updateTimerText();
-      timerInterval = setInterval(() => {
-        secondsRemaining--;
-        updateTimerText();
-        if (secondsRemaining <= 0) {
-          stopTimer();
-          finishQuiz();
-        }
-      }, 1000);
+    function addLaserPrint(e) {
+      e.preventDefault();
+      if (currentUser.role !== "admin") return;
+      state.laserPrints.unshift({
+        id: Date.now(),
+        serial: document.getElementById("laserSerial").value.trim(),
+        model: document.getElementById("laserModel").value.trim(),
+        qty: Number(document.getElementById("laserQty").value),
+        time: new Date().toLocaleTimeString("ar-EG")
+      });
+      saveState();
+      e.target.reset();
+      renderAllSections();
     }
 
-    function stopTimer() {
-      if (timerInterval) clearInterval(timerInterval);
+    function addSalaryRecord(e) {
+      e.preventDefault();
+      if (!["admin", "accounting"].includes(currentUser.role)) return;
+      const base = Number(document.getElementById("salBase").value || 0);
+      const bonus = Number(document.getElementById("salBonus").value || 0);
+      const deduction = Number(document.getElementById("salDeduction").value || 0);
+      const net = Math.max(0, base + bonus - deduction);
+
+      state.salaries.unshift({
+        id: Date.now(),
+        worker: document.getElementById("salWorkerName").value.trim(),
+        month: document.getElementById("salMonth").value,
+        base,
+        bonus,
+        deduction,
+        net,
+        status: "معتمد"
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById("salMonth").value = "2026-11";
+      renderAllSections();
     }
 
-    function updateTimerText() {
-      const mins = Math.floor(secondsRemaining / 60);
-      const secs = secondsRemaining % 60;
-      document.getElementById('time-text').textContent =
-        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    function addPurchaseRecord(e) {
+      e.preventDefault();
+      if (!["admin", "accounting"].includes(currentUser.role)) return;
+      state.purchases.unshift({
+        id: Date.now(),
+        item: document.getElementById("purItem").value.trim(),
+        category: document.getElementById("purCategory").value,
+        cost: Number(document.getElementById("purCost").value),
+        notes: document.getElementById("purNotes").value.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      e.target.reset();
+      renderAllSections();
     }
 
-    function finishQuiz() {
-      stopTimer();
-      let score = 0;
-      const mistakes = [];
+    function addWorkerRecord(e) {
+      e.preventDefault();
+      if (currentUser.role !== "admin") return;
+      state.workers.push({
+        id: Date.now(),
+        code: `W-${100 + state.workers.length + 1}`,
+        name: document.getElementById("wrkName").value.trim(),
+        dept: document.getElementById("wrkDept").value,
+        shift: document.getElementById("wrkShift").value,
+        lastScore: "بدون تقييم"
+      });
+      saveState();
+      e.target.reset();
+      renderAllSections();
+    }
 
-      mcqData.forEach((item, idx) => {
-        const chosen = userSelections[idx];
-        if (chosen === item.ans) {
-          score++;
-        } else {
-          mistakes.push({
-            num: idx + 1,
-            q: item.q,
-            qAr: item.qAr,
-            yourAns: chosen !== undefined ? item.options[chosen] : "لم يتم الحل (Unanswered)",
-            correctAns: item.options[item.ans],
-            exp: item.exp
-          });
-        }
+    function deleteWorker(id) {
+      if (currentUser.role !== "admin") return;
+      state.workers = state.workers.filter(w => w.id !== id);
+      saveState();
+      renderAllSections();
+    }
+
+    function addEvaluationRecord(e) {
+      e.preventDefault();
+      if (!["admin", "line_supervisor"].includes(currentUser.role)) return;
+      const workerName = document.getElementById("evalWorkerInput").value.trim();
+      const score = Number(document.getElementById("evalScore").value);
+
+      state.evaluations.unshift({
+        id: Date.now(),
+        worker: workerName,
+        score,
+        status: document.getElementById("evalStatus").value,
+        notes: document.getElementById("evalNotes").value.trim(),
+        date: new Date().toISOString().slice(0, 10)
       });
 
-      const problemChecks = document.querySelectorAll('.problem-check');
-      problemChecks.forEach((chk, i) => {
-        if (chk.checked) {
-          score++;
-        } else {
-          mistakes.push({
-            num: `مسألة ${i + 1}`,
-            q: chk.dataset.title,
-            qAr: "راجع خطوات الحل الكاملة في قسم المسائل بالأسفل.",
-            yourAns: "غير مكتملة / تحتاج مراجعة",
-            correctAns: "راجع الحل النموذجي في قسم المسائل",
-            exp: ""
-          });
-        }
+      const targetWorker = state.workers.find(w => w.name === workerName);
+      if (targetWorker) targetWorker.lastScore = `${score} / 10`;
+
+      saveState();
+      e.target.reset();
+      renderAllSections();
+    }
+
+    function addMaintenanceRecord(e) {
+      e.preventDefault();
+      if (!["admin", "maintenance"].includes(currentUser.role)) return;
+      state.maintenance.unshift({
+        id: Date.now(),
+        device: document.getElementById("mntDevice").value.trim(),
+        issue: document.getElementById("mntIssue").value.trim(),
+        status: document.getElementById("mntStatus").value
       });
-
-      document.querySelectorAll('.solution-steps').forEach(el => el.classList.add('show'));
-
-      const total = mcqData.length + problemChecks.length;
-      const pct = Math.round((score / total) * 100);
-      document.getElementById('score-text').textContent = `${score} / ${total} (${pct}%)`;
-      document.getElementById('score-msg').textContent =
-        pct >= 85 ? 'ممتاز يا هندسة! أداء قوي جداً وجاهز للامتحان.' :
-        pct >= 65 ? 'جيد جداً، راجع خانة الأخطاء بالأسفل لتقفل الدرجة النهائية.' :
-        'تحتاج لمراجعة الأسئلة المذكورة في خانة الأخطاء بالأسفل.';
-
-      const mistakesContainer = document.getElementById('mistakes-container');
-      if (mistakes.length === 0) {
-        mistakesContainer.innerHTML = `<div style="text-align:center; color:var(--success); font-weight:800; padding:10px;">🎉 لا توجد أي أخطاء! الدرجة النهائية كاملة.</div>`;
-      } else {
-        let html = `<div class="mistakes-title">❌ خانة الأخطاء للمراجعة (${mistakes.length} خطأ):</div>`;
-        mistakes.forEach(m => {
-          html += `
-            <div class="mistake-card">
-              <div class="mistake-q">[${m.num}] ${m.q}</div>
-              <div style="font-size:0.82rem; color:var(--muted); margin-bottom:5px;">${m.qAr}</div>
-              <div class="mistake-ans-row" style="color:var(--danger);">✖ إجابتك: <strong>${m.yourAns}</strong></div>
-              <div class="mistake-ans-row" style="color:var(--success);">✔ الإجابة الصحيحة: <strong>${m.correctAns}</strong></div>
-              ${m.exp ? `<div style="direction:ltr; text-align:left; font-size:0.8rem; margin-top:4px; color:var(--muted);">${m.exp}</div>` : ''}
-            </div>
-          `;
-        });
-        mistakesContainer.innerHTML = html;
-      }
-
-      const panel = document.getElementById('result-panel');
-      panel.classList.add('show');
-      panel.scrollIntoView({ behavior: 'smooth' });
+      saveState();
+      e.target.reset();
+      renderAllSections();
     }
 
-    function scrollToSection(id, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.sec-tab-btn, .icon-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      const el = document.getElementById(id);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 68;
-        window.scrollTo({ top: y, behavior: 'smooth' });
+    function markRepaired(id) {
+      if (!["admin", "maintenance"].includes(currentUser.role)) return;
+      const item = state.maintenance.find(m => m.id === id);
+      if (item) {
+        item.status = "تم الإصلاح والاختبار";
+        saveState();
+        renderAllSections();
       }
     }
 
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark');
+    function resetSystemData() {
+      if (currentUser.role !== "admin") return;
+      const avatar = state.ownerAvatar;
+      state = getDefaultState();
+      state.ownerAvatar = avatar;
+      saveState();
+      renderAllSections();
     }
 
-    renderCurrentQuestion();
+    hydrateFromCloud();
+    renderAvatars();
   </script>
 </body>
 </html>
+<script>
+(function () {
+  // 1. إلغاء اقتراحات المتصفح وإلغاء الإجبار (required) في كل الخانات ما عدا كلمة السر
+  function relaxInputsAndAutocomplete(root = document) {
+    root.querySelectorAll("form").forEach((form) => {
+      form.setAttribute("autocomplete", "off");
+      form.setAttribute("novalidate", "true");
+    });
+
+    root.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.id === "loginPassword" || el.id === "avatarFileInput") return;
+      el.removeAttribute("required");
+      el.setAttribute("autocomplete", "off");
+      el.setAttribute("autocorrect", "off");
+      el.setAttribute("autocapitalize", "off");
+      el.setAttribute("spellcheck", "false");
+    });
+  }
+
+  // 2. إضافة حقل ملف/صورة لكل نموذج ولكل خانة في الموقع
+  function attachFilesToFormsAndFields() {
+    document.querySelectorAll("form").forEach((form, fIdx) => {
+      if (form.id === "loginForm") return;
+
+      // مرفق على مستوى النموذج بالكامل
+      if (!form.querySelector(".extra-form-attachment")) {
+        const box = document.createElement("div");
+        box.className = "extra-form-attachment";
+        box.style.cssText =
+          "margin:10px 0 12px;padding:10px 12px;border:1px dashed rgba(212,175,55,0.35);border-radius:8px;background:rgba(13,19,32,0.5);";
+
+        const lbl = document.createElement("label");
+        lbl.textContent = "إرفاق صورة أو ملف لهذا السجل (اختياري): ";
+        lbl.style.cssText = "display:block;font-size:12px;color:#cbd5e1;margin-bottom:6px;font-weight:600;";
+
+        const fileInp = document.createElement("input");
+        fileInp.type = "file";
+        fileInp.accept = "image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip";
+        fileInp.dataset.attachTarget = `form-${fIdx}`;
+        fileInp.style.cssText = "font-size:12px;color:#94a3b8;max-width:100%;";
+
+        const preview = document.createElement("div");
+        preview.className = "attach-preview";
+        preview.style.cssText = "margin-top:8px;font-size:12px;color:#fcd34d;";
+
+        fileInp.addEventListener("change", () => handleFileSelection(fileInp, preview));
+
+        box.appendChild(lbl);
+        box.appendChild(fileInp);
+        box.appendChild(preview);
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          form.insertBefore(box, submitBtn);
+        } else {
+          form.appendChild(box);
+        }
+      }
+
+      // مرفق صغير مخصص لكل خانة داخل النموذج
+      form.querySelectorAll("input, select, textarea").forEach((field, idx) => {
+        if (field.type === "file" || field.dataset.hasFieldFile === "1") return;
+        field.dataset.hasFieldFile = "1";
+
+        const miniWrap = document.createElement("div");
+        miniWrap.style.cssText = "margin-top:5px;";
+
+        const miniBtn = document.createElement("label");
+        miniBtn.textContent = "+ ملف / صورة للخانة";
+        miniBtn.style.cssText =
+          "display:inline-block;font-size:11px;color:#93c5fd;cursor:pointer;padding:2px 8px;border:1px solid rgba(59,130,246,0.3);border-radius:6px;background:rgba(59,130,246,0.08);";
+
+        const miniInput = document.createElement("input");
+        miniInput.type = "file";
+        miniInput.accept = "image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip";
+        miniInput.style.display = "none";
+        miniInput.dataset.attachTarget = `field-${field.id || `${fIdx}-${idx}`}`;
+
+        const miniInfo = document.createElement("span");
+        miniInfo.style.cssText = "display:block;font-size:11px;color:#fcd34d;margin-top:4px;";
+
+        miniInput.addEventListener("change", () => handleFileSelection(miniInput, miniInfo));
+        miniBtn.appendChild(miniInput);
+        miniWrap.appendChild(miniBtn);
+        miniWrap.appendChild(miniInfo);
+
+        field.insertAdjacentElement("afterend", miniWrap);
+      });
+    });
+  }
+
+  window.__latestAttachments = window.__latestAttachments || {};
+
+  function handleFileSelection(inputEl, infoEl) {
+    const file = inputEl.files && inputEl.files[0];
+    const key = inputEl.dataset.attachTarget;
+    if (!file) {
+      delete window.__latestAttachments[key];
+      infoEl.innerHTML = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const item = {
+        name: file.name,
+        type: file.type || "application/octet-stream",
+        dataUrl: ev.target.result
+      };
+      window.__latestAttachments[key] = item;
+
+      if (item.type.startsWith("image/")) {
+        infoEl.innerHTML = `<span>تم إرفاق: ${escapeSafe(item.name)}</span><br><img src="${item.dataUrl}" alt="${escapeSafe(item.name)}" style="max-height:70px;border-radius:6px;margin-top:4px;border:1px solid rgba(255,255,255,0.15);" />`;
+      } else {
+        infoEl.innerHTML = `<span>تم إرفاق ملف: ${escapeSafe(item.name)}</span>`;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function escapeSafe(str) {
+    const d = document.createElement("div");
+    d.textContent = String(str ?? "");
+    return d.innerHTML;
+  }
+
+  // 3. عرض المرفقات المحفوظة داخل الجداول عند إضافة أي سجل
+  function renderSavedAttachmentsInTables() {
+    if (!window.state) return;
+    const collections = [
+      "injections",
+      "motors",
+      "laserPrints",
+      "salaries",
+      "purchases",
+      "workers",
+      "evaluations",
+      "maintenance"
+    ];
+
+    const allFiles = [];
+    collections.forEach((col) => {
+      const arr = Array.isArray(window.state[col]) ? window.state[col] : [];
+      arr.forEach((rec) => {
+        if (rec && Array.isArray(rec._attachments) && rec._attachments.length) {
+          rec._attachments.forEach((att) => allFiles.push({ col, rec, att }));
+        }
+      });
+    });
+
+    document.querySelectorAll("tbody").forEach((tbody) => {
+      const rows = tbody.querySelectorAll("tr");
+      rows.forEach((tr) => {
+        if (tr.querySelector(".attached-media-cell")) return;
+        const firstCellText = (tr.cells[0]?.textContent || "").trim();
+        if (!firstCellText) return;
+
+        const match = allFiles.find(({ rec }) => {
+          const candidate =
+            rec.machine || rec.code || rec.serial || rec.worker || rec.item || rec.name || rec.device || "";
+          return candidate && firstCellText.includes(String(candidate));
+        });
+
+        if (match) {
+          const td = document.createElement("td");
+          td.className = "attached-media-cell";
+          if (match.att.type && match.att.type.startsWith("image/")) {
+            td.innerHTML = `<a href="${match.att.dataUrl}" target="_blank" title="${escapeSafe(match.att.name)}"><img src="${match.att.dataUrl}" style="width:42px;height:42px;object-fit:cover;border-radius:6px;border:1px solid rgba(212,175,55,0.4);" /></a>`;
+          } else {
+            td.innerHTML = `<a href="${match.att.dataUrl}" download="${escapeSafe(match.att.name)}" style="color:#93c5fd;font-size:12px;text-decoration:underline;">${escapeSafe(match.att.name)}</a>`;
+          }
+          tr.appendChild(td);
+        }
+      });
+    });
+  }
+
+  // ربط المرفقات بأحدث سجل يُضاف وحفظه في state
+  document.addEventListener(
+    "submit",
+    function (e) {
+      const form = e.target;
+      if (!form || form.id === "loginForm") return;
+
+      const picked = Object.values(window.__latestAttachments || {});
+      if (!picked.length) return;
+
+      setTimeout(() => {
+        if (!window.state) return;
+        const cols = [
+          "injections",
+          "motors",
+          "laserPrints",
+          "salaries",
+          "purchases",
+          "workers",
+          "evaluations",
+          "maintenance"
+        ];
+        for (const col of cols) {
+          const arr = window.state[col];
+          if (Array.isArray(arr) && arr.length > 0) {
+            const targetItem = col === "workers" ? arr[arr.length - 1] : arr[0];
+            if (targetItem && !targetItem._attachments) {
+              targetItem._attachments = [...picked];
+              if (typeof window.saveState === "function") window.saveState();
+              if (typeof window.renderAllSections === "function") window.renderAllSections();
+              break;
+            }
+          }
+        }
+        window.__latestAttachments = {};
+        form.querySelectorAll(".attach-preview").forEach((el) => (el.innerHTML = ""));
+        form.querySelectorAll('input[type="file"]').forEach((inp) => (inp.value = ""));
+        renderSavedAttachmentsInTables();
+      }, 60);
+    },
+    true
+  );
+
+  function initEnhancements() {
+    relaxInputsAndAutocomplete(document);
+    attachFilesToFormsAndFields();
+    renderSavedAttachmentsInTables();
+  }
+
+  const observer = new MutationObserver(() => {
+    relaxInputsAndAutocomplete(document);
+    attachFilesToFormsAndFields();
+    renderSavedAttachmentsInTables();
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    initEnhancements();
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+
+  if (document.body) {
+    initEnhancements();
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+<script>
+(function () {
+  const LOCKED_AVATAR = "./profile.jpg"; // غيّر المسار إذا حفظت الصورة باسم أو مسار آخر
+
+  function lockOwnerPhoto() {
+    if (window.state) {
+      window.state.ownerAvatar = LOCKED_AVATAR;
+      localStorage.setItem("ENTERPRISE_SYSTEM_CLEAN_V2", JSON.stringify(window.state));
+    }
+
+    const uploadLabel = document.querySelector('label[for="avatarFileInput"]');
+    if (uploadLabel) uploadLabel.classList.add("hidden");
+
+    const loginBox = document.getElementById("loginAvatarContainer") || document.getElementById("loginAvatar Container");
+    const sideImg = document.getElementById("sidebarAvatarImg");
+    const sideFallback = document.getElementById("sidebarAvatarFallback") || document.getElementById("sidebarAvatar Fallback");
+
+    if (loginBox) {
+      loginBox.innerHTML = '<img src="' + LOCKED_AVATAR + '" alt="توماس عاطف" />';
+    }
+    if (sideImg) {
+      sideImg.src = LOCKED_AVATAR;
+      sideImg.classList.remove("hidden");
+    }
+    if (sideFallback) {
+      sideFallback.classList.add("hidden");
+    }
+  }
+
+  const origRenderAvatars = window.renderAvatars;
+  window.renderAvatars = function () {
+    if (typeof origRenderAvatars === "function") origRenderAvatars();
+    lockOwnerPhoto();
+  };
+
+  const origResetSystemData = window.resetSystemData;
+  window.resetSystemData = function () {
+    if (typeof origResetSystemData === "function") origResetSystemData();
+    lockOwnerPhoto();
+  };
+
+  window.addEventListener("DOMContentLoaded", lockOwnerPhoto);
+  setTimeout(lockOwnerPhoto, 120);
+})();
+</script>
