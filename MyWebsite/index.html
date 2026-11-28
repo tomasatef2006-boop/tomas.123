@@ -2,1161 +2,1802 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراجعة إدارة الجودة (MEATCM02) - MITU</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بنك أسئلة وامتحان تكنولوجيا الإنتاج - MITU</title>
   <style>
     :root {
       --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
       --primary: #0f4c81;
-      --primary-dark: #093256;
-      --accent: #0ea5e9;
-      --success: #15803d;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --success: #16a34a;
       --success-bg: #dcfce7;
-      --danger: #b91c1c;
+      --danger: #dc2626;
       --danger-bg: #fee2e2;
-      --warning: #b45309;
-      --warning-bg: #fef3c7;
-      --text: #0f172a;
-      --muted: #475569;
+      --warning: #d97706;
       --border: #e2e8f0;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-light: #0c4a6e;
+      --accent: #0ea5e9;
+      --success: #22c55e;
+      --success-bg: #14532d;
+      --danger: #ef4444;
+      --danger-bg: #7f1d1d;
+      --border: #334155;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: 'Cairo', 'Inter', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 66px;
+      padding-bottom: 35px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    /* Top App Bar with Right Icons */
+    .topbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 58px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding-bottom: 60px;
-    }
-
-    .ltr {
-      direction: ltr;
-      text-align: left;
-      font-family: 'Inter', 'Cairo', sans-serif;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary), #1d6fa5);
-      color: #fff;
-      padding: 28px 20px;
-      box-shadow: 0 10px 30px rgba(9, 50, 86, 0.25);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .subtitle {
-      color: #e0f2fe;
-      font-size: 0.95rem;
-    }
-
-    .stats-card {
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      min-width: 240px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      display: block;
-    }
-
-    .stat-lbl {
-      font-size: 0.78rem;
-      color: #e0f2fe;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: -22px auto 0;
-      padding: 0 16px;
-    }
-
-    .toolbar {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
+      justify-content: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
     }
 
-    .tab-btn:hover {
-      border-color: var(--accent);
-      color: var(--primary);
-    }
-
-    .tab-btn.active {
+    .icon-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
     }
 
-    .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.86rem;
+    .brand-title {
+      font-size: 0.92rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
+      color: var(--primary);
+      white-space: nowrap;
     }
 
-    .btn:hover { background: var(--surface-alt); }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 12px;
     }
 
-    .btn-primary:hover { background: #0284c7; }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card {
-      background: var(--surface);
+    /* Mode & Controls Bar */
+    .control-panel {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
     }
 
-    .q-header {
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sub-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-pill {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+    }
+
+    .action-pill.active-lang {
+      background: var(--warning);
+      color: #fff;
+      border-color: var(--warning);
+    }
+
+    .timer-box {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-box.visible {
+      display: inline-flex;
+    }
+
+    /* Section Quick Tabs */
+    .section-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sec-tab-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .sec-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-info {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .q-num {
-      background: #e0f2fe;
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .q-text {
-      font-size: 1.05rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
-    .translation-box {
-      background: #f0f9ff;
-      border-right: 4px solid var(--accent);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      color: #0c4a6e;
-      margin: 8px 0 14px;
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Single Question Card */
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+    }
+
+    .q-sheet-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .q-ar-text {
       display: none;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.88rem;
+      color: var(--warning);
+      font-weight: 700;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
     }
 
-    body.show-translations .translation-box {
+    .q-ar-text.show {
       display: block;
     }
 
-    .options {
-      display: grid;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: 'Inter', 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.18s ease;
+    .options-list {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
+      direction: ltr;
+      text-align: left;
     }
 
-    .option-btn:hover:not(:disabled) {
+    .opt-btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .opt-ar {
+      display: none;
+      direction: rtl;
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .opt-ar.show {
+      display: block;
+    }
+
+    .opt-btn.selected {
       border-color: var(--accent);
-      background: #f0f9ff;
+      background: var(--primary-light);
+      font-weight: 700;
     }
 
-    .option-btn.correct {
+    .opt-btn.correct {
       background: var(--success-bg);
       border-color: var(--success);
       color: var(--success);
       font-weight: 700;
     }
 
-    .option-btn.wrong {
+    .opt-btn.wrong {
       background: var(--danger-bg);
       border-color: var(--danger);
       color: var(--danger);
+      font-weight: 700;
     }
 
-    .explanation {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      font-size: 0.92rem;
+    .feedback-banner {
       display: none;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
-    .explanation.show { display: block; }
-
-    .essay-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      background: #fff;
+    .feedback-banner.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
     }
 
-    .essay-top {
-      background: var(--surface-alt);
-      padding: 14px 16px;
+    .feedback-banner.bad {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .q-nav-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      cursor: pointer;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .essay-body {
-      padding: 16px;
-      border-top: 1px solid var(--border);
-      display: none;
-    }
-
-    .essay-body.open { display: block; }
-
-    .pill-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .mini-card {
-      background: var(--surface-alt);
+    .nav-step-btn {
+      padding: 10px 14px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .mini-card strong {
-      color: var(--primary-dark);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-      font-size: 1rem;
-      margin-bottom: 16px;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .dict-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-
-    .dict-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .dict-en {
-      font-family: 'Inter', sans-serif;
+      background: var(--card);
+      color: var(--text);
       font-weight: 700;
-      color: var(--primary-dark);
-      font-size: 1rem;
+      font-size: 0.86rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .nav-step-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 9px;
+      background: var(--card);
+      border-right: 4px solid var(--success);
+      font-size: 0.86rem;
       direction: ltr;
       text-align: left;
     }
 
-    .dict-ar {
+    .explanation-box.show {
+      display: block;
+    }
+
+    /* Drawings & Problems Blocks */
+    .problem-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: var(--bg);
+    }
+
+    .problem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .problem-tag {
+      background: var(--warning);
+      color: #fff;
+      font-size: 0.76rem;
       font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .drawing-tag {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .toggle-ans-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin: 10px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .solution-steps {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--card);
+      border-radius: 10px;
+      border-right: 4px solid var(--primary);
+      font-size: 0.86rem;
+    }
+
+    .solution-steps.show {
+      display: block;
+    }
+
+    .math-line {
+      direction: ltr;
+      text-align: left;
+      font-family: "Courier New", monospace;
+      background: var(--bg);
+      padding: 7px 9px;
+      border-radius: 6px;
+      margin: 6px 0;
+      font-weight: 700;
+      overflow-x: auto;
+      font-size: 0.82rem;
+    }
+
+    .self-grade-check {
+      display: flex;
+      margin-top: 10px;
+      padding: 8px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Finish & Mistakes Review Panel */
+    .finish-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: var(--success);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    .score-header {
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 900;
       color: var(--success);
       margin: 4px 0;
     }
 
-    .dict-note {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .mistakes-box {
+      margin-top: 12px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: right;
-    }
-
-    th {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    tr:nth-child(even) td {
-      background: var(--surface-alt);
-    }
-
-    .filter-row {
+    .mistakes-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--danger);
+      margin-bottom: 10px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mistake-card {
+      background: var(--bg);
+      border: 1px solid var(--danger);
+      border-right: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .mistake-q {
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 6px;
+    }
+
+    .mistake-ans-row {
+      direction: ltr;
+      text-align: left;
+      padding: 4px 0;
     }
   </style>
 </head>
-<body class="show-translations">
+<body>
 
-  <header>
-    <div class="header-inner">
-      <div>
-        <div class="badge-row">
-          <span class="badge">MITU - جامعة مصر التكنولوجية الدولية</span>
-          <span class="badge">Mechanical Technology</span>
-          <span class="badge">Code: MEATCM02</span>
-          <span class="badge">Midterm (40 Marks)</span>
-        </div>
-        <h1>مراجعة امتحان إدارة الجودة (Quality Management)</h1>
-        <p class="subtitle">تطبيق تفاعلي شامل لجميع أسئلة الميدتيرم مع الترجمة الفورية، القاموس، والمراجعة السريعة</p>
-      </div>
-
-      <div class="stats-card">
-        <div class="stats-grid">
-          <div>
-            <span class="stat-val" id="scoreVal">0/25</span>
-            <span class="stat-lbl">الدرجة</span>
-          </div>
-          <div>
-            <span class="stat-val" id="answeredVal">0</span>
-            <span class="stat-lbl">تمت الإجابة</span>
-          </div>
-          <div>
-            <span class="stat-val" id="accVal">0%</span>
-            <span class="stat-lbl">الدقة</span>
-          </div>
-        </div>
-      </div>
-    </div>
+  <!-- Top App Bar with Right Icons -->
+  <header class="topbar">
+    <nav class="nav-icons" aria-label="التنقل السريع">
+      <button class="icon-btn active" onclick="scrollToSection('mcq-section', this)" title="قسم الاختيار من متعدد">
+        <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </button>
+      <button class="icon-btn" onclick="scrollToSection('drawings-section', this)" title="قسم الرسومات والمنحنيات">
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+      </button>
+      <button class="icon-btn" onclick="scrollToSection('problems-section', this)" title="قسم المسائل والمقالي">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+      </button>
+      <button class="icon-btn" onclick="setMode('exam')" title="امتحان ساعة">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </button>
+      <button class="icon-btn" onclick="toggleDarkMode()" title="الوضع الليلي">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+    <div class="brand-title">تكنولوجيا الإنتاج • MITU</div>
   </header>
 
-  <main class="container">
-    <div class="toolbar">
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="mcq">الاختيار من متعدد (25 سؤال)</button>
-        <button class="tab-btn" data-tab="essay">الأسئلة المقالية (Question # I)</button>
-        <button class="tab-btn" data-tab="translate">خانة الترجمة والقاموس</button>
-        <button class="tab-btn" data-tab="summary">المراجعة السريعة والملخص</button>
+  <main class="container" id="top">
+    <!-- Control Panel -->
+    <section class="control-panel">
+      <div class="mode-switch">
+        <button id="btn-study" class="mode-btn active" onclick="setMode('study')">📖 وضع المذاكرة</button>
+        <button id="btn-exam" class="mode-btn" onclick="setMode('exam')">⏱️ امتحان (ساعة)</button>
       </div>
-
-      <div class="actions">
-        <button class="btn btn-primary" id="toggleTransBtn">إخفاء / إظهار الترجمة</button>
-        <button class="btn" id="studyModeBtn">وضع المذاكرة (إظهار الكل)</button>
-        <button class="btn" id="resetQuizBtn">إعادة الاختبار</button>
-      </div>
-    </div>
-
-    <!-- Tab 1: MCQ -->
-    <section id="mcq" class="panel active">
-      <div class="card">
-        <div class="filter-row">
-          <button class="btn active-filter" data-filter="all">الكل (25)</button>
-          <button class="btn" data-filter="unanswered">غير المجاب عنها</button>
-          <button class="btn" data-filter="wrong">الأخطاء للمراجعة</button>
-        </div>
-        <p style="color: var(--muted); font-size: 0.9rem;">
-          اختر الإجابة الصحيحة لكل سؤال لتظهر لك النتيجة والشرح بالعربية فورًا.
-        </p>
-      </div>
-      <div id="mcqContainer"></div>
-    </section>
-
-    <!-- Tab 2: Essay Questions -->
-    <section id="essay" class="panel">
-      <div class="card">
-        <h2 style="margin-bottom: 6px; color: var(--primary-dark);">Question # I (15 Points) — الأسئلة المقالية</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          اضغط على أي سؤال لفتح الإجابة النموذجية الكاملة مع الترجمة العربية لكل نقطة.
-        </p>
-      </div>
-
-      <!-- Part A -->
-      <div class="essay-item">
-        <div class="essay-top" onclick="toggleEssay(this)">
-          <div>
-            <span class="q-num">a) 5 Points</span>
-            <div class="q-text ltr" style="margin-top:6px;">What is Quality? (One definition is enough)</div>
-            <div class="translation-box" style="display:block; margin:4px 0 0;">ما هي الجودة؟ (يكفي تعريف واحد، ولكن تم إدراج جميع تعريفات العلماء الواردة في النموذج)</div>
-          </div>
-          <strong>فتح / إغلاق</strong>
-        </div>
-        <div class="essay-body open">
-          <div class="pill-list">
-            <div class="mini-card">
-              <strong>Philip Crosby</strong>
-              <div class="ltr">Conformance to requirements</div>
-              <small>المطابقة للمتطلبات</small>
-            </div>
-            <div class="mini-card">
-              <strong>British Defense Industries Quality Assurance Panel</strong>
-              <div class="ltr">Conformance to specifications</div>
-              <small>المطابقة للمواصفات</small>
-            </div>
-            <div class="mini-card">
-              <strong>Joseph Juran</strong>
-              <div class="ltr">Fitness for purpose or use</div>
-              <small>الملاءمة للغرض أو الاستخدام</small>
-            </div>
-            <div class="mini-card">
-              <strong>W. Edwards Deming</strong>
-              <div class="ltr">A predictable degree of uniformity and dependability, at low cost and suited to the market.</div>
-              <small>درجة متوقعة من التجانس والاعتمادية بتكلفة منخفضة ومناسبة للسوق</small>
-            </div>
-            <div class="mini-card">
-              <strong>R. J. Mortiboys</strong>
-              <div class="ltr">Synonymous with customer needs and expectations</div>
-              <small>مرادفة لاحتياجات وتوقعات العميل</small>
-            </div>
-            <div class="mini-card">
-              <strong>Mike Robinson</strong>
-              <div class="ltr">Meeting the (stated) requirements of the customer - now and in the future</div>
-              <small>تلبية متطلبات العميل (المعلنة) الآن وفي المستقبل</small>
-            </div>
-            <div class="mini-card">
-              <strong>Armand Feigenbaum</strong>
-              <div class="ltr">The total composite product and service characteristics of marketing, engineering, manufacturing and maintenance through which the product and service in use will meet the expectations by the customer</div>
-              <small>الخصائص المركبة الكلية للمنتج والخدمة من التسويق والهندسة والتصنيع والصيانة لتلبية توقعات العميل</small>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Part B -->
-      <div class="essay-item">
-        <div class="essay-top" onclick="toggleEssay(this)">
-          <div>
-            <span class="q-num">b) 5 Points</span>
-            <div class="q-text ltr" style="margin-top:6px;">What are the main dimensions of quality for manufactured products?</div>
-            <div class="translation-box" style="display:block; margin:4px 0 0;">ما هي الأبعاد الرئيسية لجودة المنتجات المصنّعة؟ (9 أبعاد)</div>
-          </div>
-          <strong>فتح / إغلاق</strong>
-        </div>
-        <div class="essay-body">
-          <div class="pill-list">
-            <div class="mini-card"><strong>1. Performance (الأداء)</strong><span class="ltr">Basic operating characteristics of a product; how well a car is handled or its gas mileage.</span><small>الخصائص التشغيلية الأساسية للمنتج مثل ثبات السيارة أو استهلاك الوقود.</small></div>
-            <div class="mini-card"><strong>2. Features (المزايا الإضافية)</strong><span class="ltr">"Extra" items added to basic features, such as a stereo CD or a leather interior in a car.</span><small>الإضافات التكميلية فوق الأساسيات مثل نظام صوتي أو فرش جلدي.</small></div>
-            <div class="mini-card"><strong>3. Reliability (الاعتمادية)</strong><span class="ltr">Probability that a product will operate properly within an expected time frame; e.g., a TV working without repair for ~7 years.</span><small>احتمالية عمل المنتج بكفاءة خلال فترة زمنية متوقعة دون أعطال.</small></div>
-            <div class="mini-card"><strong>4. Conformance (المطابقة للمعايير)</strong><span class="ltr">Degree to which a product meets pre-established standards.</span><small>مدى التزام المنتج بالمعايير والمواصفات المحددة مسبقًا.</small></div>
-            <div class="mini-card"><strong>5. Durability (المتانة / العمر الافتراضي)</strong><span class="ltr">How long a product lasts before replacement.</span><small>المدة التي يستمر فيها المنتج قبل الحاجة لاستبداله.</small></div>
-            <div class="mini-card"><strong>6. Serviceability (قابلية الصيانة والخدمة)</strong><span class="ltr">Ease of getting repairs, speed of repairs, courtesy and competence of repair person.</span><small>سهولة وسرعة إجراء الإصلاح وكفاءة ولباقة فني الصيانة.</small></div>
-            <div class="mini-card"><strong>7. Aesthetics (الجماليات / المظهر)</strong><span class="ltr">How a product looks, feels, sounds, smells, or tastes.</span><small>مظهر المنتج وملمسه وصوته ورائحته أو مذاقه.</small></div>
-            <div class="mini-card"><strong>8. Safety (السلامة والأمان)</strong><span class="ltr">Assurance that customer will not suffer injury or harm from a product; vital for automobiles.</span><small>الاطمئنان بعدم تعرض العميل لأذى أو ضرر عند استخدام المنتج.</small></div>
-            <div class="mini-card"><strong>9. Perceptions (الانطباعات الذهنية)</strong><span class="ltr">Subjective perceptions based on brand name, advertising, and the like.</span><small>الانطباعات الذاتية المبنية على اسم العلامة التجارية والإعلانات.</small></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Part C -->
-      <div class="essay-item">
-        <div class="essay-top" onclick="toggleEssay(this)">
-          <div>
-            <span class="q-num">c) 5 Points</span>
-            <div class="q-text ltr" style="margin-top:6px;">What are the main dimensions of quality for Service?</div>
-            <div class="translation-box" style="display:block; margin:4px 0 0;">ما هي الأبعاد الرئيسية لجودة الخدمة؟ (7 أبعاد)</div>
-          </div>
-          <strong>فتح / إغلاق</strong>
-        </div>
-        <div class="essay-body">
-          <div class="pill-list">
-            <div class="mini-card"><strong>1. Time and Timeliness (الوقت والتوقيت المناسب)</strong><span class="ltr">How long must a customer wait for service, and is it completed on time?</span><small>مدة انتظار العميل وهل تُنجز الخدمة في الموعد المحدد؟</small></div>
-            <div class="mini-card"><strong>2. Completeness (الاكتمال)</strong><span class="ltr">Is everything customer asked for provided?</span><small>هل تم توفير كل ما طلبه العميل بالكامل؟</small></div>
-            <div class="mini-card"><strong>3. Courtesy (الكياسة واللباقة)</strong><span class="ltr">How are customers treated by employees?</span><small>كيف يتعامل الموظفون مع العملاء بلباقة واحترام؟</small></div>
-            <div class="mini-card"><strong>4. Consistency (الاتساق والثبات)</strong><span class="ltr">Is the same level of service provided to each customer each time?</span><small>هل يُقدم نفس مستوى الخدمة لكل عميل في كل مرة؟</small></div>
-            <div class="mini-card"><strong>5. Accessibility and Convenience (سهولة الوصول والملاءمة)</strong><span class="ltr">How easy is it to obtain service?</span><small>ما مدى سهولة الحصول على الخدمة والتواصل؟</small></div>
-            <div class="mini-card"><strong>6. Accuracy (الدقة)</strong><span class="ltr">Is the service performed right every time?</span><small>هل تُنفذ الخدمة بشكل صحيح ودقيق في كل مرة؟</small></div>
-            <div class="mini-card"><strong>7. Responsiveness (الاستجابة)</strong><span class="ltr">How well does the company react to unusual situations and questions?</span><small>مدى سرعة وكفاءة استجابة الشركة للحالات غير المعتادة واستفسارات العملاء.</small></div>
-          </div>
-        </div>
+      <div class="sub-controls">
+        <button id="btn-translate" class="action-pill" onclick="toggleTranslation()">🌐 ترجمة السؤال والإجابة</button>
+        <button id="btn-show-ans" class="action-pill" onclick="toggleCurrentAnswer()">👁️ إظهار الإجابة</button>
+        <div id="timer-display" class="timer-box">⏳ <span id="time-text">60:00</span></div>
       </div>
     </section>
 
-    <!-- Tab 3: Translation & Dictionary -->
-    <section id="translate" class="panel">
-      <div class="card">
-        <h2 style="margin-bottom: 6px; color: var(--primary-dark);">خانة الترجمة والقاموس التخصصي</h2>
-        <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;">
-          ابحث بأي كلمة إنجليزية أو عربية (مثل: Quality, Assurance, Cost, Scatter, Conformance, Reliability, الخدمة, الفشل) للترجمة الفورية.
-        </p>
-        <input type="text" id="dictSearch" class="search-input" placeholder="ابحث عن مصطلح إنجليزي أو عربي..." />
-        <div class="dict-grid" id="dictGrid"></div>
+    <!-- Section Navigation Bar -->
+    <nav class="section-tabs">
+      <button class="sec-tab-btn active" onclick="scrollToSection('mcq-section', this)">1️⃣ قسم اختر (54)</button>
+      <button class="sec-tab-btn" onclick="scrollToSection('drawings-section', this)">2️⃣ قسم الرسم (4)</button>
+      <button class="sec-tab-btn" onclick="scrollToSection('problems-section', this)">3️⃣ قسم المسائل (7)</button>
+    </nav>
+
+    <!-- Result & Mistakes Review Panel -->
+    <section id="result-panel" class="result-panel">
+      <div class="score-header">
+        <h3>📊 نتيجتك النهائية</h3>
+        <div class="score-big" id="score-text">0 / 61</div>
+        <p id="score-msg" style="font-size: 0.88rem; color: var(--muted);"></p>
+        <button class="action-pill" style="margin-top: 10px; width: 100%;" onclick="restartQuiz()">🔄 إعادة الاختبار من البداية</button>
+      </div>
+      <div id="mistakes-container" class="mistakes-box"></div>
+    </section>
+
+    <!-- SECTION 1: MCQ SECTION -->
+    <section id="mcq-section" class="section-card">
+      <div class="section-header">
+        <h2>1️⃣ قسم الاختيار من متعدد (MCQ)</h2>
+        <span class="badge" id="q-counter-badge">1 / 54</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span id="answered-count-text">تم حل: 0 من 54</span>
+          <span id="progress-pct-text">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="single-mcq-holder"></div>
+
+      <div class="q-nav-bar">
+        <button class="nav-step-btn" id="prev-q-btn" onclick="prevQuestion()">⬅️ السابق</button>
+        <button class="nav-step-btn primary" id="next-q-btn" onclick="nextQuestion()">التالي ➡️</button>
       </div>
     </section>
 
-    <!-- Tab 4: Quick Summary -->
-    <section id="summary" class="panel">
-      <div class="card">
-        <h2 style="margin-bottom: 10px; color: var(--primary-dark);">مقارنة سريعة: QA مقابل QC</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>العنصر</th>
-              <th>Quality Assurance (QA) - توكيد الجودة</th>
-              <th>Quality Control (QC) - ضبط الجودة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>التركيز الأساسي</strong></td>
-              <td>موجه نحو العمليات (Process-oriented)</td>
-              <td>موجه نحو المنتج (Product-oriented)</td>
-            </tr>
-            <tr>
-              <td><strong>الهدف</strong></td>
-              <td>منع حدوث العيوب وبناء نظام جودة وقائي شامل</td>
-              <td>اكتشاف العيوب في المنتجات/النتائج قبل التسليم</td>
-            </tr>
-            <tr>
-              <td><strong>أمثلة من الامتحان</strong></td>
-              <td>Documentation, Verification, Validation, Training</td>
-              <td>Inspection, Chemical analysis of finished food, Testing, Scatter diagram</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- SECTION 2: DRAWINGS & DIAGRAMS SECTION -->
+    <section id="drawings-section" class="section-card">
+      <div class="section-header">
+        <h2>2️⃣ قسم الرسومات والمنحنيات الهندسية</h2>
+        <span class="badge">4 رسومات أساسية</span>
       </div>
 
-      <div class="card">
-        <h2 style="margin-bottom: 10px; color: var(--primary-dark);">أنواع تكاليف الجودة (Cost of Quality)</h2>
-        <div class="pill-list">
-          <div class="mini-card">
-            <strong>Prevention Cost (تكلفة الوقاية)</strong>
-            <span>منع الأخطاء قبل حدوثها مثل التدريب على معايير الجودة وتصميم العمليات.</span>
+      <!-- Drawing 1: Stress-Strain Curve -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="drawing-tag">رسمة 1 • منحنى الإجهاد والانفعال (Stress–Strain Curve)</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('draw-1')">بيانات الرسمة</button>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 215" width="340" height="200">
+            <line x1="50" y1="180" x2="50" y2="20" stroke="#1e293b" stroke-width="2"/>
+            <line x1="50" y1="180" x2="335" y2="180" stroke="#1e293b" stroke-width="2"/>
+            <path d="M 50 180 L 125 95 Q 145 72 175 68 Q 225 42 260 55 L 305 78" fill="none" stroke="#0f4c81" stroke-width="2.5"/>
+            <line x1="65" y1="180" x2="155" y2="78" stroke="#64748b" stroke-dasharray="4"/>
+            <circle cx="125" cy="95" r="4.5" fill="#dc2626"/><text x="132" y="102" font-size="11" font-weight="bold" fill="#dc2626">A</text>
+            <circle cx="138" cy="82" r="4.5" fill="#dc2626"/><text x="115" y="78" font-size="11" font-weight="bold" fill="#dc2626">B</text>
+            <circle cx="155" cy="72" r="4.5" fill="#dc2626"/><text x="150" y="60" font-size="11" font-weight="bold" fill="#dc2626">C</text>
+            <circle cx="232" cy="48" r="4.5" fill="#dc2626"/><text x="228" y="38" font-size="11" font-weight="bold" fill="#dc2626">D</text>
+            <circle cx="305" cy="78" r="4.5" fill="#dc2626"/><text x="312" y="82" font-size="11" font-weight="bold" fill="#dc2626">F</text>
+            <text x="10" y="32" font-size="11" font-weight="bold" fill="#0f4c81">[1] Stress (Pa)</text>
+            <text x="275" y="198" font-size="11" font-weight="bold" fill="#0f4c81">[2] Strain</text>
+          </svg>
+        </div>
+        <div id="draw-1" class="solution-steps show">
+          <div class="math-line">
+            1: Stress (Pa) [الإجهاد] | 2: Strain [الانفعال]<br>
+            A: Proportional limit [حد التناسب] | B: Elastic limit [حد المرونة]<br>
+            C: Yield stress [إجهاد الخضوع] | D: Ultimate strength [أقصى مقاومة للشد]<br>
+            F: Fracture strength [مقاومة الكسر]
           </div>
-          <div class="mini-card">
-            <strong>Appraisal Cost (تكلفة التقييم / الفحص)</strong>
-            <span>الاختبارات والتفتيش والمراجعات للتأكد من مطابقة المنتج للمعايير.</span>
+        </div>
+      </div>
+
+      <!-- Drawing 2: Cu-Ni Isomorphous Phase Diagram -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="drawing-tag">رسمة 2 • منحنى أطوار النحاس والنيكل (Cu–Ni)</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('draw-2')">بيانات الرسمة</button>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 220" width="340" height="205">
+            <line x1="45" y1="20" x2="45" y2="180" stroke="#1e293b" stroke-width="2"/>
+            <line x1="45" y1="180" x2="330" y2="180" stroke="#1e293b" stroke-width="2"/>
+            <path d="M 45 160 Q 170 95 330 40" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+            <path d="M 45 160 Q 200 120 330 40" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+            <line x1="120" y1="115" x2="185" y2="115" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="145" cy="115" r="4.5" fill="#0f4c81"/>
+            <text x="142" y="107" font-size="11" font-weight="bold" fill="#0f4c81">B (35%)</text>
+            <line x1="120" y1="115" x2="120" y2="180" stroke="#0284c7" stroke-dasharray="3"/>
+            <line x1="145" y1="115" x2="145" y2="180" stroke="#0f4c81" stroke-dasharray="3"/>
+            <line x1="185" y1="115" x2="185" y2="180" stroke="#0284c7" stroke-dasharray="3"/>
+            <text x="108" y="194" font-size="10" fill="#0284c7" font-weight="bold">CL=31.5</text>
+            <text x="140" y="206" font-size="10" fill="#0f4c81" font-weight="bold">C0=35</text>
+            <text x="175" y="194" font-size="10" fill="#0284c7" font-weight="bold">Cα=42.5</text>
+            <text x="8" y="162" font-size="10" fill="#334155" font-weight="bold">1085°C</text>
+            <text x="8" y="118" font-size="10" fill="#0284c7" font-weight="bold">1250°C</text>
+            <text x="275" y="34" font-size="10" fill="#334155" font-weight="bold">1453°C</text>
+            <text x="120" y="50" font-size="12" font-weight="bold" fill="#334155">Liquid (L)</text>
+            <text x="230" y="150" font-size="12" font-weight="bold" fill="#334155">Solid (α)</text>
+          </svg>
+        </div>
+        <div id="draw-2" class="solution-steps show">
+          <div class="math-line">
+            • Pure Cu melting point = 1085°C | Pure Ni melting point = 1453°C<br>
+            • Upper curve: Liquidus line | Lower curve: Solidus line<br>
+            • Horizontal blue line: Tie line at 1250°C
           </div>
-          <div class="mini-card">
-            <strong>Internal Failure Cost (تكلفة الفشل الداخلي)</strong>
-            <span>اكتشاف العيوب قبل تسليم المنتج للعميل (مثل: Rework - إعادة العمل).</span>
+        </div>
+      </div>
+
+      <!-- Drawing 3: Pb-Sn Eutectic Phase Diagram -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="drawing-tag">رسمة 3 • منحنى أطوار الرصاص والقصدير (Pb–Sn)</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('draw-3')">بيانات الرسمة</button>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 220" width="340" height="205">
+            <line x1="45" y1="20" x2="45" y2="180" stroke="#1e293b" stroke-width="2"/>
+            <line x1="45" y1="180" x2="330" y2="180" stroke="#1e293b" stroke-width="2"/>
+            <line x1="95" y1="95" x2="320" y2="95" stroke="#b91c1c" stroke-width="2.5"/>
+            <path d="M 45 30 Q 80 65 95 95 Q 70 130 58 175" fill="none" stroke="#b91c1c" stroke-width="2"/>
+            <path d="M 45 30 L 215 95 L 330 65" fill="none" stroke="#b91c1c" stroke-width="2"/>
+            <path d="M 330 65 Q 320 80 320 95 Q 322 135 325 175" fill="none" stroke="#b91c1c" stroke-width="2"/>
+            <line x1="75" y1="125" x2="322" y2="125" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="155" cy="125" r="4.5" fill="#0f4c81"/>
+            <text x="148" y="117" font-size="11" font-weight="bold" fill="#0f4c81">B (40% Sn)</text>
+            <text x="60" y="194" font-size="10" fill="#0284c7" font-weight="bold">Cα=11</text>
+            <text x="142" y="194" font-size="10" fill="#0f4c81" font-weight="bold">C1=40</text>
+            <text x="300" y="194" font-size="10" fill="#0284c7" font-weight="bold">Cβ=98</text>
+            <text x="10" y="128" font-size="10" fill="#0284c7" font-weight="bold">150°C</text>
+            <text x="165" y="55" font-size="12" font-weight="bold" fill="#334155">Liquid</text>
+            <text x="180" y="155" font-size="12" font-weight="bold" fill="#334155">α + β</text>
+          </svg>
+        </div>
+        <div id="draw-3" class="solution-steps show">
+          <div class="math-line">
+            • Eutectic horizontal line at 183°C (61.9 wt% Sn)<br>
+            • Tie line at 150°C intersects α/(α+β) at Cα ≈ 11% Sn and (α+β)/β at Cβ ≈ 98% Sn
           </div>
-          <div class="mini-card">
-            <strong>External Failure Cost (تكلفة الفشل الخارجي)</strong>
-            <span>ظهور العيوب بعد وصول المنتج أو الخدمة للعميل (شكاوى، مرتجعات، خسارة سمعة).</span>
+        </div>
+      </div>
+
+      <!-- Drawing 4: Crystal Structures (BCC, FCC, HCP) -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="drawing-tag">رسمة 4 • الخلايا البلورية (BCC / FCC / HCP)</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('draw-4')">بيانات الرسمة</button>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 360 155" width="340" height="145">
+            <!-- BCC -->
+            <rect x="20" y="30" width="75" height="75" fill="none" stroke="#0f4c81" stroke-width="2"/>
+            <line x1="20" y1="105" x2="95" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="3"/>
+            <circle cx="57" cy="67" r="14" fill="#38bdf8" opacity="0.85" stroke="#0f4c81"/>
+            <circle cx="20" cy="30" r="8" fill="#0f4c81"/><circle cx="95" cy="30" r="8" fill="#0f4c81"/>
+            <circle cx="20" cy="105" r="8" fill="#0f4c81"/><circle cx="95" cy="105" r="8" fill="#0f4c81"/>
+            <text x="42" y="130" font-size="11" font-weight="bold" fill="#0f4c81">BCC (2 atoms)</text>
+            <text x="35" y="145" font-size="10" fill="#334155">4r = √3·a</text>
+
+            <!-- FCC -->
+            <rect x="140" y="30" width="75" height="75" fill="none" stroke="#16a34a" stroke-width="2"/>
+            <line x1="140" y1="105" x2="215" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="3"/>
+            <circle cx="177" cy="67" r="14" fill="#4ade80" opacity="0.85" stroke="#16a34a"/>
+            <circle cx="140" cy="30" r="8" fill="#16a34a"/><circle cx="215" cy="30" r="8" fill="#16a34a"/>
+            <circle cx="140" cy="105" r="8" fill="#16a34a"/><circle cx="215" cy="105" r="8" fill="#16a34a"/>
+            <text x="160" y="130" font-size="11" font-weight="bold" fill="#16a34a">FCC (4 atoms)</text>
+            <text x="155" y="145" font-size="10" fill="#334155">4r = √2·a</text>
+
+            <!-- HCP -->
+            <polygon points="295,25 325,38 325,95 295,110 265,95 265,38" fill="none" stroke="#d97706" stroke-width="2"/>
+            <line x1="265" y1="38" x2="325" y2="38" stroke="#d97706" stroke-dasharray="2"/>
+            <line x1="265" y1="95" x2="325" y2="95" stroke="#d97706" stroke-dasharray="2"/>
+            <circle cx="295" cy="67" r="9" fill="#fbbf24" stroke="#d97706"/>
+            <text x="275" y="130" font-size="11" font-weight="bold" fill="#d97706">HCP (6 atoms)</text>
+            <text x="272" y="145" font-size="10" fill="#334155">a = 2r, c/a=1.633</text>
+          </svg>
+        </div>
+        <div id="draw-4" class="solution-steps show">
+          <div class="math-line">
+            • BCC: 2 atoms/cell | APF = 0.68 | Examples: Ferrite (α-Fe), Cr, W<br>
+            • FCC: 4 atoms/cell | APF = 0.74 | Examples: Austenite (γ-Fe), Cu, Al, Ni<br>
+            • HCP: 6 atoms/cell | APF = 0.74 | Examples: Mg, Zn, Ti
           </div>
         </div>
       </div>
     </section>
+
+    <!-- SECTION 3: PROBLEMS & ESSAYS SECTION (LAST SECTION) -->
+    <section id="problems-section" class="section-card">
+      <div class="section-header">
+        <h2>3️⃣ قسم المسائل الكبيرة والأسئلة المقالية</h2>
+        <span class="badge">7 مسائل شاملة</span>
+      </div>
+
+      <!-- Problem 1: Cu-Ni Phase Diagram -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 1 • منحنى الأطوار Cu-Ni</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-1')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          Using the Copper–Nickel (Cu–Ni) phase diagram (Drawing 2), for a 35 wt% Ni – 65 wt% Cu alloy at point B (1250°C), determine: (1) Phases present, (2) Compositions of phases, (3) Mass fractions of each phase.
+          <div class="q-ar-text">باستخدام منحنى الأطوار (نحاس-نيكل) لسبيكة 35% نيكل و65% نحاس عند نقطة B (1250°C)، أوجد: (1) الأطوار الموجودة، (2) تركيب كل طور، (3) الكسر الوزني لكل طور.</div>
+        </div>
+        <div id="sol-1" class="solution-steps">
+          <strong>1) الأطوار الموجودة:</strong> Both α (solid) and Liquid (L) phases coexist: (α + L)
+          <div class="math-line">C0 = 35 wt% Ni - 65 wt% Cu | CL = 31.5 wt% Ni | Cα = 42.5 wt% Ni<br>WL = (42.5 - 35) / (42.5 - 31.5) = 0.68 (68%)<br>Wα = (35 - 31.5) / (42.5 - 31.5) = 0.32 (32%)</div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 1: منحنى الأطوار Cu-Ni"> حليت المسألة دي صح</label>
+      </div>
+
+      <!-- Problem 2: Pb-Sn Phase Diagram -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 2 • منحنى الأطوار Pb-Sn</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-2')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          For a 40 wt% Sn – 60 wt% Pb alloy at 150°C (Drawing 3), determine: (a) Phases present, (b) Compositions of phases, (c) Mass fraction of each phase.
+          <div class="q-ar-text">لسبيكة 40% قصدير و60% رصاص عند درجة حرارة 150°C، حدد: (أ) الأطوار الموجودة، (ب) تركيب الأطوار، (ج) الكسر الوزني لكل طور.</div>
+        </div>
+        <div id="sol-2" class="solution-steps">
+          <strong>(a) الأطوار:</strong> (α + β) solid phases coexist.
+          <div class="math-line">Cα ≈ 11 wt% Sn – 89 wt% Pb | Cβ ≈ 98 wt% Sn – 2 wt% Pb<br>Wα = (98 - 40) / (98 - 11) = 0.67 (67%)<br>Wβ = (40 - 11) / (98 - 11) = 0.33 (33%)</div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 2: منحنى الأطوار Pb-Sn"> حليت المسألة دي صح</label>
+      </div>
+
+      <!-- Problem 3: Crystal Structures (BCC, FCC, HCP) -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 3 • البنية البلورية (Sheet 3 - محلول ومراجع)</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-3')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          Derive the Atomic Packing Factor (APF), number of atoms per unit cell, and lattice parameter (a) in terms of atomic radius (r) for: (1) BCC, (2) FCC, and (3) HCP crystal structures.
+          <div class="q-ar-text">استنتج معامل التعبئة الذرية (APF) وعدد الذرات في الخلية وطول الضلع (a) بدلالة نصف القطر الذري (r) لكل من: BCC و FCC و HCP.</div>
+        </div>
+        <div id="sol-3" class="solution-steps">
+          <strong>1) BCC (Body-Centered Cubic):</strong>
+          <div class="math-line">Atoms/cell = (8 × 1/8) + 1 = 2 atoms | 4r = √3·a ⇒ a = 4r / √3<br>V_cell = a³ = (4r / √3)³ = 64r³ / (3√3)<br>APF = [2 × (4/3)πr³] / [64r³ / (3√3)] = (π√3) / 8 ≈ 0.68 (68%)</div>
+          <strong>2) FCC (Face-Centered Cubic):</strong>
+          <div class="math-line">Atoms/cell = (8 × 1/8) + (6 × 1/2) = 4 atoms | 4r = √2·a ⇒ a = 2√2·r<br>V_cell = a³ = 16√2·r³<br>APF = [4 × (4/3)πr³] / [16√2·r³] = π / (3√2) ≈ 0.74 (74%)</div>
+          <strong>3) HCP (Hexagonal Close-Packed):</strong>
+          <div class="math-line">Atoms/cell = (12 × 1/6) + (2 × 1/2) + 3 = 6 atoms | a = 2r, c/a = 1.633<br>V_cell = 6 × (√3/4)a² × c ≈ 33.94 r³<br>APF = [6 × (4/3)πr³] / V_cell = π / (3√2) ≈ 0.74 (74%)</div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 3: حسابات البنية البلورية BCC / FCC / HCP"> حليت المسألة دي صح</label>
+      </div>
+
+      <!-- Problem 4: Stress-Strain Curve -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 4 • نقاط منحنى الإجهاد والانفعال</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-4')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          Define Elastic Limit, Yield Stress, Ultimate Strength, Fracture Strength, Toughness, and Fatigue.
+          <div class="q-ar-text">عرّف كلاً من: حد المرونة، إجهاد الخضوع، أقصى مقاومة للشد، مقاومة الكسر، المتانة (Toughness)، والكلال (Fatigue).</div>
+        </div>
+        <div id="sol-4" class="solution-steps">
+          <div class="math-line">
+            • Elastic Limit (B): Max stress without permanent deformation.<br>
+            • Yield Stress (C): Stress at which permanent (plastic) deformation begins.<br>
+            • Ultimate Strength (D): Max stress a material withstands before necking/fracture.<br>
+            • Fracture Strength (F): Stress at which the material breaks.<br>
+            • Toughness: Ability to absorb energy and plastically deform without fracturing (J/m³).<br>
+            • Fatigue: Weakening of material caused by repeated cyclic loading below yield strength.
+          </div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 4: تعريفات الخواص الميكانيكية"> حليت المسألة دي صح</label>
+      </div>
+
+      <!-- Problem 5: Case Hardening & Iron-Carbon Phases -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 5 • التصلد السطحي وأطوار الصلب (Sheet 4)</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-5')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          (A) What is Case Hardening and what are its main methods?<br>
+          (B) Compare Austenite, Martensite, Pearlite, Ferrite, and Cementite.
+          <div class="q-ar-text">(أ) ما هو التصلد السطحي وما هي طرقه الرئيسية؟ (ب) قارن بين الأوستنيت، المارتنزيت، البرليت، الفيريت، والسمنتيت.</div>
+        </div>
+        <div id="sol-5" class="solution-steps">
+          <div class="math-line">
+            • Case Hardening: Thermo-chemical process enriching the surface with carbon/nitrogen (hard wear-resistant shell + soft tough core). Methods: Carburizing (850–950°C + Quenching), Nitriding, Flame/Induction hardening.<br>
+            • Austenite (γ): FCC, >723°C, up to 2.11% C, ductile & non-magnetic.<br>
+            • Martensite: BCT, rapid quenching, very hard & brittle.<br>
+            • Pearlite: Lamellar (Ferrite + Cementite) at 727°C, balanced strength & ductility.<br>
+            • Ferrite (α): BCC, max 0.02% C at room temp, soft & ductile.<br>
+            • Cementite (Fe3C): 6.67% C, extremely hard & brittle.
+          </div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 5: التصلد السطحي وأطوار الصلب"> حليت المسألة دي صح</label>
+      </div>
+
+      <!-- Problem 6: Manufacturing Processes & Casting -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 6 • عمليات التصنيع والسباكة</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-6')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          (A) Classify Manufacturing Processes. (B) Define Casting and list its main types.
+          <div class="q-ar-text">(أ) صنّف عمليات التصنيع. (ب) عرّف عملية السباكة واذكر أنواعها الرئيسية.</div>
+        </div>
+        <div id="sol-6" class="solution-steps">
+          <div class="math-line">
+            1. Processing Operations: Shaping (Solidification, Particulate, Deformation, Material removal), Property-enhancing (Heat treatment), Surface processing (Cleaning, Coating).<br>
+            2. Assembly Operations: Permanent joining (Welding, Brazing & soldering, Adhesive bonding), Mechanical fastening (Threaded, Permanent).<br>
+            • Casting: Pouring molten liquid metal into a mould cavity of desired shape to solidify. Types: Sand, Shell, Investment, Die, Centrifugal casting.
+          </div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 6: تصنيف عمليات التصنيع والسباكة"> حليت المسألة دي صح</label>
+      </div>
+
+      <!-- Problem 7: Ferrous vs Nonferrous & Industries -->
+      <div class="problem-block">
+        <div class="problem-header">
+          <span class="problem-tag">مسألة 7 • المعادن الحديدية وغير الحديدية والصناعات</span>
+          <button class="toggle-ans-btn" onclick="toggleSolution('sol-7')">إظهار الحل</button>
+        </div>
+        <div class="q-title">
+          (1) Compare Ferrous and Nonferrous metals. (2) Differentiate between Primary, Secondary, and Tertiary industries, and define Capital Goods.
+          <div class="q-ar-text">(1) قارن بين المعادن الحديدية وغير الحديدية. (2) فرّق بين الصناعات الأولية والثانوية والثالثية، وعرّف السلع الرأسمالية.</div>
+        </div>
+        <div id="sol-7" class="solution-steps">
+          <div class="math-line">
+            • Ferrous: Contains iron, magnetic, low corrosion resistance, heavier.<br>
+            • Nonferrous: No iron, non-magnetic, high corrosion resistance, lighter (Brass = Cu+Zn, Bronze = Cu+Sn, Solder = Pb+Sn; Mercury is the only liquid nonferrous metal).<br>
+            • Industries: Primary (Mining/Agriculture), Secondary (Textiles/Electronics), Tertiary (Banking/Education). Capital goods: Equipment bought by companies to produce goods (e.g., Aircraft).
+          </div>
+        </div>
+        <label class="self-grade-check"><input type="checkbox" class="problem-check" data-title="مسألة 7: المعادن الحديدية وغير الحديدية والصناعات"> حليت المسألة دي صح</label>
+      </div>
+    </section>
+
+    <button id="finish-btn" class="finish-btn" onclick="finishQuiz()">✅ إنهاء الاختبار وعرض النتيجة والأخطاء</button>
   </main>
 
   <script>
     const mcqData = [
+      // Sheet 1: Ferrous Metals (1 - 24)
       {
-        id: 1,
-        q: "What does QA and QC stand for?",
-        ar: "ماذا يرمز اختصار QA و QC؟",
-        options: [
-          "Quality Assurance and Queuing Control",
-          "Quality Adjustment and Quality completion",
-          "Quality Assurance and Quality control",
-          "Quality Adjustment and Queuing control"
-        ],
-        ans: 2,
-        exp: "QA تعني توكيد الجودة (Quality Assurance) و QC تعني ضبط الجودة (Quality Control)."
-      },
-      {
-        id: 2,
-        q: "What is QA?",
-        ar: "ما هو تعريف توكيد الجودة (QA)؟",
-        options: [
-          "It is the measurement of degree to which a product satisfies the need",
-          "Any systematic process used to ensure quality in the process",
-          "Process of identifying defects",
-          "It is a corrective tool"
-        ],
-        ans: 1,
-        exp: "توكيد الجودة هو أي عملية منهجية تُستخدم لضمان الجودة داخل العمليات."
-      },
-      {
-        id: 3,
-        q: "Which of the following option is correct regarding QA and QC?",
-        ar: "أي خيار مما يلي صحيح فيما يتعلق بـ QA و QC؟",
-        options: [
-          "QC is an integral part of QA",
-          "QA is an integral part of QC",
-          "QA and QC are independent to each other",
-          "QC may or may not depend on QA"
-        ],
-        ans: 0,
-        exp: "يُعد ضبط الجودة (QC) جزءًا لا يتجزأ من منظومة توكيد الجودة (QA)."
-      },
-      {
-        id: 4,
-        q: "What is the first step of QA?",
-        ar: "ما هي الخطوة الأولى في توكيد الجودة (QA)؟",
-        options: [
-          "Development of standards",
-          "Identification of customer need",
-          "Servicing",
-          "Material control"
-        ],
-        ans: 1,
-        exp: "تبدأ الجودة دائمًا بتحديد احتياجات العميل (Identification of customer need)."
-      },
-      {
-        id: 5,
-        q: "Match the following: A) Quality assurance (1) Process oriented, B) Quality control (3) Product oriented, C) Quality management (4) Overall programme of QA, D) National measurement system (2) National physical laboratory.",
-        ar: "صل العمودين: توكيد الجودة (موجه للعمليات)، ضبط الجودة (موجه للمنتج)، إدارة الجودة (البرنامج الشامل)، النظام الوطني للقياس.",
-        options: [
-          "A-3, B-4, C-2, D-1",
-          "A-2, B-3, C-1, D-4",
-          "A-1, B-3, C-4, D-2",
-          "A-4, B-1, C-3, D-2"
-        ],
-        ans: 2,
-        exp: "QA موجه للعمليات (1)، QC موجه للمنتج (3)، Quality Management برنامج شامل (4)، ونظام القياس مرتبط بالمختبر الفيزيائي الوطني (2)."
-      },
-      {
-        id: 6,
-        q: "Which of the following is an example of QA?",
-        ar: "أي مما يلي يُعد مثالاً على توكيد الجودة (QA)؟",
-        options: ["Verification", "Software testing", "Validation", "Documentation"],
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Latin word for iron is",
+        qAr: "الاسم اللاتيني لعنصر الحديد هو:",
+        options: ["a) Ferrium", "b) Ferrious", "c) Ferrumous", "d) Ferrum"],
+        optionsAr: ["فيريوم", "فيريوس", "فيروموس", "فيرم (Ferrum)"],
         ans: 3,
-        exp: "التوثيق (Documentation) وتحديد الإجراءات المنهجية من أمثلة أنشطة QA."
+        exp: "Latin word for iron is Ferrum, chemically denoted as Fe."
       },
       {
-        id: 7,
-        q: "Which of the following option is not correct regarding QA and QC?",
-        ar: "أي عبارة مما يلي غير صحيحة فيما يخص QA و QC؟",
-        options: [
-          "Process capabilities should be monitored on intermittent basis",
-          "Measuring equipment's must have a calibration certificate",
-          "Normally many inspections are done during the process of manufacturing",
-          "QA depends on the activities of the entire company"
-        ],
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Which of the following is the red oxide of iron?",
+        qAr: "أي مما يلي يُعد الأكسيد الأحمر للحديد؟",
+        options: ["a) Haematite", "b) Limonite", "c) Pyrite", "d) Siderite"],
+        optionsAr: ["الهيماتيت", "الليمونيت", "البيريت", "السيدريت"],
         ans: 0,
-        exp: "مراقبة قدرات العمليات لا يجب أن تكون عشوائية أو متقطعة دون ضابط؛ بل يجب معايرة الأجهزة وإجراء الفحوصات اللازمة."
+        exp: "Haematite is the red oxide of iron containing about 65–70% pure iron."
       },
       {
-        id: 8,
-        q: "Chemical analysis of a finished food product is an example of",
-        ar: "التحليل الكيميائي لمنتج غذائي تام الصنع يُعد مثالاً على:",
-        options: ["Food Safety Audit", "Quality Control", "Quality Assurance", "None of the above"],
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Pyrite is an oxide of iron.",
+        qAr: "البيريت (Pyrite) هو أحد أكاسيد الحديد.",
+        options: ["a) True", "b) False"],
+        optionsAr: ["صواب", "خطأ"],
         ans: 1,
-        exp: "فحص واختبار المنتج النهائي للتحقق من مطابقته للمواصفات يُعد ضبط جودة (Quality Control)."
+        exp: "False. Pyrite is a sulphide of iron (FeS2) with ~45–47% iron content."
       },
       {
-        id: 9,
-        q: "To identify defects in a developed product before it's released is the goal of",
-        ar: "اكتشاف العيوب في منتج تم تطويره قبل طرحه هو هدف:",
-        options: [
-          "Quality Assurance",
-          "Food Business Operator",
-          "Food Safety Management System",
-          "Quality Control"
-        ],
-        ans: 3,
-        exp: "اكتشاف العيوب في المنتج قبل الإطلاق هو الهدف الأساسي لضبط الجودة (Quality Control)."
-      },
-      {
-        id: 10,
-        q: "Quality control is a",
-        ar: "ضبط الجودة (Quality Control) يُعد:",
-        options: [
-          "Managerial tool",
-          "Process oriented approach",
-          "Product oriented approach",
-          "None of these"
-        ],
-        ans: 2,
-        exp: "ضبط الجودة نهج موجه نحو المنتج (Product oriented approach)."
-      },
-      {
-        id: 11,
-        q: "Identify the correct statement:",
-        ar: "حدد العبارة الصحيحة:",
-        options: [
-          "Quality Control is a product focused concept while Quality Assurance is a process focused concept",
-          "Quality Control is a process focused concept while Quality Assurance is a product focused concept",
-          "Quality Control and Quality Assurance are interchangeable in present ISO era",
-          "None of the above is correct"
-        ],
-        ans: 0,
-        exp: "ضبط الجودة يركز على المنتج (Product focused) بينما توكيد الجودة يركز على العمليات (Process focused)."
-      },
-      {
-        id: 12,
-        q: "An example of a critical control point is:",
-        ar: "مثال على نقطة تحكم حرجة (Critical Control Point):",
-        options: [
-          "Dicing raw ingredient for the preparation of soup mix.",
-          "Reviewing the source of raw ingredients for a food product,",
-          "Cooking a raw food product to the critical limit",
-          "Serving the finished, ready-to-eat product."
-        ],
-        ans: 2,
-        exp: "طهي المنتج الغذائي الخام حتى الحد الحرج يقضي أو يقلل المخاطر الغذائية إلى مستوى مقبول."
-      },
-      {
-        id: 13,
-        q: "The Quality Management Plan must address",
-        ar: "يجب أن تتناول خطة إدارة الجودة:",
-        options: [
-          "A. Quality Control for the project.",
-          "B. Quality Assurance for the project.",
-          "C. Continuous Process Improvement for the project.",
-          "D. All of the above.",
-          "E. None of the above."
-        ],
-        ans: 3,
-        exp: "خطة إدارة الجودة تشمل ضبط الجودة وتوكيد الجودة والتحسين المستمر للعمليات."
-      },
-      {
-        id: 14,
-        q: "TQM stands for",
-        ar: "اختصار TQM يعني:",
-        options: [
-          "A. Team Quality Management",
-          "B. Total Quality Managers",
-          "C. Team Quality Managers",
-          "D. Total Quality Management"
-        ],
-        ans: 3,
-        exp: "TQM تعني إدارة الجودة الشاملة (Total Quality Management)."
-      },
-      {
-        id: 15,
-        q: "The cost of quality refers to",
-        ar: "يشير مصطلح تكلفة الجودة (Cost of Quality) إلى:",
-        options: [
-          "A. The cost to put quality systems and checks in place.",
-          "B. The additional cost to make better products or services.",
-          "C. The total cost of all efforts related to quality.",
-          "D. None of the above."
-        ],
-        ans: 2,
-        exp: "تكلفة الجودة هي إجمالي تكلفة جميع الجهود المرتبطة بالجودة (الوقاية، التقييم، والفشل)."
-      },
-      {
-        id: 16,
-        q: "Quality Control is",
-        ar: "ضبط الجودة (Quality Control) هو:",
-        options: [
-          "A. Evaluating overall project performance to ensure the project will satisfy the relevant quality standards.",
-          "B. Identifying the relevant quality standards to the project and how to satisfy them.",
-          "C. Monitoring specific project results to ensure that they comply with the relevant quality standards while identifying ways to improve overall...",
-          "D. None of these"
-        ],
-        ans: 2,
-        exp: "يركز ضبط الجودة على مراقبة نتائج محددة للتأكد من مطابقتها لمعايير الجودة."
-      },
-      {
-        id: 17,
-        q: "Quality Assurance is",
-        ar: "توكيد الجودة (Quality Assurance) هو:",
-        options: [
-          "A. Evaluating overall project performance to ensure the project will satisfy the relevant quality standards.",
-          "B. Identifying the relevant quality standards to the project and how to satisfy them.",
-          "C. Both of these",
-          "D. None of these"
-        ],
-        ans: 0,
-        exp: "يركز توكيد الجودة على تقييم الأداء الكلي لضمان استيفاء معايير الجودة المطلوبة."
-      },
-      {
-        id: 18,
-        q: "In the context of Project Quality Management, a scatter diagram is a",
-        ar: "في سياق إدارة جودة المشروع، يُعد مخطط الانتشار (Scatter Diagram):",
-        options: [
-          "A. Quality Control tool or technique",
-          "B. Quality Control output",
-          "C. Quality Assurance tool or technique",
-          "D. Quality Assurance output",
-          "E. Quality Planning tool or technique"
-        ],
-        ans: 0,
-        exp: "مخطط الانتشار (Scatter Diagram) يُستخدم كأداة من أدوات ضبط الجودة (QC tool) لدراسة العلاقة بين متغيرين."
-      },
-      {
-        id: 19,
-        q: "When doing Quality Planning, the following need to be considered, except:",
-        ar: "عند القيام بتخطيط الجودة، يجب مراعاة ما يلي باستثناء:",
-        options: [
-          "A. The Project Scope Statement",
-          "B. The Project Network Diagram",
-          "C. Rules, standards, or guidelines that relate to the product or service",
-          "D. Procedures, standards, or guidelines that pertain to the organization"
-        ],
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Which of the following is the black oxide of iron?",
+        qAr: "أي مما يلي يُعد الأكسيد الأسود للحديد؟",
+        options: ["a) Limonite", "b) Magnetite", "c) Siderite", "d) Pyrite"],
+        optionsAr: ["الليمونيت", "الماجنتيت", "السيدريت", "البيريت"],
         ans: 1,
-        exp: "مخطط شبكة المشروع (Project Network Diagram) يرتبط بجدولة الأنشطة الزمنية وليس مدخلاً أساسيًا لتخطيط الجودة."
+        exp: "Magnetite is the black oxide of iron and the richest iron ore (70–73% iron)."
       },
       {
-        id: 20,
-        q: "When a defect is discovered and corrected before product delivery, this is considered what kind of quality cost?",
-        ar: "عند اكتشاف عيب وتصحيحه قبل تسليم المنتج، يُعد ذلك أي نوع من تكاليف الجودة؟",
-        options: [
-          "A. Prevention cost",
-          "B. Appraisal cost",
-          "C. Internal Failure cost",
-          "D. External Failure cost",
-          "E. Measurement and Test Equipment cost"
-        ],
-        ans: 2,
-        exp: "اكتشاف العيب وإصلاحه قبل التسليم للعميل يُصنف كتكلفة فشل داخلي (Internal Failure Cost)."
-      },
-      {
-        id: 21,
-        q: "Which of the following statements is true?",
-        ar: "أي العبارات التالية صحيحة؟",
-        options: [
-          "A. The skills of the worker who is directly involved in the production of the product or service have the most...",
-          "B. Quality only has a cost when it is poor, and the rework is necessary.",
-          "C. It is important for leadership to promote quality.",
-          "D. Quality should first be considered during the \"controlling\" phase of a project."
-        ],
-        ans: 2,
-        exp: "دعم القيادة وتعزيزها لثقافة الجودة أمر أساسي وحيوي لنجاح الجودة."
-      },
-      {
-        id: 22,
-        q: "Which of the following is an example of internal failure cost?",
-        ar: "أي مما يلي يُعد مثالاً على تكلفة الفشل الداخلي؟",
-        options: [
-          "A. Rework",
-          "B. Quality audits",
-          "C. Random quality audits",
-          "D. Project team training"
-        ],
-        ans: 0,
-        exp: "إعادة العمل (Rework) لإصلاح منتج معيب قبل التسليم هي مثال واضح على تكلفة الفشل الداخلي."
-      },
-      {
-        id: 23,
-        q: "Which of the following can be described as a business philosophy to find methods that will continuously improve products, services, and business practices?",
-        ar: "أي مما يلي يُوصف بأنه فلسفة عمل للتحسين المستمر للمنتجات والخدمات والممارسات؟",
-        options: ["A. TOM", "B. ASQ", "C. QA", "D. QC"],
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "The crude impure iron extracted from the ores of iron is called as",
+        qAr: "يُطلق على الحديد الخام غير النقي المستخرج من خامات الحديد اسم:",
+        options: ["a) Cast iron", "b) Wrought iron", "c) Steel", "d) Pig iron"],
+        optionsAr: ["الحديد الزهر", "الحديد المطاوع", "الصلب", "الحديد الغفل (Pig iron)"],
         ans: 3,
-        exp: "بحسب نموذج الإجابة المرفق، تم اختيار (D)؛ مع التنويه بأن التحسين المستمر الشامل هو جوهر فلسفة TQM."
+        exp: "Pig iron is the crude impure iron extracted directly from iron ores in a blast furnace."
       },
       {
-        id: 24,
-        q: "You are the project manager for the BBB Project. Stacy, a project team member, is confused about what QA is. Which of the following best describes QA?",
-        ar: "بصفتك مدير مشروع BBB، ما الوصف الأفضل لـ QA لعضو الفريق ستايسي؟",
-        options: [
-          "A. QA is quality assurance for the overall project performance.",
-          "B. QA is quality acceptance according to scope verification.",
-          "C. QA is quality assurance for the project deliverable.",
-          "D. QA is quality assurance for the project stakeholders."
-        ],
-        ans: 0,
-        exp: "توكيد الجودة (QA) يضمن أن الأداء العام للمشروع يحقق معايير الجودة المطلوبة."
-      },
-      {
-        id: 25,
-        q: "You are the project manager for the KOY Project, which requires quality that maps to federal guidelines. To ensure that you can meet these standards, you have elected to put the project team through training specific to the federal guidelines your project must adhere to. The costs of these classes can be assigned to which of the following?",
-        ar: "تدريب فريق المشروع على الإرشادات الفيدرالية لضمان الالتزام بالمعايير يُدرج تحت أي تكلفة؟",
-        options: [
-          "A. Cost of doing business",
-          "B. Cost of quality",
-          "C. Cost of adherence",
-          "D. Cost of nonconformance"
-        ],
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Which of the following is not a variety of pig iron?",
+        qAr: "أي مما يلي ليس من أنواع الحديد الغفل (Pig iron)؟",
+        options: ["a) Bessemer pig", "b) Pink pig", "c) Grey pig", "d) White pig"],
+        optionsAr: ["غفل بسمر", "الغفل الوردي", "الغفل الرمادي", "الغفل الأبيض"],
         ans: 1,
-        exp: "تدريب الفريق للالتزام بمعايير الجودة المطلوبة يُعد جزءًا من تكلفة الجودة (Cost of Quality)."
+        exp: "Varieties of pig iron are Bessemer, mottled, white, and grey pig. 'Pink pig' does not exist."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Small amounts of ______ and ______ improve the quality of Bessemer pig.",
+        qAr: "تعمل كميات صغيرة من ______ و ______ على تحسين جودة حديد بسمر الغفل.",
+        options: ["a) Copper and sulphur", "b) Silicon and phosphorus", "c) Silicon and manganese", "d) Phosphorus and sulphur"],
+        optionsAr: ["النحاس والكبريت", "السيليكون والفوسفور", "السيليكون والمنجنيز", "الفوسفور والكبريت"],
+        ans: 2,
+        exp: "Small amounts of silicon and manganese improve Bessemer pig, while P, Cu, and S must be avoided."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Pig iron is a product of",
+        qAr: "الحديد الغفل (Pig iron) هو ناتج:",
+        options: ["a) Cupola", "b) Bessemer converter", "c) Open hearth furnace", "d) Blast furnace"],
+        optionsAr: ["فرن الدست (الكوبولا)", "محول بسمر", "فرن المجمرة المكشوفة", "الفرن العالي (Blast furnace)"],
+        ans: 3,
+        exp: "Blast furnace smelts iron ore to produce pig iron (3.5–4.5% carbon)."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Cast iron is a product of",
+        qAr: "الحديد الزهر (Cast iron) هو ناتج:",
+        options: ["a) Cupola", "b) Bessemer converter", "c) Open hearth furnace", "d) Blast furnace"],
+        optionsAr: ["فرن الدست (Cupola)", "محول بسمر", "فرن المجمرة المكشوفة", "الفرن العالي"],
+        ans: 0,
+        exp: "Cupola furnace is used to remelt pig iron and scrap to produce cast iron (2–4% carbon)."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Steel is a product of",
+        qAr: "الصلب (Steel) هو ناتج:",
+        options: ["a) Cupola", "b) Blast furnace", "c) Puddling furnace", "d) Bessemer converter"],
+        optionsAr: ["فرن الدست", "الفرن العالي", "فرن التسويط", "محول بسمر (Bessemer converter)"],
+        ans: 3,
+        exp: "Bessemer converter removes impurities from pig iron by oxidation to produce steel."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Red hardness of an alloy steel can be improved by adding",
+        qAr: "يمكن تحسين الصلادة الساخنة (Red hardness) للصلب السبائكي بإضافة:",
+        options: ["a) Tungsten", "b) Vanadium", "c) Manganese", "d) Titanium"],
+        optionsAr: ["التنجستن", "الفاناديوم", "المنجنيز", "التيتانيوم"],
+        ans: 0,
+        exp: "Tungsten maintains hardness at high cutting temperatures (red hardness)."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Abrasion resistance of an alloy steel can be improved by adding",
+        qAr: "يمكن تحسين مقاومة الحك/البري (Abrasion resistance) للصلب السبائكي بإضافة:",
+        options: ["a) Tungsten", "b) Vanadium", "c) Manganese", "d) Chromium"],
+        optionsAr: ["التنجستن", "الفاناديوم", "المنجنيز", "الكروم (Chromium)"],
+        ans: 3,
+        exp: "Chromium forms hard carbides (Cr7C3) that improve abrasion resistance."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Wear resistance of an alloy steel can be improved by adding",
+        qAr: "يمكن تحسين مقاومة التآكل الميكانيكي (Wear resistance) للصلب السبائكي بإضافة:",
+        options: ["a) Tungsten", "b) Vanadium", "c) Manganese", "d) Titanium"],
+        optionsAr: ["التنجستن", "الفاناديوم", "المنجنيز (Manganese)", "التيتانيوم"],
+        ans: 2,
+        exp: "High manganese produces tough austenitic steel with superior wear resistance."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Corrosion resistance of an alloy steel can be improved by adding",
+        qAr: "يمكن تحسين مقاومة التآكل الكيميائي/الصدأ (Corrosion resistance) للصلب بإضافة:",
+        options: ["a) Tungsten", "b) Vanadium", "c) Chromium", "d) Titanium"],
+        optionsAr: ["التنجستن", "الفاناديوم", "الكروم (Chromium)", "التيتانيوم"],
+        ans: 2,
+        exp: "Adding 10.5–18% Chromium forms a passive Cr2O3 layer (stainless steel)."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Tensile strength of an alloy steel can be improved by adding",
+        qAr: "يمكن تحسين مقاومة الشد (Tensile strength) للصلب السبائكي بإضافة:",
+        options: ["a) Nickel", "b) Vanadium", "c) Manganese", "d) Titanium"],
+        optionsAr: ["النيكل (Nickel)", "الفاناديوم", "المنجنيز", "التيتانيوم"],
+        ans: 0,
+        exp: "Nickel improves both tensile strength and toughness of alloy steel."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Which of the following statements is not true about white cast iron?",
+        qAr: "أي من العبارات التالية غير صحيحة عن الحديد الزهر الأبيض؟",
+        options: ["a) It has a silvery-white colour", "b) White cast iron is quite hard", "c) It melts with great difficulty", "d) It can be used for delicate castings"],
+        optionsAr: ["لونه أبيض فضي", "صلد جداً", "ينصهر بصعوبة كبيرة", "يمكن استخدامه للمسبوكات الدقيقة"],
+        ans: 3,
+        exp: "White cast iron is very hard and brittle; it cannot be used for delicate castings."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "In which type of casting, molten metal is poured into moulds which keep on rotating?",
+        qAr: "في أي نوع من السباكة يُصب المعدن المنصهر في قوالب تدور باستمرار؟",
+        options: ["a) Centrifugal casting", "b) Chilled casting", "c) Hollow casting", "d) Sand casting"],
+        optionsAr: ["السباكة بالطرد المركزي", "السباكة المبردة", "السباكة المجوفة", "السباكة الرملية"],
+        ans: 0,
+        exp: "Centrifugal casting uses rotating moulds to cast hollow cylindrical parts like pipes."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Which of the following is not a property of cast iron?",
+        qAr: "أي مما يلي ليس من خواص الحديد الزهر؟",
+        options: ["a) Cast iron is hard but brittle", "b) Cast iron can be magnetised", "c) It does not rust readily", "d) Cast iron is not ductile"],
+        optionsAr: ["صلد ولكنه هش", "يمكن مغنطته", "لا يصدأ بسهولة", "غير مطيل (ليس لديه ليونة)"],
+        ans: 1,
+        exp: "Standard cast iron is listed as cannot be magnetised in this curriculum."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "The manganese content in cast iron should be kept below",
+        qAr: "يجب إبقاء نسبة المنجنيز في الحديد الزهر أقل من:",
+        options: ["a) 0.75%", "b) 1%", "c) 1.5%", "d) 1.75%"],
+        optionsAr: ["0.75%", "1%", "1.5%", "1.75%"],
+        ans: 0,
+        exp: "Manganese makes cast iron overly hard and brittle, so it is kept below 0.75%."
+      },
+      {
+        sheet: "Sheet 1 • Ferrous Metals",
+        q: "Percentage of carbon content in steel varies from",
+        qAr: "تتراوح نسبة الكربون في الصلب (Steel) بين:",
+        options: ["a) 0.25–1.50%", "b) 2.00–4.00%", "c) 3.00–4.50%", "d) 2.50–3.50%"],
+        optionsAr: ["0.25–1.50%", "2.00–4.00%", "3.00–4.50%", "2.50–3.50%"],
+        ans: 0,
+        exp: "Steel contains 0.25–1.50% carbon (between wrought iron <0.15% and cast iron 2–4%)."
+      },
+      {
+        sheet: "Midterm • Blast Furnace",
+        q: "Smelting is carried out in a",
+        qAr: "تتم عملية الصهر واستخلاص المعدن من الخام (Smelting) في:",
+        options: ["a) Funnel", "b) Kiln", "c) Blast furnace", "d) Flask"],
+        optionsAr: ["قمع", "قمين", "الفرن العالي (Blast furnace)", "دورق"],
+        ans: 2,
+        exp: "Smelting is carried out in a blast furnace."
+      },
+      {
+        sheet: "Midterm • Blast Furnace",
+        q: "Which of the following is the lowest part of the blast furnace?",
+        qAr: "أي مما يلي هو الجزء السفلي في الفرن العالي؟",
+        options: ["a) Hearth", "b) Stack", "c) Throat", "d) Bosh"],
+        optionsAr: ["الموقد / البوتقة (Hearth)", "البدن", "الحلق", "البوش"],
+        ans: 0,
+        exp: "The hearth (crucible) is the lowest section where molten iron and slag collect."
+      },
+      {
+        sheet: "Midterm • Blast Furnace",
+        q: "Commonly used fluxing material used in the process of smelting is",
+        qAr: "المادة الصهارة (Fluxing material) الشائع استخدامها في عملية الصهر هي:",
+        options: ["a) Limestone", "b) Sandstone", "c) Concrete", "d) Cement"],
+        optionsAr: ["الحجر الجيري (Limestone)", "الحجر الرملي", "الخرسانة", "الأسمنت"],
+        ans: 0,
+        exp: "Limestone acts as a flux to combine with impurities and form fusible slag."
+      },
+      {
+        sheet: "Midterm • Blast Furnace",
+        q: "Which of the following is the hottest part of the blast furnace?",
+        qAr: "أي مما يلي هو الجزء الأكثر سخونة في الفرن العالي؟",
+        options: ["a) Throat", "b) Stack", "c) Bosh", "d) Cylinder"],
+        optionsAr: ["الحلق", "البدن", "البوش (Bosh)", "الأسطوانة"],
+        ans: 2,
+        exp: "The bosh is the burning zone between the cylinder and hearth, reaching the highest temperature."
+      },
+
+      // Sheet 2: Heat Treatment & Phase Diagrams (25 - 54)
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "It is known as dead steel when the percentage of carbon content is less than",
+        qAr: "يُعرف الصلب باسم الصلب الميت (Dead steel) عندما تقل نسبة الكربون فيه عن:",
+        options: ["a) 0.10%", "b) 0.20%", "c) 0.25%", "d) 0.30%"],
+        optionsAr: ["0.10%", "0.20%", "0.25%", "0.30%"],
+        ans: 0,
+        exp: "Dead steel (very low carbon steel) has a carbon content less than 0.10%."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The melting point of iron (in °C) is?",
+        qAr: "درجة انصهار الحديد النقي (بالدرجة المئوية °C) هي:",
+        options: ["a) 768", "b) 1535", "c) 1410", "d) 910"],
+        optionsAr: ["768°C", "1535°C", "1410°C", "910°C"],
+        ans: 1,
+        exp: "Melting point of pure iron is approximately 1535°C (1538°C on modern charts)."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Iron-Carbon phase diagram is a",
+        qAr: "منحنى الأطوار للحديد والكربون (Fe-C) هو منحنى أطوار:",
+        options: ["a) Unary phase diagram", "b) Binary phase diagram", "c) Tertiary phase diagram", "d) Ternary phase diagram"],
+        optionsAr: ["أحادي المكونات", "ثنائي المكونات (Binary)", "ثالثي", "ثلاثي المكونات"],
+        ans: 1,
+        exp: "Binary phase diagrams are based on two-component systems (Iron and Carbon)."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The temperature (in °C) of peritectic reaction in iron-carbon phase diagram is?",
+        qAr: "درجة حرارة التفاعل البيريتكتي (Peritectic reaction) في منحنى الحديد والكربون هي:",
+        options: ["a) 1539", "b) 1493", "c) 910", "d) 1175"],
+        optionsAr: ["1539°C", "1493°C", "910°C", "1175°C"],
+        ans: 1,
+        exp: "The invariant peritectic reaction occurs at 1493°C (L + δ → γ)."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The temperature (in °C) of eutectic reaction in iron-carbon phase diagram is?",
+        qAr: "درجة حرارة التفاعل الأيوتكتي (Eutectic reaction) في منحنى الحديد والكربون هي:",
+        options: ["a) 1539", "b) 1493", "c) 910", "d) 1150"],
+        optionsAr: ["1539°C", "1493°C", "910°C", "1150°C"],
+        ans: 3,
+        exp: "The eutectic reaction occurs at ~1150°C (L [4.3%C] → γ + Fe3C)."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The temperature (in °C) of eutectoid reaction in iron-carbon phase diagram is?",
+        qAr: "درجة حرارة التفاعل الأيوتكتويدي (Eutectoid reaction) في منحنى الحديد والكربون هي:",
+        options: ["a) 1120", "b) 725", "c) 910", "d) 820"],
+        optionsAr: ["1120°C", "725°C", "910°C", "820°C"],
+        ans: 1,
+        exp: "The eutectoid reaction occurs at ~725°C (γ → Ferrite + Cementite = Pearlite)."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The percentage of carbon at eutectic point in Fe-C phase diagram is?",
+        qAr: "نسبة الكربون عند النقطة الأيوتكتية (Eutectic point) في منحنى الحديد والكربون هي:",
+        options: ["a) 2.1%", "b) 4.3%", "c) 0.83%", "d) 0.02%"],
+        optionsAr: ["2.1%", "4.3%", "0.83%", "0.02%"],
+        ans: 1,
+        exp: "Eutectic cast iron contains 4.3% carbon at 1150°C."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The percentage of carbon at eutectoid point in Fe-C phase diagram is?",
+        qAr: "نسبة الكربون عند النقطة الأيوتكتويدية (Eutectoid point) في منحنى الحديد والكربون هي:",
+        options: ["a) 2.1%", "b) 4.3%", "c) 0.83%", "d) 0.02%"],
+        optionsAr: ["2.1%", "4.3%", "0.83%", "0.02%"],
+        ans: 2,
+        exp: "Eutectoid steel has ~0.83% (0.77–0.83%) carbon and transforms completely into pearlite."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The percentage of carbon at peritectic point in Fe-C phase diagram is?",
+        qAr: "نسبة الكربون عند النقطة البيريتكتية (Peritectic point) في منحنى الحديد والكربون هي:",
+        options: ["a) 2.1%", "b) 4.3%", "c) 0.83%", "d) 0.18%"],
+        optionsAr: ["2.1%", "4.3%", "0.83%", "0.18%"],
+        ans: 3,
+        exp: "The peritectic point occurs at 0.18% carbon and 1493°C."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following reaction does not exhibit mushy zone in Fe-C phase diagram?",
+        qAr: "أي من التفاعلات التالية لا يُظهر منطقة عجينية (Mushy zone) في منحنى الحديد والكربون؟",
+        options: ["a) Eutectic reaction", "b) Peritectic reaction", "c) Eutectoid reaction", "d) Peritectoid reaction"],
+        optionsAr: ["التفاعل الأيوتكتي", "التفاعل البيريتكتي", "التفاعل الأيوتكتويدي", "التفاعل البيريتكتويدي"],
+        ans: 0,
+        exp: "A eutectic alloy freezes at a single constant temperature directly from liquid to solid without a mushy zone."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment (مصحح)",
+        q: "γ (Gamma) form of iron (Austenite) is?",
+        qAr: "طور جاما للحديد (الأوستنيت γ-iron) يكون:",
+        options: ["a) Magnetic", "b) Non-magnetic", "c) Occurs below 768°C", "d) Occurs above 1410°C"],
+        optionsAr: ["مغناطيسي", "غير مغناطيسي (Non-magnetic)", "يحدث تحت 768°C", "يحدث فوق 1410°C"],
+        ans: 1,
+        exp: "Austenite (γ-iron, FCC) is non-magnetic, soft, and ductile."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following material has the carbon varying from 2.1 to 4.3%?",
+        qAr: "أي من المواد التالية تتراوح فيها نسبة الكربون من 2.1% إلى 4.3%؟",
+        options: ["a) Dead steel", "b) Mild steel", "c) Medium carbon steel", "d) Cast iron"],
+        optionsAr: ["الصلب الميت", "الصلب الطري", "الصلب متوسط الكربون", "الحديد الزهر (Cast iron)"],
+        ans: 3,
+        exp: "Cast irons contain 2.1% to 4.3% carbon."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following material has the carbon varying from 4.3 to 6.67%?",
+        qAr: "أي من المواد التالية تتراوح فيها نسبة الكربون من 4.3% إلى 6.67%؟",
+        options: ["a) Pig iron", "b) Mild steel", "c) Medium carbon steel", "d) Cast iron"],
+        optionsAr: ["الحديد الغفل (Pig iron)", "الصلب الطري", "الصلب متوسط الكربون", "الحديد الزهر"],
+        ans: 0,
+        exp: "High-carbon pig iron ranges from 4.3% to 6.67% carbon."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The eutectoid mixture of α + Fe3C is known as",
+        qAr: "يُعرف الخليط الأيوتكتويدي المكون من الفيريت والسمنتيت (α + Fe3C) باسم:",
+        options: ["a) Ferrite", "b) Pearlite", "c) Cementite", "d) Austenite"],
+        optionsAr: ["فيريت", "برليت (Pearlite)", "سمنتيت", "أوستنيت"],
+        ans: 1,
+        exp: "Pearlite is the lamellar eutectoid mixture of ferrite (α) and cementite (Fe3C)."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The BCC structure of Fe-C solid solution is known as",
+        qAr: "يُعرف المحلول الجامد للحديد والكربون ذو البنية المكعبة متمركزة الجسم (BCC) باسم:",
+        options: ["a) Ferrite", "b) Cementite", "c) Pearlite", "d) Austenite"],
+        optionsAr: ["فيريت (Ferrite)", "سمنتيت", "برليت", "أوستنيت"],
+        ans: 0,
+        exp: "Ferrite (α-iron) has a Body-Centered Cubic (BCC) crystal structure."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "The FCC structure of Fe-C solid solution is known as",
+        qAr: "يُعرف المحلول الجامد للحديد والكربون ذو البنية المكعبة متمركزة الأوجه (FCC) باسم:",
+        options: ["a) Ferrite", "b) Cementite", "c) Pearlite", "d) Austenite"],
+        optionsAr: ["فيريت", "سمنتيت", "برليت", "أوستنيت (Austenite)"],
+        ans: 3,
+        exp: "Austenite (γ-iron) has a Face-Centered Cubic (FCC) crystal structure."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following is soft in nature?",
+        qAr: "أي مما يلي يتميز بطبيعة لينة (طرية)؟",
+        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
+        optionsAr: ["البرليت الخشن (Coarse pearlite)", "البرليت الناعم", "الباينيت", "المارتنزيت"],
+        ans: 0,
+        exp: "Coarse pearlite forms during slow furnace cooling (annealing) and is soft."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following is hardest in nature?",
+        qAr: "أي مما يلي هو الأكثر صلادة على الإطلاق بين أطوار الصلب؟",
+        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
+        optionsAr: ["البرليت الخشن", "البرليت الناعم", "الباينيت", "المارتنزيت (Martensite)"],
+        ans: 3,
+        exp: "Martensite (BCT structure, ~700 BHN) is the hardest phase produced by quenching."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following iron carbon mixture is the product of furnace cooling?",
+        qAr: "أي من خلائط الحديد والكربون التالية ينتج عن التبريد البطيء داخل الفرن (التخمير Annealing)؟",
+        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
+        optionsAr: ["البرليت الخشن (Coarse pearlite)", "البرليت الناعم", "الباينيت", "المارتنزيت"],
+        ans: 0,
+        exp: "Furnace cooling (annealing) produces coarse pearlite."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following iron carbon mixture is the product of water cooling?",
+        qAr: "أي من خلائط الحديد والكربون التالية ينتج عن التبريد السريع في الماء (Quenching)؟",
+        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
+        optionsAr: ["البرليت الخشن", "البرليت الناعم", "الباينيت", "المارتنزيت (Martensite)"],
+        ans: 3,
+        exp: "Rapid quenching in water transforms austenite into hard BCT martensite."
+      },
+      {
+        sheet: "Sheet 2 • Heat Treatment",
+        q: "Which of the following iron carbon mixture is the product of air cooling?",
+        qAr: "أي من خلائط الحديد والكربون التالية ينتج عن التبريد في الهواء (المعادلة Normalizing)؟",
+        options: ["a) Coarse pearlite", "b) Fine pearlite", "c) Bainite", "d) Martensite"],
+        optionsAr: ["البرليت الخشن", "البرليت الناعم (Fine pearlite)", "الباينيت", "المارتنزيت"],
+        ans: 1,
+        exp: "Air cooling (normalizing) produces fine pearlite."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "Which of the following equation represents the Gibbs phase rule?",
+        qAr: "أي من المعادلات التالية تمثل قاعدة الأطوار لجبس (Gibbs phase rule)؟",
+        options: ["a) F = C + P + 2", "b) F = C - P + 2", "c) F = C + P + 1", "d) F = C + P - 1"],
+        optionsAr: ["F = C + P + 2", "F = C - P + 2", "F = C + P + 1", "F = C + P - 1"],
+        ans: 1,
+        exp: "Gibbs phase rule: F = C - P + 2 (F = degrees of freedom, C = components, P = phases)."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "Number of degrees of freedom at a triple point in unary phase diagram is?",
+        qAr: "عدد درجات الحرية (Degrees of freedom) عند النقطة الثلاثية في منحنى الأطوار أحادي المكون هو:",
+        options: ["a) 1", "b) 10", "c) 0", "d) -1"],
+        optionsAr: ["1", "10", "0 (صفر)", "-1"],
+        ans: 2,
+        exp: "For unary (C=1) at triple point (P=3): F = 1 - 3 + 2 = 0."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "The invariant reaction involving a liquid phase decomposing into two different solids on cooling is known as",
+        qAr: "التفاعل الثابت الذي يتحلل فيه طور سائل إلى طورين صلبين مختلفين عند التبريد يُعرف بـ:",
+        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
+        optionsAr: ["النقطة الأيوتكتويدية", "النقطة الأيوتكتية (Eutectic)", "النقطة البيريتكتية", "النقطة البيريتكتويدية"],
+        ans: 1,
+        exp: "Eutectic reaction: L → S1 + S2 upon cooling."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "The invariant reaction involving a solid phase decomposing into two different solids on cooling is known as",
+        qAr: "التفاعل الثابت الذي يتحلل فيه طور صلب إلى طورين صلبين مختلفين عند التبريد يُعرف بـ:",
+        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
+        optionsAr: ["النقطة الأيوتكتويدية (Eutectoid)", "النقطة الأيوتكتية", "النقطة البيريتكتية", "النقطة البيريتكتويدية"],
+        ans: 0,
+        exp: "Eutectoid reaction (solid-state): S1 → S2 + S3 upon cooling."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "The invariant reaction involving a liquid phase and a solid phase changing into a single solid phase on cooling is known as",
+        qAr: "التفاعل الثابت الذي يتحول فيه طور سائل مع طور صلب إلى طور صلب واحد عند التبريد يُعرف بـ:",
+        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
+        optionsAr: ["النقطة الأيوتكتويدية", "النقطة الأيوتكتية", "النقطة البيريتكتية (Peritectic)", "النقطة البيريتكتويدية"],
+        ans: 2,
+        exp: "Peritectic reaction: L + S1 → S2 upon cooling."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "The invariant reaction involving two solid phases changing into a single solid phase on cooling is known as",
+        qAr: "التفاعل الثابت الذي يتحول فيه طوران صلبان إلى طور صلب واحد عند التبريد يُعرف بـ:",
+        options: ["a) Eutectoid point", "b) Eutectic point", "c) Peritectic point", "d) Peritectoid point"],
+        optionsAr: ["النقطة الأيوتكتويدية", "النقطة الأيوتكتية", "النقطة البيريتكتية", "النقطة البيريتكتويدية (Peritectoid)"],
+        ans: 3,
+        exp: "Peritectoid reaction: S1 + S2 → S3 upon cooling."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "The line joining a liquid phase with liquid and solid phase mixture is known as",
+        qAr: "الخط الذي يفصل الطور السائل عن خليط السائل والصلب يُعرف باسم:",
+        options: ["a) Liquidus", "b) Solidus", "c) Tie line", "d) Solvus"],
+        optionsAr: ["خط السيولة (Liquidus)", "خط الصلابة", "خط الربط", "خط الذوبانية"],
+        ans: 0,
+        exp: "Liquidus separates the pure liquid phase from the (liquid + solid) two-phase region."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "The line joining a solid phase with liquid and solid phase mixture is known as",
+        qAr: "الخط الذي يفصل الطور الصلب عن خليط السائل والصلب يُعرف باسم:",
+        options: ["a) Liquidus", "b) Solidus", "c) Tie line", "d) Solvus"],
+        optionsAr: ["خط السيولة", "خط الصلابة (Solidus)", "خط الربط", "خط الذوبانية"],
+        ans: 1,
+        exp: "Solidus separates the pure solid phase from the (liquid + solid) two-phase region."
+      },
+      {
+        sheet: "Sheet 2 • Phase Diagram",
+        q: "Melting point of copper (in °C) is?",
+        qAr: "درجة انصهار النحاس النقي (بالدرجة المئوية °C) هي:",
+        options: ["a) 985", "b) 1085", "c) 1453", "d) 1200"],
+        optionsAr: ["985°C", "1085°C", "1453°C", "1200°C"],
+        ans: 1,
+        exp: "Pure copper (Cu) melts at 1085°C (while pure Nickel melts at 1453°C)."
       }
     ];
 
-    const dictionary = [
-      { en: "Quality Assurance (QA)", ar: "توكيد الجودة", note: "عملية منهجية تركز على العمليات لمنع العيوب." },
-      { en: "Quality Control (QC)", ar: "ضبط الجودة", note: "فحص ومراقبة المنتج/النتائج لاكتشاف العيوب." },
-      { en: "Total Quality Management (TQM)", ar: "إدارة الجودة الشاملة", note: "فلسفة تحسين مستمر بمشاركة الجميع." },
-      { en: "Conformance to requirements", ar: "المطابقة للمتطلبات", note: "تعريف فيليب كروسبي للجودة." },
-      { en: "Fitness for purpose or use", ar: "الملاءمة للغرض أو الاستخدام", note: "تعريف جوزيف جوران للجودة." },
-      { en: "Performance", ar: "الأداء", note: "الخصائص التشغيلية الأساسية للمنتج." },
-      { en: "Reliability", ar: "الاعتمادية", note: "احتمالية عمل المنتج دون أعطال خلال فترة محددة." },
-      { en: "Durability", ar: "المتانة / العمر الافتراضي", note: "مدة بقاء المنتج قبل الحاجة لاستبداله." },
-      { en: "Serviceability", ar: "سهولة الصيانة والخدمة", note: "سرعة وسهولة الإصلاح وكفاءة الفني." },
-      { en: "Aesthetics", ar: "الجماليات", note: "المظهر والملمس والصوت والرائحة أو المذاق." },
-      { en: "Timeliness", ar: "التوقيت المناسب", note: "إنجاز الخدمة في الوقت المحدد دون تأخير." },
-      { en: "Consistency", ar: "الاتساق والثبات", note: "تقديم نفس مستوى الجودة في كل مرة." },
-      { en: "Responsiveness", ar: "الاستجابة", note: "سرعة التفاعل مع الاستفسارات والحالات الخاصة." },
-      { en: "Scatter diagram", ar: "مخطط الانتشار", note: "أداة من أدوات ضبط الجودة (QC)." },
-      { en: "Internal failure cost", ar: "تكلفة الفشل الداخلي", note: "إصلاح العيوب قبل تسليم المنتج للعميل (مثل Rework)." },
-      { en: "Critical control point", ar: "نقطة تحكم حرجة", note: "خطوة حاسمة لمنع أو تقليل خطر إلى حد مقبول." }
-    ];
+    let currentIdx = 0;
+    let currentMode = 'study';
+    let showArabic = false;
+    let showCurrentAns = false;
+    let userSelections = {};
+    let timerInterval = null;
+    let secondsRemaining = 3600;
 
-    const userAnswers = {};
-    let currentFilter = "all";
-
-    function renderMCQ() {
-      const container = document.getElementById("mcqContainer");
-      container.innerHTML = "";
-
-      const filtered = mcqData.filter(item => {
-        const chosen = userAnswers[item.id];
-        if (currentFilter === "unanswered") return chosen === undefined;
-        if (currentFilter === "wrong") return chosen !== undefined && chosen !== item.ans;
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color: var(--muted);">لا توجد أسئلة مطابقة لهذا الفلتر حاليًا.</div>`;
-        return;
-      }
-
-      filtered.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-        const chosen = userAnswers[item.id];
-        const isAnswered = chosen !== undefined;
-
-        const optionsHtml = item.options.map((opt, idx) => {
-          let cls = "option-btn";
-          let statusIcon = "";
-          if (isAnswered) {
-            if (idx === item.ans) {
-              cls += " correct";
-              statusIcon = "✓";
-            } else if (idx === chosen && chosen !== item.ans) {
-              cls += " wrong";
-              statusIcon = "✕";
-            }
-          }
-          return `
-            <button class="${cls}" ${isAnswered ? "disabled" : ""} onclick="selectOption(${item.id}, ${idx})">
-              <span>${opt}</span>
-              <span>${statusIcon}</span>
-            </button>
-          `;
-        }).join("");
-
-        card.innerHTML = `
-          <div class="q-header">
-            <span class="q-num">Question # II — سؤال ${item.id}</span>
-            <span style="font-size: 0.85rem; color: var(--muted);">1 Point</span>
-          </div>
-          <div class="q-text ltr">${item.id}- ${item.q}</div>
-          <div class="translation-box"><strong>الترجمة:</strong> ${item.ar}</div>
-          <div class="options">${optionsHtml}</div>
-          <div class="explanation ${isAnswered ? "show" : ""}">
-            <strong>الشرح:</strong> ${item.exp}
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function selectOption(qId, optIdx) {
-      userAnswers[qId] = optIdx;
-      updateStats();
-      renderMCQ();
-    }
-
-    function updateStats() {
+    function renderCurrentQuestion() {
+      const holder = document.getElementById('single-mcq-holder');
+      const item = mcqData[currentIdx];
       const total = mcqData.length;
-      const answeredIds = Object.keys(userAnswers);
-      const answeredCount = answeredIds.length;
-      let correctCount = 0;
+      const chosen = userSelections[currentIdx];
 
-      answeredIds.forEach(id => {
-        const q = mcqData.find(x => x.id === Number(id));
-        if (q && userAnswers[id] === q.ans) correctCount++;
+      document.getElementById('q-counter-badge').textContent = `${currentIdx + 1} / ${total}`;
+      const answeredCount = Object.keys(userSelections).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('answered-count-text').textContent = `تم حل: ${answeredCount} من ${total}`;
+      document.getElementById('progress-pct-text').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+
+      let optionsHTML = '';
+      item.options.forEach((opt, oIdx) => {
+        let cls = 'opt-btn';
+        if (chosen !== undefined) {
+          if (currentMode === 'study') {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          } else {
+            if (oIdx === chosen) cls += ' selected';
+          }
+        } else if (showCurrentAns && currentMode === 'study' && oIdx === item.ans) {
+          cls += ' correct';
+        }
+
+        const arText = item.optionsAr && item.optionsAr[oIdx] ? item.optionsAr[oIdx] : '';
+        optionsHTML += `
+          <button class="${cls}" onclick="handleOptionClick(${oIdx})">
+            <span>${opt}</span>
+            <span class="opt-ar ${showArabic ? 'show' : ''}">${arText}</span>
+          </button>
+        `;
       });
 
-      const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
-      document.getElementById("scoreVal").textContent = `${correctCount}/${total}`;
-      document.getElementById("answeredVal").textContent = answeredCount;
-      document.getElementById("accVal").textContent = `${acc}%`;
-    }
+      let feedbackHTML = '';
+      if (currentMode === 'study' && chosen !== undefined) {
+        if (chosen === item.ans) {
+          feedbackHTML = `<div class="feedback-banner ok">✔ إجابة صحيحة! اضغط "التالي" للانتقال للسؤال القادم.</div>`;
+        } else {
+          feedbackHTML = `<div class="feedback-banner bad">✖ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر (${item.options[item.ans]}). اضغط "التالي" للمتابعة.</div>`;
+        }
+      }
 
-    function renderDictionary(query = "") {
-      const grid = document.getElementById("dictGrid");
-      const q = query.trim().toLowerCase();
-      const list = dictionary.filter(item =>
-        item.en.toLowerCase().includes(q) ||
-        item.ar.toLowerCase().includes(q) ||
-        item.note.toLowerCase().includes(q)
-      );
+      const showExp = (currentMode === 'study' && (chosen !== undefined || showCurrentAns));
 
-      grid.innerHTML = list.map(item => `
-        <div class="dict-card">
-          <div class="dict-en">${item.en}</div>
-          <div class="dict-ar">${item.ar}</div>
-          <div class="dict-note">${item.note}</div>
+      holder.innerHTML = `
+        <div class="q-item">
+          <span class="q-sheet-tag">${item.sheet}</span>
+          <div class="q-title">
+            <span>${currentIdx + 1}. ${item.q}</span>
+            <div class="q-ar-text ${showArabic ? 'show' : ''}">${item.qAr}</div>
+          </div>
+          <div class="options-list">${optionsHTML}</div>
+          ${feedbackHTML}
+          <div class="explanation-box ${showExp ? 'show' : ''}">
+            <strong>Correct Answer:</strong> ${item.options[item.ans]}<br>
+            <span>${item.exp}</span>
+          </div>
         </div>
-      `).join("") || `<p style="color: var(--muted);">لا توجد نتائج مطابقة للبحث.</p>`;
+      `;
+
+      document.getElementById('prev-q-btn').disabled = currentIdx === 0;
+      const nextBtn = document.getElementById('next-q-btn');
+      if (currentIdx === total - 1) {
+        nextBtn.textContent = '✅ إنهاء وعرض النتيجة';
+        nextBtn.onclick = finishQuiz;
+      } else {
+        nextBtn.textContent = 'التالي ➡️';
+        nextBtn.onclick = nextQuestion;
+      }
     }
 
-    function toggleEssay(headerEl) {
-      const body = headerEl.nextElementSibling;
-      body.classList.toggle("open");
+    function handleOptionClick(oIdx) {
+      userSelections[currentIdx] = oIdx;
+      showCurrentAns = false;
+      renderCurrentQuestion();
     }
 
-    // Tabs switching
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+    function nextQuestion() {
+      if (currentIdx < mcqData.length - 1) {
+        currentIdx++;
+        showCurrentAns = false;
+        renderCurrentQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        showCurrentAns = false;
+        renderCurrentQuestion();
+      }
+    }
+
+    function toggleTranslation() {
+      showArabic = !showArabic;
+      const btn = document.getElementById('btn-translate');
+      btn.classList.toggle('active-lang', showArabic);
+      btn.textContent = showArabic ? '🌐 إخفاء الترجمة' : '🌐 ترجمة السؤال والإجابة';
+
+      document.querySelectorAll('.problem-block .q-ar-text').forEach(el => {
+        el.classList.toggle('show', showArabic);
       });
-    });
+      renderCurrentQuestion();
+    }
 
-    // Filters
-    document.querySelectorAll("[data-filter]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        renderMCQ();
+    function toggleCurrentAnswer() {
+      if (currentMode === 'exam') return;
+      showCurrentAns = !showCurrentAns;
+      document.getElementById('btn-show-ans').textContent = showCurrentAns ? '🙈 إخفاء الإجابة' : '👁️ إظهار الإجابة';
+      renderCurrentQuestion();
+    }
+
+    function toggleSolution(id) {
+      if (currentMode === 'exam') return;
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      userSelections = {};
+      currentIdx = 0;
+      showCurrentAns = false;
+
+      document.getElementById('result-panel').classList.remove('show');
+      document.getElementById('btn-study').classList.toggle('active', mode === 'study');
+      document.getElementById('btn-exam').classList.toggle('active', mode === 'exam');
+
+      const showAnsBtn = document.getElementById('btn-show-ans');
+      const timerDisplay = document.getElementById('timer-display');
+
+      document.querySelectorAll('#problems-section .solution-steps').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.problem-block .toggle-ans-btn').forEach(b => {
+        b.style.display = mode === 'exam' ? 'none' : 'inline-block';
       });
-    });
+      document.querySelectorAll('.problem-check').forEach(c => c.checked = false);
 
-    // Toggle translations
-    document.getElementById("toggleTransBtn").addEventListener("click", () => {
-      document.body.classList.toggle("show-translations");
-    });
+      if (mode === 'exam') {
+        showAnsBtn.style.display = 'none';
+        timerDisplay.classList.add('visible');
+        startTimer();
+      } else {
+        showAnsBtn.style.display = 'inline-block';
+        showAnsBtn.textContent = '👁️ إظهار الإجابة';
+        timerDisplay.classList.remove('visible');
+        stopTimer();
+      }
+      renderCurrentQuestion();
+    }
 
-    // Study mode: reveal all answers
-    document.getElementById("studyModeBtn").addEventListener("click", () => {
-      mcqData.forEach(item => {
-        userAnswers[item.id] = item.ans;
+    function restartQuiz() {
+      setMode(currentMode);
+      scrollToSection('top');
+    }
+
+    function startTimer() {
+      stopTimer();
+      secondsRemaining = 3600;
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerText();
+        if (secondsRemaining <= 0) {
+          stopTimer();
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+    }
+
+    function updateTimerText() {
+      const mins = Math.floor(secondsRemaining / 60);
+      const secs = secondsRemaining % 60;
+      document.getElementById('time-text').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      let score = 0;
+      const mistakes = [];
+
+      mcqData.forEach((item, idx) => {
+        const chosen = userSelections[idx];
+        if (chosen === item.ans) {
+          score++;
+        } else {
+          mistakes.push({
+            num: idx + 1,
+            q: item.q,
+            qAr: item.qAr,
+            yourAns: chosen !== undefined ? item.options[chosen] : "لم يتم الحل (Unanswered)",
+            correctAns: item.options[item.ans],
+            exp: item.exp
+          });
+        }
       });
-      updateStats();
-      renderMCQ();
-    });
 
-    // Reset quiz
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {
-      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
-      updateStats();
-      renderMCQ();
-    });
+      const problemChecks = document.querySelectorAll('.problem-check');
+      problemChecks.forEach((chk, i) => {
+        if (chk.checked) {
+          score++;
+        } else {
+          mistakes.push({
+            num: `مسألة ${i + 1}`,
+            q: chk.dataset.title,
+            qAr: "راجع خطوات الحل الكاملة في قسم المسائل بالأسفل.",
+            yourAns: "غير مكتملة / تحتاج مراجعة",
+            correctAns: "راجع الحل النموذجي في قسم المسائل",
+            exp: ""
+          });
+        }
+      });
 
-    // Dictionary search
-    document.getElementById("dictSearch").addEventListener("input", (e) => {
-      renderDictionary(e.target.value);
-    });
+      document.querySelectorAll('.solution-steps').forEach(el => el.classList.add('show'));
 
-    // Initial render
-    updateStats();
-    renderMCQ();
-    renderDictionary();
+      const total = mcqData.length + problemChecks.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('score-text').textContent = `${score} / ${total} (${pct}%)`;
+      document.getElementById('score-msg').textContent =
+        pct >= 85 ? 'ممتاز يا هندسة! أداء قوي جداً وجاهز للامتحان.' :
+        pct >= 65 ? 'جيد جداً، راجع خانة الأخطاء بالأسفل لتقفل الدرجة النهائية.' :
+        'تحتاج لمراجعة الأسئلة المذكورة في خانة الأخطاء بالأسفل.';
+
+      const mistakesContainer = document.getElementById('mistakes-container');
+      if (mistakes.length === 0) {
+        mistakesContainer.innerHTML = `<div style="text-align:center; color:var(--success); font-weight:800; padding:10px;">🎉 لا توجد أي أخطاء! الدرجة النهائية كاملة.</div>`;
+      } else {
+        let html = `<div class="mistakes-title">❌ خانة الأخطاء للمراجعة (${mistakes.length} خطأ):</div>`;
+        mistakes.forEach(m => {
+          html += `
+            <div class="mistake-card">
+              <div class="mistake-q">[${m.num}] ${m.q}</div>
+              <div style="font-size:0.82rem; color:var(--muted); margin-bottom:5px;">${m.qAr}</div>
+              <div class="mistake-ans-row" style="color:var(--danger);">✖ إجابتك: <strong>${m.yourAns}</strong></div>
+              <div class="mistake-ans-row" style="color:var(--success);">✔ الإجابة الصحيحة: <strong>${m.correctAns}</strong></div>
+              ${m.exp ? `<div style="direction:ltr; text-align:left; font-size:0.8rem; margin-top:4px; color:var(--muted);">${m.exp}</div>` : ''}
+            </div>
+          `;
+        });
+        mistakesContainer.innerHTML = html;
+      }
+
+      const panel = document.getElementById('result-panel');
+      panel.classList.add('show');
+      panel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToSection(id, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.sec-tab-btn, .icon-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    renderCurrentQuestion();
   </script>
 </body>
 </html>
